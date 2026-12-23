@@ -166,7 +166,7 @@ Deno.serve(async (request) => {
     if (!authorizedWebhook && !provisionKey) return new Response("Unauthorized", { status: 401 });
 
     const apiKey = Deno.env.get("RESEND_API_KEY");
-    const sender = Deno.env.get("WELCOME_EMAIL_FROM") || "Semms <welcome@scholau.com>";
+    const sender = Deno.env.get("WELCOME_EMAIL_FROM")?.replace(/^scholau(?=\s*<)/i, "Semms") || "Semms <welcome@scholau.com>";
     if (!apiKey) return new Response("Email provider configuration missing", { status: 503 });
 
     if (action === "provision") {
