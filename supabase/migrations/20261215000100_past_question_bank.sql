@@ -41,7 +41,7 @@ revoke all on private.past_paper_imports,private.past_paper_bank,private.past_pa
 create index past_paper_bank_course on private.past_paper_bank(university_id,course_id);
 create index past_paper_import_queue on private.past_paper_imports(status,created_at);
 
-create function private.past_paper_course_key(code text) returns text language sql immutable set search_path='' as $$
+create or replace function private.past_paper_course_key(code text) returns text language sql immutable set search_path='' as $$
  select case regexp_replace(lower(code),'[^a-z0-9]','','g') when 'gst201' then 'auegst201' when 'aueges100' then 'auegst100' else regexp_replace(lower(code),'[^a-z0-9]','','g') end
 $$;
 
