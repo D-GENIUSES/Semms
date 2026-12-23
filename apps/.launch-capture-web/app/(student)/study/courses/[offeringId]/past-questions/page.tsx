@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, ChevronRight, FileQuestion } from "lucide-react";
 import { useMemo } from "react";
-import { useCourseOverview } from "@scholau/api/react";
-import { pastPaperSession } from "@scholau/core";
+import { useCourseOverview } from "@semms/api/react";
+import { pastPaperSession } from "@semms/core";
 import styles from "./past-questions.module.css";
 import papers from "@/data/past-papers.json";
 

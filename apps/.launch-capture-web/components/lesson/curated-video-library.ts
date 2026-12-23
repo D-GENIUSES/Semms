@@ -1,4 +1,4 @@
-import type { LessonVideo } from "@scholau/api";
+import type { LessonVideo } from "@semms/api";
 
 /**
  * Editorially selected YouTube embeds, matched only to lessons where the linked

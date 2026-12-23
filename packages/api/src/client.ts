@@ -1,12 +1,12 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { type AdminEntityType, type ReportCategory, type ReportTargetType, ServerClock, serverClock } from "@scholau/core";
-import { parseRpcError, ScholauApiError } from "./errors";
+import { type AdminEntityType, type ReportCategory, type ReportTargetType, ServerClock, serverClock } from "@semms/core";
+import { parseRpcError, SemmsApiError } from "./errors";
 import type * as T from "./types";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnySupabaseClient = SupabaseClient<any, any, any>;
 
-export interface ScholauApiOptions {
+export interface SemmsApiOptions {
   /** Observes `server_time` from every response to derive countdowns. */
   clock?: ServerClock;
 }
@@ -33,10 +33,10 @@ export function clientHeaders(platform: "web" | "ios" | "android", build?: numbe
 type Keyed<A> = A & { requestKey: string };
 
 /**
- * Typed adapter over the ScholAu RPC surface. Receives an injected Supabase client (browser, SSR or
+ * Typed adapter over the Semms RPC surface. Receives an injected Supabase client (browser, SSR or
  * Expo). One function per granted RPC. Mutations require a request key (see `newRequestKey`).
  */
-export function createScholauApi(supabase: AnySupabaseClient, options: ScholauApiOptions = {}) {
+export function createSemmsApi(supabase: AnySupabaseClient, options: SemmsApiOptions = {}) {
   const clock = options.clock ?? serverClock;
 
   async function rpc<R>(fn: string, args?: Record<string, unknown>): Promise<R> {
@@ -66,20 +66,20 @@ export function createScholauApi(supabase: AnySupabaseClient, options: ScholauAp
   return {
     supabase,
     clock,
-    getPastPaperBank: () => rpc<import("@scholau/core").BankData>("admin_past_paper_bank_v1"),
-    mutatePastPaper: (a: import("@scholau/core").BankMutation) => rpc<import("@scholau/core").BankRow>("admin_mutate_past_paper_v1", {
+    getPastPaperBank: () => rpc<import("@semms/core").BankData>("admin_past_paper_bank_v1"),
+    mutatePastPaper: (a: import("@semms/core").BankMutation) => rpc<import("@semms/core").BankRow>("admin_mutate_past_paper_v1", {
       p_action: a.action, p_id: a.id, p_revision: a.revision, p_university_id: a.universityId,
       p_course_id: a.courseId, p_department_ids: a.departmentIds, p_document: a.paper,
     }),
     getPastPaperHistory: (id: string) => rpc<{ id: number; actor_id: string | null; action: string; revision: number; created_at: string }[]>("admin_past_paper_history_v1", { p_id: id }),
     retryPastPaperImport: (id: string) => rpc<void>("admin_retry_past_import_v1", { p_id: id }),
-    listPastPapers: (offeringId: string) => rpc<(Omit<import("@scholau/core").PastPaper, "questions"> & { questionCount: number })[]>("list_past_papers_v1", { p_offering_id: offeringId }),
-    openPastPaper: (offeringId: string, paperId: string) => rpc<import("@scholau/core").PastPaper>("open_past_paper_v1", { p_offering_id: offeringId, p_paper_id: paperId }),
+    listPastPapers: (offeringId: string) => rpc<(Omit<import("@semms/core").PastPaper, "questions"> & { questionCount: number })[]>("list_past_papers_v1", { p_offering_id: offeringId }),
+    openPastPaper: (offeringId: string, paperId: string) => rpc<import("@semms/core").PastPaper>("open_past_paper_v1", { p_offering_id: offeringId, p_paper_id: paperId }),
     recordPastPaperActivity: (a: { completionId: string; offeringId: string; paperId: string; answered: number; revision?: number }) =>
       rpc<{ streak: T.Streak }>(a.revision ? "record_past_paper_activity_v2" : "record_past_paper_activity_v1", { p_completion_id: a.completionId, p_offering_id: a.offeringId, p_paper_id: a.paperId, p_answered: a.answered, ...(a.revision ? { p_revision: a.revision } : {}) }),
-    getPuzzleLibrary: () => rpc<import("@scholau/core").PuzzleLibrary>("get_puzzle_library_v1"),
+    getPuzzleLibrary: () => rpc<import("@semms/core").PuzzleLibrary>("get_puzzle_library_v1"),
     savePuzzleRun: (a: { id: string; levelId: string; moves: number[] }) =>
-      rpc<import("@scholau/core").PuzzleRun>("save_puzzle_run_v1", { p_id: a.id, p_level_id: a.levelId, p_moves: a.moves }),
+      rpc<import("@semms/core").PuzzleRun>("save_puzzle_run_v1", { p_id: a.id, p_level_id: a.levelId, p_moves: a.moves }),
 
     /* ---------------------------------- Profile & onboarding ---------------------------------- */
     getPublicProfile: (userId: string) => rpc<T.PublicProfile>("get_public_profile_v1", { p_user_id: userId }),
@@ -577,6 +577,6 @@ export function createScholauApi(supabase: AnySupabaseClient, options: ScholauAp
   };
 }
 
-export type ScholauApi = ReturnType<typeof createScholauApi>;
+export type SemmsApi = ReturnType<typeof createSemmsApi>;
 
-export { ScholauApiError };
+export { SemmsApiError };

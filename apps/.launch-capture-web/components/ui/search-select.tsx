@@ -1,6 +1,6 @@
 "use client";
 
-import { filterAcademicOptions } from "@scholau/core";
+import { filterAcademicOptions } from "@semms/core";
 import { Check, ChevronDown } from "lucide-react";
 import { forwardRef, useRef, useState, type InputHTMLAttributes } from "react";
 import { Input } from "./input";

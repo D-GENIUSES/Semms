@@ -1,9 +1,9 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { qk, type HomeSummary, type ScholauApi } from "@scholau/api";
+import { qk, type HomeSummary, type SemmsApi } from "@semms/api";
 import { emitStreakCelebrationForActivity } from "./emit-streak-celebration";
 
 /** Read the confirmed streak only after the activity has been saved successfully. */
-export async function celebrateActivity(api: ScholauApi, qc: QueryClient, activityKey: string, owner?: string): Promise<void> {
+export async function celebrateActivity(api: SemmsApi, qc: QueryClient, activityKey: string, owner?: string): Promise<void> {
   const previous = qc.getQueryData<HomeSummary>(qk.home())?.streak;
   const [home, profile] = await Promise.all([api.getHomeSummary(), owner ? Promise.resolve({ id: owner }) : api.getMyProfile()]);
   qc.setQueryData(qk.home(), home);

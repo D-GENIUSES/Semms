@@ -3,8 +3,8 @@
 import { useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useScholauApi } from "@scholau/api/react";
-import { bankPaperSchema, paperPublicationIssues, type BankData, type BankRow, type BankMutation, type PastPaper, type PaperQuestion } from "@scholau/core";
+import { useSemmsApi } from "@semms/api/react";
+import { bankPaperSchema, paperPublicationIssues, type BankData, type BankRow, type BankMutation, type PastPaper, type PaperQuestion } from "@semms/core";
 import { BookOpen, ChevronRight, FileUp, FolderOpen, Plus, Search, Trash2 } from "lucide-react";
 import s from "./past-question-bank.module.css";
 
@@ -13,7 +13,7 @@ const yearLabel = (p: PastPaper) => p.kind === "practice" ? "Practice" : p.year 
 const emptyPaper = (id: string): PastPaper => ({ id, title: "Untitled exam", courseCode: "", courseLabel: "", kind: "past", year: "", source: "", sourceReference: "", answerKeyAvailable: false, durationMinutes: null, questions: [], classificationConfirmed: false });
 
 export function PastQuestionBank() {
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const qc = useQueryClient();
   const router = useRouter();
   const path = usePathname();
@@ -105,7 +105,7 @@ export function PastQuestionBank() {
 }
 
 function PaperEditor({ row, bank, onClose, onSaved }: { row: BankRow; bank: BankData; onClose: () => void; onSaved: (row: BankRow) => Promise<void> }) {
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const [record, setRecord] = useState(row);
   const [paper, setPaper] = useState<PastPaper>(structuredClone(row.draft));
   const [course, setCourse] = useState(row.course_id ?? "");

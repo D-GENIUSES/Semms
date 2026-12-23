@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { type SignInInput, signInSchema } from "@scholau/core";
+import { type SignInInput, signInSchema } from "@semms/core";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
@@ -49,7 +49,7 @@ export function SignInForm({ next, context }: { next?: string; context?: AuthCon
   return (
     <>
       <div className="mb-6 flex items-center justify-between gap-3">
-        <Link href="/home" aria-label="Back to ScholAu" className="grid h-9 w-9 place-items-center rounded-full bg-surface-page"><ChevronLeft size={18} /></Link>
+        <Link href="/home" aria-label="Back to Semms" className="grid h-9 w-9 place-items-center rounded-full bg-surface-page"><ChevronLeft size={18} /></Link>
         <h1 className="text-sm font-semibold">Login</h1>
         <Link href="/privacy#contact" className="fixed right-5 top-5 z-30 flex h-9 items-center gap-1.5 rounded-control border border-line bg-white px-2.5 text-xs sm:right-6 sm:top-6"><Headphones size={16} />Support</Link>
       </div>
@@ -86,7 +86,7 @@ export function SignInForm({ next, context }: { next?: string; context?: AuthCon
         </form>
 
         <p className="text-center text-xs text-ink-muted">
-          New to ScholAu?{" "}
+          New to Semms?{" "}
           <Link href={authHref("/sign-up", context)} className="font-semibold text-brand-primary underline-offset-4 hover:underline">
             Create account
           </Link>

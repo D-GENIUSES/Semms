@@ -1,12 +1,12 @@
 /**
 
- * Response/argument types for the ScholAu RPC contract, written from the SQL in
+ * Response/argument types for the Semms RPC contract, written from the SQL in
 
  * supabase/migrations/*_rpc_*.sql. Replace with generated `supabase/types/database.ts` when available.
 
  */
 
-import type { PracticeCorrection, CourseNoteReference, ResolvedCourseNote } from "@scholau/core";
+import type { PracticeCorrection, CourseNoteReference, ResolvedCourseNote } from "@semms/core";
 
 import type {
 
@@ -53,7 +53,7 @@ import type {
 
   Uuid,
 
-} from "@scholau/core";
+} from "@semms/core";
 
 
 

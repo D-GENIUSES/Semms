@@ -3,8 +3,8 @@ import { SITE_DESCRIPTION } from "@/lib/seo";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "ScholAu",
-    short_name: "ScholAu",
+    name: "Semms",
+    short_name: "Semms",
     description: SITE_DESCRIPTION,
     start_url: "/home",
     scope: "/",

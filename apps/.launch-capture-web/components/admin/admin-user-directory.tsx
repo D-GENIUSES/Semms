@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { newRequestKey } from "@scholau/api";
-import type { LecturerOffering } from "@scholau/core";
+import { newRequestKey } from "@semms/api";
+import type { LecturerOffering } from "@semms/core";
 import { adminUsersApi, userManagementError, type ManagedUser } from "@/lib/admin-users-api";
 import { lecturerApi } from "@/lib/lecturer-api";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
@@ -158,7 +158,7 @@ export function AdminUserDirectory({ creationEnabled, initialManageId }: { creat
       </button>
     </div>
     <p className="mb-3 text-[11px] text-ink-muted">Online users appear first. Active anywhere in the app within 90 seconds; refreshes every 15 seconds.</p>
-    <Dialog open={onlineOpen} onOpenChange={setOnlineOpen}><DialogContent className="max-w-md"><DialogTitle>Online in the app · {onlineUsers.data?.total ?? "—"}</DialogTitle><DialogDescription>Users active anywhere in ScholAu within the last 90 seconds, across all directory pages.</DialogDescription>
+    <Dialog open={onlineOpen} onOpenChange={setOnlineOpen}><DialogContent className="max-w-md"><DialogTitle>Online in the app · {onlineUsers.data?.total ?? "—"}</DialogTitle><DialogDescription>Users active anywhere in Semms within the last 90 seconds, across all directory pages.</DialogDescription>
       {onlineUsers.isError ? <Alert tone="warning">Could not load online users. <Button variant="ghost" onClick={() => void onlineUsers.refetch()}>Retry</Button></Alert> : onlineUsers.isPending ? <p role="status">Loading online users…</p> : <>
         <ul className="max-h-[55dvh] overflow-y-auto divide-y divide-line">{onlineUsers.data.items.map(user => <li key={user.id} className="flex items-center gap-2 py-2"><Avatar name={user.display_name || "User"} path={user.avatar_path} size={32} /><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{user.display_name || "User"}</p><p className="truncate text-xs text-ink-muted">{user.email}</p></div><Button variant="ghost" size="sm" onClick={() => { setOnlineOpen(false); void manage(user.id); }}>Manage</Button></li>)}</ul>
         {!onlineUsers.data.items.length ? <p className="text-sm text-ink-muted">No users are currently active.</p> : null}

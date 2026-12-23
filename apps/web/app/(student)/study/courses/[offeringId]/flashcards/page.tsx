@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useParams } from "next/navigation";
-import { useCourseOverview, useLesson } from "@scholau/api/react";
+import { useCourseOverview, useLesson } from "@semms/api/react";
 import { buildExamFlashcards } from "@/lib/lesson-exam-cards";
 import { FlashcardDeck } from "@/components/lesson/flashcard-deck";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
 import { lessonCardText, type ExamFlashcard } from "@/lib/lesson-exam-cards";
-import { splitFlashcardBack } from "@scholau/core";
+import { splitFlashcardBack } from "@semms/core";
 
 function LessonCards({ lessonId, title }: { lessonId: string; title: string }) {
   const lesson = useLesson(lessonId);

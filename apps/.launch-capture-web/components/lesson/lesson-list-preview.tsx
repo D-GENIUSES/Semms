@@ -1,6 +1,6 @@
 "use client";
 
-import type { CourseOverview } from "@scholau/api";
+import type { CourseOverview } from "@semms/api";
 import { useMemo } from "react";
 import { CourseLearningMap } from "@/components/home/course-learning-map";
 import { PageHeader } from "@/components/ui/misc";

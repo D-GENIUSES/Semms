@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { newRequestKey } from "@scholau/api";
-import type { LecturerApplication, LecturerApplicationStatus, LecturerOffering } from "@scholau/core";
+import { newRequestKey } from "@semms/api";
+import type { LecturerApplication, LecturerApplicationStatus, LecturerOffering } from "@semms/core";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
 import { lecturerApi, registrationError } from "@/lib/lecturer-api";
 import { Alert } from "@/components/ui/alert";

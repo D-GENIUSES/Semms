@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import type { LearningTopicInsight } from "@scholau/api";
-import { useLearningInsights } from "@scholau/api/react";
+import type { LearningTopicInsight } from "@semms/api";
+import { useLearningInsights } from "@semms/api/react";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 
 export function LearningInsights() {

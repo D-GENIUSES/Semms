@@ -13,7 +13,7 @@ create table private.course_notification_events (
 alter table private.course_notification_events enable row level security;
 revoke all on private.course_notification_events from public,anon,authenticated;
 create index notifications_course_digest on public.notifications(user_id,(context->>'course_id'),created_at desc) where kind='course_content';
-create or replace function private.notification_event(p_user uuid,p_kind text,p_body text,p_target text,p_key text,p_category text,p_context jsonb default '{}',p_expiry timestamptz default(now()+interval '24 hours'),p_title text default 'ScholAu') returns void
+create or replace function private.notification_event(p_user uuid,p_kind text,p_body text,p_target text,p_key text,p_category text,p_context jsonb default '{}',p_expiry timestamptz default(now()+interval '24 hours'),p_title text default 'Semms') returns void
 language plpgsql security definer set search_path='' as $$
 declare course uuid; summary_key text; code text;
 begin
@@ -33,7 +33,7 @@ begin
      return;
    end if;
    insert into public.notifications(user_id,kind,title,body,safe_target,event_key,category,context,expires_at)
-   select p_user,p_kind,'ScholAu · Course updates','New lessons and practice are available in '||code||'. Open Study to see your course updates.',
+   select p_user,p_kind,'Semms · Course updates','New lessons and practice are available in '||code||'. Open Study to see your course updates.',
      '/study',p_key,p_category,jsonb_build_object('course_id',course,'updates',1),p_expiry
    where exists(select 1 from public.profiles where id=p_user and deactivated_at is null)
    on conflict(event_key) do nothing;

@@ -4,7 +4,7 @@ import { readFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { createArrowPathLevels } from "./arrow-path-levels.mjs";
-const runtime = createRequire(path.join(process.env.PLAY_TEST_RUNTIME ?? path.join(os.tmpdir(), "scholau-play-test-runtime"), "package.json"));
+const runtime = createRequire(path.join(process.env.PLAY_TEST_RUNTIME ?? path.join(os.tmpdir(), "semms-play-test-runtime"), "package.json"));
 const { chromium } = runtime("playwright");
 const local = createRequire(path.resolve("packages/core/package.json"));
 const ts = local("typescript");

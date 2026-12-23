@@ -1,7 +1,7 @@
 import { timingSafeEqual, createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { extractPastPapers } from "@scholau/core/ingestion";
+import { extractPastPapers } from "@semms/core/ingestion";
 import { getCourseMaterialBytes, verifyCourseMaterialObject } from "@/lib/r2-storage";
 
 export const runtime = "nodejs";

@@ -4,15 +4,15 @@ import { MathText } from "@/components/math/math-text";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
-import { qk } from "@scholau/api";
+import { qk } from "@semms/api";
 import { useRouter } from "next/navigation";
 import {
   completeQuizQuestions,
   publishBlockers,
   scheduleStepIssue,
   type QuizEditorStep,
-} from "@scholau/core";
-import type { LecturerQuizDetail, LecturerQuizDraft, LecturerQuizQuestion, QuizAudienceOption } from "@scholau/core";
+} from "@semms/core";
+import type { LecturerQuizDetail, LecturerQuizDraft, LecturerQuizQuestion, QuizAudienceOption } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import { Input, NativeSelect, Textarea } from "@/components/ui/input";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogTitle } from "@/components/ui/dialog";

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { Battle, BattleParticipant } from "@scholau/api";
+import type { Battle, BattleParticipant } from "@semms/api";
 import { Avatar } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 

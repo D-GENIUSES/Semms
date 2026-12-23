@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Parse the ScholAu statistics study-edition PDFs into practice import rows.
+"""Parse the Semms statistics study-edition PDFs into practice import rows.
 
 Answers are taken only from the worked key. Items that do not parse cleanly are
 skipped and listed. MCQ options are shuffled with a fixed seed so the printed
@@ -53,7 +53,7 @@ def clean_lines(page: str) -> list[str]:
         if not line:
             lines.append("")
             continue
-        if line.startswith("SCHOLAU / STATISTICS"):
+        if line.startswith("SEMMS / STATISTICS"):
             continue
         if "Study edition" in line and "STA 111" in line:
             continue

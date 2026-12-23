@@ -47,7 +47,7 @@ async function testWorker() {
   ok(`${origin} worker (processed=${body.processed ?? 0})`);
 }
 
-console.log(`ScholAu production ingestion smoke → ${origin}\n`);
+console.log(`Semms production ingestion smoke → ${origin}\n`);
 await testGemini();
 await testDb();
 await testWorker();

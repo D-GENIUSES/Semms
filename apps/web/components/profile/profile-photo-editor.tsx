@@ -6,7 +6,7 @@ import { AVATAR_PRESETS, avatarPresetIndex } from "@/lib/avatar-presets";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import type { Profile } from "@scholau/api";
+import type { Profile } from "@semms/api";
 import { Avatar } from "@/components/ui/avatar";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -65,9 +65,9 @@ export function ProfilePhotoEditor({ profile, onboarding = false, onInteractionC
 
   function applyAvatar(avatarPath: string | null) {
     setSaved({ base: profile.avatar_path, path: avatarPath });
-    cache.setQueryData<Profile>(["scholau", "profile"], current => current ? { ...current, avatar_path: avatarPath } : current);
+    cache.setQueryData<Profile>(["semms", "profile"], current => current ? { ...current, avatar_path: avatarPath } : current);
     for (const key of ["profile", "leaderboard", "battle", "admin", "social", "public-profile"]) {
-      void cache.invalidateQueries({ queryKey: ["scholau", key] });
+      void cache.invalidateQueries({ queryKey: ["semms", key] });
     }
     router.refresh();
   }

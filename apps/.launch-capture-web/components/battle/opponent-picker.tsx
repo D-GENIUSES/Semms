@@ -1,6 +1,6 @@
 "use client";
 
-import type { FriendPerson } from "@scholau/api";
+import type { FriendPerson } from "@semms/api";
 import { OnlineAvatar } from "@/components/ui/online-avatar";
 import { cn } from "@/lib/utils";
 

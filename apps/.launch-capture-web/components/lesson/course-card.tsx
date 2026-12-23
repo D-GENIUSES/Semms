@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { CatalogOffering, Profile } from "@scholau/api";
-import { pluralize } from "@scholau/core";
+import type { CatalogOffering, Profile } from "@semms/api";
+import { pluralize } from "@semms/core";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/misc";
 

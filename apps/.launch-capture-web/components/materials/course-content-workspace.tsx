@@ -2,8 +2,8 @@
 
 import { Upload } from "lucide-react";
 import { type ChangeEvent, useCallback, useEffect, useState } from "react";
-import { newRequestKey } from "@scholau/api";
-import type { LessonBlock } from "@scholau/core";
+import { newRequestKey } from "@semms/api";
+import type { LessonBlock } from "@semms/core";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";

@@ -2,7 +2,7 @@
 
 import { ChevronRight, Plus } from "lucide-react";
 import Link from "next/link";
-import type { LecturerOffering } from "@scholau/core";
+import type { LecturerOffering } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 

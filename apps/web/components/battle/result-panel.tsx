@@ -8,9 +8,9 @@ import { BookOpen, CheckCircle2, ChevronUp, MinusCircle, XCircle, Trophy, Swords
 import Link from "next/link";
 import { useId, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import type { Battle, BattleRound } from "@scholau/api";
-import { useProfile, useScholauApi } from "@scholau/api/react";
-import { formatXp, formatXpDelta } from "@scholau/core";
+import type { Battle, BattleRound } from "@semms/api";
+import { useProfile, useSemmsApi } from "@semms/api/react";
+import { formatXp, formatXpDelta } from "@semms/core";
 import { ReportDialog } from "@/components/report-dialog";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -127,9 +127,9 @@ function ScoreBox({ label, value, total }: { label: string; value: number | null
 export function RoundRow({ round, battleId }: { round: BattleRound; battleId: string }) {
   const [expanded, setExpanded] = useState(false);
   const id = useId();
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const correction = useQuery({
-    queryKey: ["scholau", "battle", "correction", battleId, round.position],
+    queryKey: ["semms", "battle", "correction", battleId, round.position],
     queryFn: () => api.getBattleCorrection({ battleId, position: round.position }),
     enabled: expanded,
     staleTime: Infinity,

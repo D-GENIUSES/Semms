@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { Share2 } from "lucide-react";
 import { useState } from "react";
-import type { Streak } from "@scholau/api";
-import { formatNumber } from "@scholau/core";
+import type { Streak } from "@semms/api";
+import { formatNumber } from "@semms/core";
 import { StreakSharePanel } from "@/components/home/streak-share";
 import { StreakFlame } from "@/components/icons/streak-flame";
 import { StreakWeekGrid } from "@/components/streak/streak-week-grid";

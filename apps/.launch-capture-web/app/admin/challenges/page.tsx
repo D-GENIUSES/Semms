@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useAdminOfferings } from "@scholau/api/react";
+import { useAdminOfferings } from "@semms/api/react";
 import { AdminPageHeader } from "@/components/admin/shared";
 import { NativeSelect } from "@/components/ui/input";
 import { ChallengeEditor } from "@/components/challenges/challenge-editor";

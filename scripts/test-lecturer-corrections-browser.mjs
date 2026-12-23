@@ -18,7 +18,7 @@ await writeFile(resolve(dir, "entry.tsx"), `import {createRoot} from 'react-dom/
 await new Promise((resolveBuild, reject) => webpack({ mode: "development", devtool: false, entry: resolve(dir, "entry.tsx"), output: { path: dir, filename: "bundle.js" },
   resolve: { extensions: [".tsx", ".ts", ".js", ".json"], alias: {
     "@/lib/supabase/browser": resolve(dir, "supabase.ts"), "@/lib/lecturer-api": resolve(dir, "api.ts"), "next/link": resolve(dir, "link.tsx"),
-    "@": resolve("apps/web"), "@scholau/core": resolve("packages/core/src/index.ts"), "@scholau/api$": resolve("packages/api/src/index.ts"),
+    "@": resolve("apps/web"), "@semms/core": resolve("packages/core/src/index.ts"), "@semms/api$": resolve("packages/api/src/index.ts"),
   }, modules: ["node_modules", resolve("apps/web/node_modules"), resolve("node_modules")] },
   module: { rules: [{ test: /\.tsx?$/, exclude: /node_modules/, use: resolve(dir, "loader.cjs") }] },
 }, (error, stats) => error ? reject(error) : stats.hasErrors() ? reject(new Error(stats.toString({ all: false, errors: true }))) : resolveBuild()));

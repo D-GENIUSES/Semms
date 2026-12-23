@@ -83,6 +83,6 @@ end
 $body$;
 `;
 
-const file = join(tmpdir(), `scholau-sta-${requestKey}.sql`);
+const file = join(tmpdir(), `semms-sta-${requestKey}.sql`);
 writeFileSync(file, sql);
 execSync(`npx supabase db query --linked -f "${file}"`, { stdio: "inherit" });

@@ -25,7 +25,7 @@ function AdministratorAccessRequired() {
         href="/home"
         className="inline-flex min-h-12 items-center rounded-control bg-brand-primary px-5 font-semibold text-ink-inverse hover:bg-brand-primary-hover"
       >
-        Back to ScholAu
+        Back to Semms
       </Link>
     </main>
   );

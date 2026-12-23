@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { LecturerOffering } from "@scholau/core";
+import type { LecturerOffering } from "@semms/core";
 import { adminUserSchema, type AdminUserInput } from "@/lib/admin-users-schema";
 import { lecturerApi } from "@/lib/lecturer-api";
 import { getBrowserSupabase } from "@/lib/supabase/browser";

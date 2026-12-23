@@ -1,5 +1,5 @@
 import { AlertTriangle, CheckCircle2, Circle, CircleDot } from "lucide-react";
-import { COPY } from "@scholau/core";
+import { COPY } from "@semms/core";
 import { cn } from "@/lib/utils";
 
 export type AnswerStatus = "not_answered" | "selected" | "saved" | "unsaved";

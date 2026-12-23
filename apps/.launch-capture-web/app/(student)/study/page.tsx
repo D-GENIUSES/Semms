@@ -17,7 +17,7 @@ import {
   ListChecks,
   Pencil,
 } from "lucide-react";
-import { useHomeSummary, useProfile } from "@scholau/api/react";
+import { useHomeSummary, useProfile } from "@semms/api/react";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 
 export default function StudyIndexPage() {

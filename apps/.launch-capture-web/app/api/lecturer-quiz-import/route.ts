@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { parseRpcError } from "@scholau/api";
-import { generateQuizQuestionsFromSource } from "@scholau/core/ingestion";
-import type { LecturerQuizList } from "@scholau/core";
+import { parseRpcError } from "@semms/api";
+import { generateQuizQuestionsFromSource } from "@semms/core/ingestion";
+import type { LecturerQuizList } from "@semms/core";
 import { getRequestSupabase } from "@/lib/supabase/request";
 
 export const runtime = "nodejs";

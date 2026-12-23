@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { useAttempt } from "@scholau/api/react";
+import { useAttempt } from "@semms/api/react";
 import { PracticePlayer } from "@/components/attempt/practice-player";
 import { ReviewPlayer } from "@/components/attempt/review-player";
 import { Button } from "@/components/ui/button";

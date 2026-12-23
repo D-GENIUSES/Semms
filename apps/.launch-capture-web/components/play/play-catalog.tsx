@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { useProfile, useMyLiveBattle, usePuzzleLibrary } from "@scholau/api/react";
+import { useProfile, useMyLiveBattle, usePuzzleLibrary } from "@semms/api/react";
 import { LiveResumeCard } from "@/components/battle/live-resume-card";
 import { GameIcon } from "./game-icon";
 import "./play.css";

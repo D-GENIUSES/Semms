@@ -9,8 +9,8 @@ import {
   type EditorialFilters,
   type EditorialRow,
   type EditorialType,
-} from "@scholau/api";
-import { useScholauApi } from "@scholau/api/react";
+} from "@semms/api";
+import { useSemmsApi } from "@semms/api/react";
 import { Button } from "@/components/ui/button";
 import { Input, NativeSelect } from "@/components/ui/input";
 import { ConfirmDialog } from "@/components/ui/dialog";
@@ -59,7 +59,7 @@ function Queue({
   fixedCourse: boolean;
   fixedType: boolean;
 }) {
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const qc = useQueryClient();
   const router = useRouter();
   const pathname = usePathname();

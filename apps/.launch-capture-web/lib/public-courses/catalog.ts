@@ -64,7 +64,7 @@ export function topicChecks(topic: PublicTopic) {
 
 export function publicCoursePaths() {
   const paths: { path: string; title: string; description: string }[] = [
-    { path: "/courses", title: "Adeleke University course samples", description: "Free STA and BIO 101 lessons and practice questions on ScholAu." },
+    { path: "/courses", title: "Adeleke University course samples", description: "Free STA and BIO 101 lessons and practice questions on Semms." },
   ];
   for (const course of publicCatalog.courses) {
     paths.push({ path: `/courses/${course.slug}`, title: `${course.code} ${course.title}`, description: course.description });

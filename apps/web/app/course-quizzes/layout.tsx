@@ -10,7 +10,7 @@ export default async function CourseQuizLayout({ children }: { children: ReactNo
   return (
     <div className="min-h-dvh bg-surface-page">
       <header className="border-b border-line p-4">
-        <Link className="inline-flex min-h-11 items-center font-bold" href={home}>ScholAu · My courses</Link>
+        <Link className="inline-flex min-h-11 items-center font-bold" href={home}>Semms · My courses</Link>
       </header>
       <main id="main" className="mx-auto max-w-4xl px-4 py-6 sm:px-6">{children}</main>
     </div>

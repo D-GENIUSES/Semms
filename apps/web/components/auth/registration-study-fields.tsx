@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { Controller, useWatch, type UseFormReturn } from "react-hook-form";
-import { SEMESTER_LABELS, type SignUpInput, type RegistrationAcademicInput } from "@scholau/core";
+import { SEMESTER_LABELS, type SignUpInput, type RegistrationAcademicInput } from "@semms/core";
 import { z } from "zod";
 import { Field } from "@/components/ui/field";
 import { Input, NativeSelect } from "@/components/ui/input";

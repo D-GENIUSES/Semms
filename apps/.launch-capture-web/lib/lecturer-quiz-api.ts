@@ -1,4 +1,4 @@
-import { isApiError, parseRpcError, ScholauApiError, type AnySupabaseClient } from "@scholau/api";
+import { isApiError, parseRpcError, SemmsApiError, type AnySupabaseClient } from "@semms/api";
 import type {
   LecturerQuiz,
   QuizAudienceOption,
@@ -9,7 +9,7 @@ import type {
   LecturerQuizList,
   LecturerQuizQuestion,
   LecturerQuizRoster,
-} from "@scholau/core";
+} from "@semms/core";
 
 import type { CaptureShortcut, WindowActivity } from "./assessment-activity";
 
@@ -19,7 +19,7 @@ export function lecturerQuizApi(client: AnySupabaseClient) {
   async function rpc<T>(name: string, args: Record<string, unknown>): Promise<T> {
     const { data, error, status } = await client.rpc(name, args);
     if (error?.message === "ATTEMPT_LIMIT") {
-      throw new ScholauApiError({ code: "INVALID_STATE", message: "You have used all allowed attempts.", retryable: false });
+      throw new SemmsApiError({ code: "INVALID_STATE", message: "You have used all allowed attempts.", retryable: false });
     }
     if (error) throw parseRpcError(error, status);
     return data as T;

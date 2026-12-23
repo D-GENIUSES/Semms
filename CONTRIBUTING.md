@@ -1,4 +1,4 @@
-# Contributing to SCHOLAU
+# Contributing to SEMMS
 
 ## Preparation
 

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useParams } from "next/navigation";
-import { useCourseOverview } from "@scholau/api/react";
+import { useCourseOverview } from "@semms/api/react";
 import { CourseLearningMap } from "@/components/home/course-learning-map";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
 import { resolveContinueLessonId } from "@/lib/continue-lesson";

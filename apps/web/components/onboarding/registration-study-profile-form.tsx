@@ -4,9 +4,9 @@ import { useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
-import { useScholauApi } from "@scholau/api/react";
-import { newRequestKey } from "@scholau/api";
-import { registrationAcademicMetadata, registrationAcademicSchema, type RegistrationAcademicInput } from "@scholau/core";
+import { useSemmsApi } from "@semms/api/react";
+import { newRequestKey } from "@semms/api";
+import { registrationAcademicMetadata, registrationAcademicSchema, type RegistrationAcademicInput } from "@semms/core";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -18,7 +18,7 @@ export function RegistrationStudyProfileForm({ initialValues, onCompleted }: {
   initialValues: RegistrationAcademicInput | null;
   onCompleted: (hasCatalogueProfile: boolean) => void;
 }) {
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const queryClient = useQueryClient();
   const [error, setError] = useState<string | null>(null);
   const intent = useRef<{ selection: string; requestKey: string } | null>(null);
@@ -42,7 +42,7 @@ export function RegistrationStudyProfileForm({ initialValues, onCompleted }: {
       // Server route guards read JWT metadata, not just the returned user object.
       const refreshed = await client.auth.refreshSession();
       if (refreshed.error) throw refreshed.error;
-      await queryClient.invalidateQueries({ queryKey: ["scholau", "profile"] });
+      await queryClient.invalidateQueries({ queryKey: ["semms", "profile"] });
       onCompleted(Boolean(values.catalogProfile));
     } catch {
       setError("Your study details could not be saved. Check your connection and try again.");

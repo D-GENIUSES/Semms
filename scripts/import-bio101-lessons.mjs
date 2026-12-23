@@ -114,7 +114,7 @@ where c.code = 'BIO 101' and lv.status = 'published'
 order by m.position, l.position;
 `;
 
-const sqlFile = join(tmpdir(), `scholau-bio101-${requestKey}.sql`);
+const sqlFile = join(tmpdir(), `semms-bio101-${requestKey}.sql`);
 writeFileSync(sqlFile, sql, "utf8");
 try {
   execSync(`npx supabase db query --linked -f "${sqlFile}"`, { cwd: root, stdio: "inherit" });

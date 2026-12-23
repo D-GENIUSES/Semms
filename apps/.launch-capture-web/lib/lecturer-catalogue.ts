@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { NIGERIAN_UNIVERSITIES } from "@scholau/core";
+import { NIGERIAN_UNIVERSITIES } from "@semms/core";
 
 const named = z.object({ id: z.string().uuid(), name: z.string() });
 export const lecturerCatalogueSchema = z.object({

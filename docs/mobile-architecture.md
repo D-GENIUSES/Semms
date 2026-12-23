@@ -1,4 +1,4 @@
-# Scholau mobile architecture specification
+# Semms mobile architecture specification
 
 Audit date: 7 December 2026. Status: architecture defined; implementation and release gates remain open.
 
@@ -46,7 +46,7 @@ No authenticated browser or Android walkthrough was performed in this audit. Ful
 
 ### Verified source
 
-- `packages/api/src/client.ts` injects a Supabase client into `createScholauApi`. It defines client platform/build/API-version headers and request keys for selected mutations. This is a suitable reuse boundary.
+- `packages/api/src/client.ts` injects a Supabase client into `createSemmsApi`. It defines client platform/build/API-version headers and request keys for selected mutations. This is a suitable reuse boundary.
 - `packages/api/src/react.tsx` uses React Query and an API context. However, `useMaterialIngestionJob` fetches a relative `/api/material-ingestion` URL with browser cookie credentials. This requires transport injection for native use.
 - `packages/api/src/realtime.ts` uses private channels and refetches authoritative state on reconnect. Keep the signal/refetch model.
 - `packages/core` exposes domain utilities separately from `./ingestion`, but its package dependencies still include `@google/genai`; ingestion includes `Buffer`, `process.env` and `node:crypto`. Do not ship the server ingestion module to mobile.
@@ -55,7 +55,7 @@ No authenticated browser or Android walkthrough was performed in this audit. Ful
 
 ### Proposed package contracts
 
-Keep the existing repository authoritative for backend migrations and shared-package source. Publish immutable, versioned builds of `@scholau/core`, `@scholau/api` and `@scholau/tokens` to an access-controlled registry; mobile consumes pinned versions in its own lockfile. Registry choice is unresolved; GitHub Packages is a candidate given the existing GitHub workflow. Publishability and registry privacy are separate: replace the publication-blocking manifest flag only as part of a configured private registry release.
+Keep the existing repository authoritative for backend migrations and shared-package source. Publish immutable, versioned builds of `@semms/core`, `@semms/api` and `@semms/tokens` to an access-controlled registry; mobile consumes pinned versions in its own lockfile. Registry choice is unresolved; GitHub Packages is a candidate given the existing GitHub workflow. Publishability and registry privacy are separate: replace the publication-blocking manifest flag only as part of a configured private registry release.
 
 - Core: domain types, schemas, formatting, assessment presentation helpers. Move AI/file-processing dependencies to a server-only package or entry point with an enforced import boundary.
 - API: Supabase RPC adapter, exported response types, errors, query keys, React hooks, realtime; inject HTTP base URL, access-token getter and fetch implementation. Typed HTTP errors must distinguish 401/403, conflict, validation, rate limit and retryable transport failures.

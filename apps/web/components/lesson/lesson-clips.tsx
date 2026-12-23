@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import type { Lesson, LessonVideo } from "@scholau/api";
-import { useReviewLessonVideo } from "@scholau/api/react";
+import type { Lesson, LessonVideo } from "@semms/api";
+import { useReviewLessonVideo } from "@semms/api/react";
 import { Button } from "@/components/ui/button";
 import { InlineError } from "@/components/ui/states";
 import { curatedVideosForLesson } from "./curated-video-library";

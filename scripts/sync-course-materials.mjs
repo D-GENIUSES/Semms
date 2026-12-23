@@ -6,9 +6,9 @@ import { createHash } from 'node:crypto';
 
 const [directory = '.content-sync', mode = 'validate', course] = process.argv.slice(2);
 if (!['validate', 'drafts', 'publish'].includes(mode)) throw new Error('Mode must be validate, drafts, or publish');
-const origin = process.env.SCHOLAU_SITE_URL;
-const token = process.env.SCHOLAU_ADMIN_ACCESS_TOKEN;
-if (!origin || !token) throw new Error('Set SCHOLAU_SITE_URL and SCHOLAU_ADMIN_ACCESS_TOKEN privately');
+const origin = process.env.SEMMS_SITE_URL;
+const token = process.env.SEMMS_ADMIN_ACCESS_TOKEN;
+if (!origin || !token) throw new Error('Set SEMMS_SITE_URL and SEMMS_ADMIN_ACCESS_TOKEN privately');
 const base = new URL(origin);
 if (base.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(base.hostname)) throw new Error('Use HTTPS');
 const manifest = JSON.parse(await readFile(path.join(directory, 'manifest.json'), 'utf8'));

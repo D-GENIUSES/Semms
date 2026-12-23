@@ -1,7 +1,7 @@
 "use client";
 
 import { MathText } from "@/components/math/math-text";
-import { briefFlashcardBack } from "@scholau/core";
+import { briefFlashcardBack } from "@semms/core";
 import { ArrowLeft, SkipForward } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";

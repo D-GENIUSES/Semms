@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ChevronDown, ChevronRight, Clock } from "lucide-react";
-import type { CourseModule } from "@scholau/api";
+import type { CourseModule } from "@semms/api";
 import { Card } from "@/components/ui/card";
 import { LessonStateBadge } from "@/components/lesson/lesson-state-badge";
 

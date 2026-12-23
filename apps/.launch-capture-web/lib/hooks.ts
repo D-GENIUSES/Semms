@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { serverClock } from "@scholau/core";
+import { serverClock } from "@semms/core";
 
 function subscribeOnline(cb: () => void) {
   window.addEventListener("online", cb);

@@ -1,4 +1,4 @@
-import { solutionLines } from "@scholau/core";
+import { solutionLines } from "@semms/core";
 import { MathText } from "./math-text";
 
 export function SolutionWalkthrough({

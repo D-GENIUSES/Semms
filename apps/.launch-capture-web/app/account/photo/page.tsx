@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getServerApi, getServerSupabase } from "@/lib/supabase/server";
-import { isApiError } from "@scholau/api";
+import { isApiError } from "@semms/api";
 import { ProfilePhotoEditor } from "@/components/profile/profile-photo-editor";
 import { PageHeader } from "@/components/ui/misc";
 import { ServiceUnavailable } from "@/components/service-unavailable";

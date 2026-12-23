@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { HomeSummary, ScholauApi } from "@scholau/api";
-import { ScholauApiProvider, useCompleteLesson, useHomeSummary } from "@scholau/api/react";
+import type { HomeSummary, SemmsApi } from "@semms/api";
+import { SemmsApiProvider, useCompleteLesson, useHomeSummary } from "@semms/api/react";
 import { ShellFrame } from "@/components/shell/shell-frame";
 import { StatsPanel } from "@/components/home/side-panels";
 import { Button } from "@/components/ui/button";
@@ -29,9 +29,9 @@ export function FirstLessonPreview() {
         return { server_time: stamp, lesson_id: "preview-lesson", state: "completed", completed_at: stamp,
           already_completed: already, first_lesson_completed: !already, xp_awarded: 0, xp_capped: false, xp_total: 10, streak: streak() };
       },
-    } as unknown as ScholauApi;
+    } as unknown as SemmsApi;
   });
-  return <QueryClientProvider client={client}><ScholauApiProvider api={api}><PreviewLesson /></ScholauApiProvider></QueryClientProvider>;
+  return <QueryClientProvider client={client}><SemmsApiProvider api={api}><PreviewLesson /></SemmsApiProvider></QueryClientProvider>;
 }
 
 function PreviewLesson() {

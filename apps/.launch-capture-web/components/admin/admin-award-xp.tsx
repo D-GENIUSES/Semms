@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { newRequestKey, qk } from "@scholau/api";
+import { newRequestKey, qk } from "@semms/api";
 import { adminUsersApi, type ManagedUser } from "@/lib/admin-users-api";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -34,7 +34,7 @@ export function AdminAwardXp({ user, disabled = false, onBusyChange }: { user: M
       setBalance(result.xp_total);
       setNotice(`${result.amount.toLocaleString("en-GB")} XP added to ${user.display_name || user.email || "this user"}. Balance: ${result.xp_total.toLocaleString("en-GB")} XP.`);
       request.current = null; setAmount(""); setNote("");
-      void Promise.all([qk.profile(), qk.home(), ["scholau", "xp"], ["scholau", "leaderboard"], qk.admin.all].map(queryKey => qc.invalidateQueries({ queryKey })));
+      void Promise.all([qk.profile(), qk.home(), ["semms", "xp"], ["semms", "leaderboard"], qk.admin.all].map(queryKey => qc.invalidateQueries({ queryKey })));
     } catch (err) {
       const code = (err as { code?: string })?.code;
       setError(code === "FORBIDDEN" ? "Only an active administrator can add XP." : code === "NOT_FOUND" ? "This user no longer has an application profile." : code === "VALIDATION_FAILED" ? "Enter a positive whole number within the supported XP balance range." : "The award could not be confirmed. Retry with the same amount and note to avoid adding it twice.");

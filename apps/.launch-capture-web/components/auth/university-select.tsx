@@ -1,6 +1,6 @@
 "use client";
 
-import { NIGERIAN_UNIVERSITIES } from "@scholau/core";
+import { NIGERIAN_UNIVERSITIES } from "@semms/core";
 import type { Ref } from "react";
 import { Field } from "@/components/ui/field";
 import { SearchSelect } from "@/components/ui/search-select";

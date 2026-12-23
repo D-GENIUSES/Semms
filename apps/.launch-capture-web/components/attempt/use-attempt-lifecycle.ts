@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Attempt, Streak } from "@scholau/api";
-import { useHomeSummary, useProfile, useSubmitAttempt } from "@scholau/api/react";
+import type { Attempt, Streak } from "@semms/api";
+import { useHomeSummary, useProfile, useSubmitAttempt } from "@semms/api/react";
 import { useAnalytics } from "@/lib/analytics";
 import { emitStreakCelebrationForActivity } from "@/lib/emit-streak-celebration";
 import { useServerCountdown } from "@/lib/hooks";

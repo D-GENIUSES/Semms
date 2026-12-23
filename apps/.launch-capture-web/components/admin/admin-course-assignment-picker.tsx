@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { LecturerOffering } from "@scholau/core";
+import type { LecturerOffering } from "@semms/core";
 import {
   facultiesFromOfferings,
   groupIsSelected,

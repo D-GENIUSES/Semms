@@ -10,8 +10,8 @@ import {
   type IngestionLesson,
   type IngestionQuestion,
   type TopicOutline,
-} from "@scholau/core/ingestion";
-import type { LessonBlock } from "@scholau/core";
+} from "@semms/core/ingestion";
+import type { LessonBlock } from "@semms/core";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getCourseMaterialBytes, verifyCourseMaterialObject } from "@/lib/r2-storage";
 

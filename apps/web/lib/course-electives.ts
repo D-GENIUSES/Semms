@@ -1,4 +1,4 @@
-import type { CatalogOffering } from "@scholau/api";
+import type { CatalogOffering } from "@semms/api";
 
 export function electiveGroups(offerings: CatalogOffering[]) {
   const groups = new Map<string, { name: string; count: number; required: boolean; offerings: CatalogOffering[] }>();

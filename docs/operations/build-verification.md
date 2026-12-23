@@ -20,7 +20,7 @@ Verified on 18 October 2026 using Node.js 24 and pnpm 12.11.2 in an isolated che
 | Browser smoke checks | 15 passed: five public pages, six protected-route redirects, three API access guards, and mobile sign-in overflow. No browser page errors. |
 | Lecturer list regression | Five isolated browser checks passed: initial loading, status filtering, empty results, service errors, and recovery. No browser page errors. |
 
-The production server was started with `pnpm --filter @scholau/web start --hostname 127.0.0.1 --port 3128`. Browser checks used headless Microsoft Edge. Lecturer-list checks used mocked API responses and the actual component.
+The production server was started with `pnpm --filter @semms/web start --hostname 127.0.0.1 --port 3128`. Browser checks used headless Microsoft Edge. Lecturer-list checks used mocked API responses and the actual component.
 
 ## Scope
 

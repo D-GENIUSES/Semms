@@ -11,7 +11,7 @@ Apply `20261020001000_pending_provider_registration.sql` after the completion pa
 
 ## Hosted configuration
 
-1. Configure a Google Auth Platform external app named ScholAu.
+1. Configure a Google Auth Platform external app named Semms.
 2. Create a Web application OAuth client. Use the Supabase dashboard's exact callback URL
    as an authorized redirect URI: `https://gbcegscbkzfxldvdiqdf.supabase.co/auth/v1/callback`.
 3. Enable Google under Supabase Authentication providers and enter the client ID and secret.

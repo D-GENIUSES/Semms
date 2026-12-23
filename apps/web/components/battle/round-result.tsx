@@ -1,6 +1,6 @@
 "use client";
 
-import type { BattleRoundResult, BattleRoundStatus } from "@scholau/api";
+import type { BattleRoundResult, BattleRoundStatus } from "@semms/api";
 
 const LABELS: Record<BattleRoundStatus, { text: string; icon: string }> = {
   correct: { text: "Correct", icon: "✅" },

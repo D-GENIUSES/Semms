@@ -1,4 +1,4 @@
--- ScholAu migration 1: academic hierarchy, curriculum and identity.
+-- Semms migration 1: academic hierarchy, curriculum and identity.
 -- All timestamps are timestamptz (UTC). Calendar dates used for streaks and daily caps are
 -- derived server-side in Africa/Lagos.
 

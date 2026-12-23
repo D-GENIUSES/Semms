@@ -29,8 +29,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
     const { view } = await searchParams;
     if ((Array.isArray(view) ? view[0] : view) === "practice") redirect("/home");
     return <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "ScholAu", url: `${SITE_URL}/` }).replace(/</g, "\\u003c") }} />
-      <Suspense fallback={<LoadingState variant="home" label="Opening ScholAu…" />}><GuestExperience /></Suspense>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Semms", url: `${SITE_URL}/` }).replace(/</g, "\\u003c") }} />
+      <Suspense fallback={<LoadingState variant="home" label="Opening Semms…" />}><GuestExperience /></Suspense>
     </>;
   }
   const summaryRequest = getSessionApi().then(api => api.getHomeSummary()).catch(() => undefined);

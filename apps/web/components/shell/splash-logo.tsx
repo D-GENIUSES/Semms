@@ -1,4 +1,4 @@
-/** Standalone white ScholAu mark, rendered in the first HTML. */
+/** Standalone white Semms mark, rendered in the first HTML. */
 export function SplashLogo() {
   return (
     <svg width="512" height="512" viewBox="0 0 512 512" aria-hidden="true" focusable="false">

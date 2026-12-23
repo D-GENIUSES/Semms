@@ -1,6 +1,6 @@
 "use client";
 
-import { parseRpcError } from "@scholau/api";
+import { parseRpcError } from "@semms/api";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
 
 const PUSH_DEVICE_CACHE = "scholau-push-device";
@@ -11,7 +11,7 @@ export type PushDeviceState = { key: string; owner: string; enabled: boolean; va
 export function pushSupportMessage(): string | null {
   if (!window.isSecureContext) return "Notifications need a secure HTTPS connection.";
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  if (ios && !window.matchMedia("(display-mode: standalone)").matches && !(navigator as Navigator & { standalone?: boolean }).standalone) return "On iPhone or iPad, use Share → Add to Home Screen, open ScholAu from that icon, then enable notifications.";
+  if (ios && !window.matchMedia("(display-mode: standalone)").matches && !(navigator as Navigator & { standalone?: boolean }).standalone) return "On iPhone or iPad, use Share → Add to Home Screen, open Semms from that icon, then enable notifications.";
   if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return "This browser does not support push notifications. Your inbox is still available.";
   if (Notification.permission === "denied") return "Open this site’s browser settings, change Notifications from Block to Allow, then return and tap Enable notifications.";
   return null;
@@ -103,7 +103,7 @@ export async function enableBrowserPush(publicKey: string, owner: string) {
     if (error) {
       const details = subscription.toJSON();
       // Provider hostname and lengths only: never log an endpoint or encryption keys.
-      console.warn("ScholAu push registration rejected", JSON.stringify({
+      console.warn("Semms push registration rejected", JSON.stringify({
         code: error.code, reason: error.hint || error.message,
         provider: new URL(subscription.endpoint).hostname,
         publicKeyLength: details.keys?.p256dh?.length, authKeyLength: details.keys?.auth?.length,

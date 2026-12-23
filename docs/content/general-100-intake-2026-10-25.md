@@ -1,6 +1,6 @@
 # General 100-level materials intake — 25 October 2026
 
-Published to the existing ScholAu database and private course-material storage.
+Published to the existing Semms database and private course-material storage.
 
 - 144 input files, including 22 byte-identical duplicates.
 - 69 verified course downloads registered across 18 canonical courses.

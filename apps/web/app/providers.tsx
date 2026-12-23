@@ -4,8 +4,8 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { QueryCache, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { createScholauApi, isApiError } from "@scholau/api";
-import { ScholauApiProvider } from "@scholau/api/react";
+import { createSemmsApi, isApiError } from "@semms/api";
+import { SemmsApiProvider } from "@semms/api/react";
 import { StreakCelebrationHost } from "@/components/lesson/streak-celebration-host";
 import { installFeedbackSoundUnlock } from "@/lib/feedback-sounds";
 import { InstallPromptProvider } from "@/components/shell/install-prompt-provider";
@@ -33,7 +33,7 @@ export function Providers({ children, appVersion }: { children: ReactNode; appVe
       if (idle !== undefined) window.cancelIdleCallback(idle);
     };
   }, []);
-  const [api] = useState(() => createScholauApi(getBrowserSupabase()));
+  const [api] = useState(() => createSemmsApi(getBrowserSupabase()));
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -81,9 +81,9 @@ export function Providers({ children, appVersion }: { children: ReactNode; appVe
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ScholauApiProvider api={api}>
+      <SemmsApiProvider api={api}>
         <InstallPromptProvider><AnalyticsProvider><AuthReturnTiming /><StreakCelebrationHost />{children}{backgroundReady ? <BackgroundServices appVersion={appVersion} /> : null}</AnalyticsProvider></InstallPromptProvider>
-      </ScholauApiProvider>
+      </SemmsApiProvider>
     </QueryClientProvider>
   );
 }

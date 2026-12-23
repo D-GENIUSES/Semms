@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 export default function LecturerError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
-    console.error("[scholau]", error.digest ?? "lecturer-ui", error);
+    console.error("[semms]", error.digest ?? "lecturer-ui", error);
   }, [error]);
 
   return (

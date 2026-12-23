@@ -1,6 +1,6 @@
 "use client";
 
-import { useNotifications, useScholauApi, useUserSignals } from "@scholau/api/react";
+import { useNotifications, useSemmsApi, useUserSignals } from "@semms/api/react";
 import { useEffect, useRef, useState } from "react";
 import { installNotificationSoundUnlock, playNotificationChime } from "@/lib/notification-sound";
 
@@ -9,7 +9,7 @@ import { installNotificationSoundUnlock, playNotificationChime } from "@/lib/not
  * inbox gains an id after the first snapshot for this account.
  */
 export function NotificationLive() {
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const [userId, setUserId] = useState<string | undefined>();
 
   useEffect(() => {

@@ -7,8 +7,8 @@ import {
   type EditorialDetail,
   type EditorialDocument,
   type EditorialType,
-} from "@scholau/api";
-import { useScholauApi } from "@scholau/api/react";
+} from "@semms/api";
+import { useSemmsApi } from "@semms/api/react";
 import { Button } from "@/components/ui/button";
 import { Input, NativeSelect, Textarea } from "@/components/ui/input";
 import {
@@ -776,7 +776,7 @@ export function EditorialItemPanel({
   onClose: () => void;
   onOpen: (id: string) => void;
 }) {
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const qc = useQueryClient();
   const query = useEditorialItem(type, id);
   const context = useEditorialContext();

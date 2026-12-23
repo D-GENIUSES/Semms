@@ -1,4 +1,4 @@
--- ScholAu migration 8: scheduled jobs (Supabase Cron / pg_cron).
+-- Semms migration 8: scheduled jobs (Supabase Cron / pg_cron).
 -- The sweep is the durable path that completes abandoned activity without either client:
 -- queue matching/expiry, invitation/ready-window expiry, countdown->active, battle finalization,
 -- overdue attempt finalization, slot reconciliation and outbox dispatch. Reads such as

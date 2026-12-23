@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, ChevronRight, FileQuestion } from "lucide-react";
 import { useMemo } from "react";
-import { useCourseOverview, usePastPapers } from "@scholau/api/react";
-import { pastPaperCourseKey, pastPaperSession } from "@scholau/core";
+import { useCourseOverview, usePastPapers } from "@semms/api/react";
+import { pastPaperCourseKey, pastPaperSession } from "@semms/core";
 import styles from "./past-questions.module.css";
 
 
-type PastPaper = Omit<import("@scholau/core").PastPaper, "questions"> & { questionCount: number };
+type PastPaper = Omit<import("@semms/core").PastPaper, "questions"> & { questionCount: number };
 type PaperRow = { key: string; title: string; href: string };
 const titleCollator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 

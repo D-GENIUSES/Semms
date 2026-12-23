@@ -1,6 +1,6 @@
 import { Equation, MathText } from "@/components/math/math-text";
 import { WorkedExample } from "@/components/math/worked-example";
-import type { LessonBlock } from "@scholau/core";
+import type { LessonBlock } from "@semms/core";
 import { AlertTriangle, ImageIcon } from "lucide-react";
 
 type RawBlock = Record<string, unknown>;

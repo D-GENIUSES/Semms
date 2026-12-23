@@ -2,8 +2,8 @@
 
 import { RefreshCw } from "lucide-react";
 import { useEffect } from "react";
-import type { Battle } from "@scholau/api";
-import { COPY } from "@scholau/core";
+import type { Battle } from "@semms/api";
+import { COPY } from "@semms/core";
 import { ReportDialog } from "@/components/report-dialog";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";

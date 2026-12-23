@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import styles from "./product-tour.module.css";
 
 const steps = [
-  { target: '[data-tour="home"]', title: "Welcome to ScholAu", text: "Your courses and daily plan live here. Let’s take a quick look." },
+  { target: '[data-tour="home"]', title: "Welcome to Semms", text: "Your courses and daily plan live here. Let’s take a quick look." },
   { target: '[data-tour="course"]', title: "Start with a course", text: "Open a course to find your lessons and learning materials.", empty: "Tap Browse courses to choose your courses and start learning." },
   { target: '[data-tour="practice"]', title: "Put it into practice", text: "Use flashcards, quizzes, mock exams and past questions to check what you know.", empty: "Once you choose a course, its available practice tools appear here." },
   { target: '#plan-your-day', title: "Make a little plan", text: "Add your timetable, a task or a countdown for your next exam." },
@@ -27,7 +27,7 @@ export function ProductTour({ owner, ready }: { owner: string; ready: boolean })
   const previousFocus = useRef<HTMLElement | null>(null);
   const key = `scholau.tour.v1:${owner}`;
   const status = useQuery({
-    queryKey: ["scholau", "product-tour", owner],
+    queryKey: ["semms", "product-tour", owner],
     enabled: ready,
     queryFn: async () => {
       const result = await getBrowserSupabase().rpc("get_product_tour_v1");
@@ -43,7 +43,7 @@ export function ProductTour({ owner, ready }: { owner: string; ready: boolean })
       if (result.error) throw result.error;
     },
     retry: 2,
-    onSuccess: () => { client.setQueryData(["scholau", "product-tour", owner], { completed: true, profile_ready: true }); },
+    onSuccess: () => { client.setQueryData(["semms", "product-tour", owner], { completed: true, profile_ready: true }); },
   });
   useEffect(() => {
     const timer = window.setTimeout(() => {

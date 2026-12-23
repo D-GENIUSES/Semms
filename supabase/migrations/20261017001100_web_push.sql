@@ -17,7 +17,7 @@ create table private.notification_preferences (
   quiet_start time not null default '22:00', quiet_end time not null default '08:00',
   updated_at timestamptz not null default now(), configured boolean not null default false, check(quiet_start<>quiet_end)
 );
-alter table public.notifications add column title text not null default 'ScholAu';
+alter table public.notifications add column title text not null default 'Semms';
 alter table public.notifications add column category text not null default 'account'
   check(category in('activity','academic','announcement','account','reminder'));
 alter table public.notifications add column expires_at timestamptz not null default (now()+interval '24 hours');
@@ -160,7 +160,7 @@ begin
 end $$;
 create trigger prepare_push_metadata before insert on public.notifications for each row execute function private.prepare_notification();
 create trigger queue_notification_push after insert on public.notifications for each row execute function private.queue_notification_push();
-create function private.notification_event(p_user uuid,p_kind text,p_body text,p_target text,p_key text,p_category text,p_context jsonb default '{}',p_expiry timestamptz default(now()+interval '24 hours'),p_title text default 'ScholAu') returns void
+create function private.notification_event(p_user uuid,p_kind text,p_body text,p_target text,p_key text,p_category text,p_context jsonb default '{}',p_expiry timestamptz default(now()+interval '24 hours'),p_title text default 'Semms') returns void
 language sql security definer set search_path='' as $$
  insert into public.notifications(user_id,kind,title,body,safe_target,event_key,category,context,expires_at)
  select p_user,p_kind,p_title,p_body,p_target,p_key,p_category,p_context,p_expiry

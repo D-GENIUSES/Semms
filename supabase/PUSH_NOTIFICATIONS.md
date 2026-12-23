@@ -34,7 +34,7 @@ browser timezone, falling back to Africa/Lagos. Qualifying activity uses activit
 converted to the user's timezone; it does not change the application's existing streak calculation.
 Reminders send once per local calendar date and expire at the following local midnight. Timezone
 changes can create a different local date. Browsers and operating systems control final display
-timing; server quiet hours govern when ScholAu submits a message to the push service.
+timing; server quiet hours govern when Semms submits a message to the push service.
 
 Jobs use two-minute leases and at most eight attempts; transient failures use bounded exponential
 backoff and Retry-After. Accepted means accepted by the provider, not delivered. Transport is

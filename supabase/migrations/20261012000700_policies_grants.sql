@@ -1,4 +1,4 @@
--- ScholAu migration 7: RLS, grants, function execute allowlist, Realtime and Storage authorization.
+-- Semms migration 7: RLS, grants, function execute allowlist, Realtime and Storage authorization.
 -- Deny by default: RLS on every table, no client mutation grants anywhere, narrow SELECT policies only
 -- where the access matrix allows direct reads. Answer keys and attempt/battle internals are RPC-only.
 

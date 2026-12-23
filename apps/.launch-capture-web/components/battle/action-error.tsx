@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { isApiError } from "@scholau/api";
+import { isApiError } from "@semms/api";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { InlineError } from "@/components/ui/states";

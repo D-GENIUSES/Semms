@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import type { Profile } from "@scholau/api";
-import { COPY, NIGERIAN_UNIVERSITIES, SEMESTER_LABELS, type RegistrationAcademicInput } from "@scholau/core";
+import type { Profile } from "@semms/api";
+import { COPY, NIGERIAN_UNIVERSITIES, SEMESTER_LABELS, type RegistrationAcademicInput } from "@semms/core";
 import { ChangeLimitNotice } from "@/components/onboarding/change-limit-notice";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";

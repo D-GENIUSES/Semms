@@ -2,9 +2,9 @@
 
 | Workspace | Responsibility | Public entry points |
 | --- | --- | --- |
-| `@scholau/api` | Supabase client, contracts, queries, and hooks. | `@scholau/api`, `@scholau/api/react` |
-| `@scholau/core` | Domain types, validation, and utilities. | `@scholau/core` |
-| `@scholau/tokens` | Shared visual tokens and styles. | `@scholau/tokens`, `@scholau/tokens/theme.css`, `@scholau/tokens/tokens.json`, `@scholau/tokens/tailwind-preset` |
+| `@semms/api` | Supabase client, contracts, queries, and hooks. | `@semms/api`, `@semms/api/react` |
+| `@semms/core` | Domain types, validation, and utilities. | `@semms/core` |
+| `@semms/tokens` | Shared visual tokens and styles. | `@semms/tokens`, `@semms/tokens/theme.css`, `@semms/tokens/tokens.json`, `@semms/tokens/tailwind-preset` |
 
 Each package declares its exports in `package.json`. Use those entry points and avoid dependencies on `apps/web`. These private workspaces are consumed as source within the monorepo.
 

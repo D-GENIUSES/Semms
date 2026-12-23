@@ -1,8 +1,8 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-import { createScholauApi } from "@scholau/api";
-import { ServerClock } from "@scholau/core";
+import { createSemmsApi } from "@semms/api";
+import { ServerClock } from "@semms/core";
 import { SUPABASE_ANON_KEY, SUPABASE_URL, webClientHeaders } from "@/lib/env";
 
 /** Per-request SSR client bound to the user's auth cookies. */
@@ -24,5 +24,5 @@ export async function getServerSupabase() {
 }
 
 export async function getServerApi(client?: Awaited<ReturnType<typeof getServerSupabase>>) {
-  return createScholauApi(client ?? await getServerSupabase(), { clock: new ServerClock() });
+  return createSemmsApi(client ?? await getServerSupabase(), { clock: new ServerClock() });
 }

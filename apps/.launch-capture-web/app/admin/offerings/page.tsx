@@ -5,9 +5,9 @@ import { useQuery } from "@tanstack/react-query";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
-import type { AdminOfferingRow } from "@scholau/api";
-import { useAdminOfferings, useScholauApi } from "@scholau/api/react";
-import { formatDate } from "@scholau/core";
+import type { AdminOfferingRow } from "@semms/api";
+import { useAdminOfferings, useSemmsApi } from "@semms/api/react";
+import { formatDate } from "@semms/core";
 import { type Column, DataTable } from "@/components/admin/data-table";
 import { PublishActions } from "@/components/admin/publish-actions";
 import { AdminErrorState, StatusBadge } from "@/components/admin/shared";
@@ -28,7 +28,7 @@ const defaults = (scope: string): Filters => ({ scope, search: "", level: "", se
 
 function OfferingsBrowser() {
   const query = useAdminOfferings();
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const catalogue = useQuery({
     queryKey: ["admin", "faculty-catalogue"],
     queryFn: async () => {

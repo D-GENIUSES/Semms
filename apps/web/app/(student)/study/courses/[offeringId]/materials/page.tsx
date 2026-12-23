@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Check, ChevronRight } from "lucide-react";
 import { use } from "react";
-import { useCourseOverview } from "@scholau/api/react";
+import { useCourseOverview } from "@semms/api/react";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 import { courseMaterialOutline } from "@/lib/course-material-outline";
 import styles from "./materials.module.css";

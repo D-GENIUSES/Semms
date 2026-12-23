@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { type ReactNode, Suspense, useEffect, useRef, useState } from "react";
-import { useHomeSummary, useJoinQueue, useLeaveQueue, useMyLiveBattle } from "@scholau/api/react";
+import { useHomeSummary, useJoinQueue, useLeaveQueue, useMyLiveBattle } from "@semms/api/react";
 import { BattleActionError } from "@/components/battle/action-error";
 import { NoOpponent, QueueWaiting } from "@/components/battle/queue-view";
 import { Button } from "@/components/ui/button";

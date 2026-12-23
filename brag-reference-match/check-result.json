@@ -203,7 +203,7 @@
           },
           {
             "selector": "#phone > div:nth-of-type(5)",
-            "text": "ScholAu",
+            "text": "Semms",
             "fontPx": 6.55,
             "time": 0,
             "seconds": 1.875
@@ -902,7 +902,7 @@
   "saved": {
     "id": "8f9b2fe8-0718-46e0-9d7f-e66366772133",
     "revision": "20109e15-6f14-46fd-ba55-c3e281867b2b",
-    "report": "C:\\Users\\DELL\\Desktop\\scholau\\SCHOLAU\\brag-reference-match\\.hyperframes\\artifacts\\checks\\8f9b2fe8-0718-46e0-9d7f-e66366772133.json",
+    "report": "C:\\Users\\DELL\\Desktop\\semms\\SEMMS\\brag-reference-match\\.hyperframes\\artifacts\\checks\\8f9b2fe8-0718-46e0-9d7f-e66366772133.json",
     "attribution": "recorded-revision"
   },
   "_meta": {

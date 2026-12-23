@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { generateGeminiJson } from "@scholau/core/ingestion";
+import { generateGeminiJson } from "@semms/core/ingestion";
 import { getRequestSupabase } from "@/lib/supabase/request";
 
 export const runtime = "nodejs";

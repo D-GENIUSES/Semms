@@ -87,7 +87,7 @@ export function SharedStudyPlayer({
           </div>
         ) : null}
       </div>
-      {feedback || unavailable ? <Button asChild className="mt-5 w-full"><Link href="/home">Keep practising on ScholAu</Link></Button> : null}
+      {feedback || unavailable ? <Button asChild className="mt-5 w-full"><Link href="/home">Keep practising on Semms</Link></Button> : null}
     </section>
   );
 }

@@ -1,4 +1,4 @@
--- ScholAu migration 6d: publishing workflow, admin RPCs, imports, corrections, entitlements, worker.
+-- Semms migration 6d: publishing workflow, admin RPCs, imports, corrections, entitlements, worker.
 -- Admin is an application role checked server-side (private.require_admin), never a DB superuser.
 -- Every admin mutation writes private.audit_log.
 

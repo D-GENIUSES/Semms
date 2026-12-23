@@ -5,7 +5,7 @@ import { stubConceptFromUpload } from "./gemini-stub";
 import { validateTeachingLessonBlocks } from "./validate-lesson";
 import { parseGeminiConceptResult } from "./schemas";
 
-test("canonical blocks match ScholAu teaching template", () => {
+test("canonical blocks match Semms teaching template", () => {
   const blocks = buildCanonicalBlocks({
     explanation: "A".repeat(80),
     example: "Walk through a numeric example step by step.",

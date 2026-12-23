@@ -2,9 +2,9 @@
 
 import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { isApiError, qk } from "@scholau/api";
-import { useLeaderboard } from "@scholau/api/react";
-import { formatDateTime } from "@scholau/core";
+import { isApiError, qk } from "@semms/api";
+import { useLeaderboard } from "@semms/api/react";
+import { formatDateTime } from "@semms/core";
 import { LeaderboardChrome } from "@/components/leaderboard/leaderboard-chrome";
 import { LeaderboardList } from "@/components/leaderboard/leaderboard-list";
 import { LeagueJourney } from "@/components/leaderboard/league-journey";

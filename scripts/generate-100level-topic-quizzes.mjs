@@ -86,7 +86,7 @@ function slug(value) {
 }
 
 function runSql(sql, label) {
-  const file = join(tmpdir(), `scholau-l100-quiz-${randomUUID()}.sql`);
+  const file = join(tmpdir(), `semms-l100-quiz-${randomUUID()}.sql`);
   writeFileSync(file, sql, "utf8");
   try {
     if (label) console.log(label);

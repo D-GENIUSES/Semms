@@ -2,7 +2,7 @@
 
 import { Copy, Share2 } from "lucide-react";
 import { useState } from "react";
-import type { Battle } from "@scholau/api";
+import type { Battle } from "@semms/api";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -44,7 +44,7 @@ export function WaitingPanel({
 
   const share = async () => {
     try {
-      await navigator.share({ title: "ScholAu battle", text: "I challenge you to a ScholAu battle!", url: link });
+      await navigator.share({ title: "Semms battle", text: "I challenge you to a Semms battle!", url: link });
     } catch {
       // Dismissed share sheets reject; the link stays available to copy.
     }

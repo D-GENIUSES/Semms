@@ -2,8 +2,8 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { CheckCircle2, XCircle } from "lucide-react";
-import { useScholauApi } from "@scholau/api/react";
-import { courseNoteHref, type PracticeCorrection as Correction } from "@scholau/core";
+import { useSemmsApi } from "@semms/api/react";
+import { courseNoteHref, type PracticeCorrection as Correction } from "@semms/core";
 import { MathText } from "@/components/math/math-text";
 import { SolutionWalkthrough } from "@/components/math/solution-walkthrough";
 
@@ -37,9 +37,9 @@ export function PracticeCorrection({ correction, options = [], correctOptionId, 
 }
 
 function CorrectionNotes({ references }: { references: NonNullable<Correction["note_references"]> }) {
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const notes = useQuery({
-    queryKey: ["scholau", "correction-notes", references],
+    queryKey: ["semms", "correction-notes", references],
     queryFn: () => api.resolvePracticeNotes(references),
     enabled: references.length > 0,
     staleTime: 0,

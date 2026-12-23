@@ -5,7 +5,7 @@ import { CourseCrumb, CourseFrame } from "@/components/public-course/course-fram
 import { publicCatalog, publicLesson } from "@/lib/public-courses/catalog";
 import { SITE_URL } from "@/lib/seo";
 import { socialMetadata } from "@/lib/social-preview";
-import type { LessonBlock } from "@scholau/core";
+import type { LessonBlock } from "@semms/core";
 
 export function generateStaticParams() {
   return publicCatalog.courses.flatMap((course) => course.topics.flatMap((topic) => topic.lessons.map((lesson) => ({

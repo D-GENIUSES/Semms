@@ -1,5 +1,5 @@
 import { PracticeCorrection } from "./practice-correction";
-import type { PracticeCorrection as Correction } from "@scholau/core";
+import type { PracticeCorrection as Correction } from "@semms/core";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { Badge } from "@/components/ui/misc";
 import { cn } from "@/lib/utils";

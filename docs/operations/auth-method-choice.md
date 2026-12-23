@@ -2,7 +2,7 @@
 
 Student registration now opens a choice of email or Google at `/sign-up?role=student`. Email opens the existing account and study-detail form at `method=email`. Sign-in follows the same pattern. Method/back/switch links retain the safe destination and authentication notices. Lecturer registration is unchanged.
 
-The focused layout uses ScholAu branding and equal-width rounded buttons. Google provides immediate spinner/status feedback, suppresses repeated clicks, recovers after a back-forward-cache restore, and allows retry after an error or a 15-second startup timeout. Stale attempts cannot navigate after a timeout or unmount. The provider flow remains Supabase PKCE with `prompt=select_account` in the same tab.
+The focused layout uses Semms branding and equal-width rounded buttons. Google provides immediate spinner/status feedback, suppresses repeated clicks, recovers after a back-forward-cache restore, and allows retry after an error or a 15-second startup timeout. Stale attempts cannot navigate after a timeout or unmount. The provider flow remains Supabase PKCE with `prompt=select_account` in the same tab.
 
 ## Performance and routing
 

@@ -2,17 +2,17 @@
 
 import Link from "next/link";
 import { PracticeCorrection } from "@/components/attempt/practice-correction";
-import { indexedCorrectionOptions } from "@scholau/core";
+import { indexedCorrectionOptions } from "@semms/core";
 import { useParams } from "next/navigation";
 import { ArrowLeft, Check, Circle, CircleCheck, Flag, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, MouseEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { newRequestKey } from "@scholau/api";
+import { newRequestKey } from "@semms/api";
 import { celebrateActivity } from "@/lib/celebrate-activity";
-import { useCourseOverview, useScholauApi, useProfile, usePastPaper } from "@scholau/api/react";
+import { useCourseOverview, useSemmsApi, useProfile, usePastPaper } from "@semms/api/react";
 
-import { pastPaperCourseKey, isPaperAnswerPresent, isPaperQuestionScorable, isPaperAnswerCorrect, type PastPaper, type PaperAnswer } from "@scholau/core";
+import { pastPaperCourseKey, isPaperAnswerPresent, isPaperQuestionScorable, isPaperAnswerCorrect, type PastPaper, type PaperAnswer } from "@semms/core";
 import styles from "./exam.module.css";
 
 
@@ -38,7 +38,7 @@ export default function PastPaperExamPage() {
 }
 
 function Exam({ paper, offeringId }: { paper: Paper; offeringId: string }) {
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const qc = useQueryClient();
   const profile = useProfile();
   const owner = profile.data?.id;

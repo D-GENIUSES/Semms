@@ -1,4 +1,4 @@
-import type { CourseModule } from "@scholau/api";
+import type { CourseModule } from "@semms/api";
 
 function lessonsInOrder(modules: CourseModule[]) {
   return modules.flatMap((module) => [...module.lessons].sort((a, b) => a.position - b.position));

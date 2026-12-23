@@ -1,4 +1,4 @@
-# Brag Plan: ScholAu
+# Brag Plan: Semms
 University courses, practice and competitive learning in one student journey.
 Angle: your next level starts with the next question. Hook: Study. Compete. Rise.
 24 seconds; 1080x1920; 30 fps. Polished and energetic; no narration.

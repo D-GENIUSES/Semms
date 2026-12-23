@@ -1,22 +1,22 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { newRequestKey } from "@scholau/api";
-import { useScholauApi } from "@scholau/api/react";
+import { newRequestKey } from "@semms/api";
+import { useSemmsApi } from "@semms/api/react";
 import { AdminPageHeader } from "@/components/admin/shared";
 import { Button } from "@/components/ui/button";
 import { LoadingState } from "@/components/ui/states";
 
 export default function AdminReteachPage() {
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const qc = useQueryClient();
   const list = useQuery({
-    queryKey: ["scholau", "admin", "ingestion-reteach"],
+    queryKey: ["semms", "admin", "ingestion-reteach"],
     queryFn: () => api.admin.listIngestionReteach(50),
   });
   const queue = useMutation({
     mutationFn: (jobId: string) => api.admin.queueIngestionReteach({ jobId, requestKey: newRequestKey() }),
-    onSuccess: () => void qc.invalidateQueries({ queryKey: ["scholau", "admin", "ingestion-reteach"] }),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["semms", "admin", "ingestion-reteach"] }),
   });
 
   return (

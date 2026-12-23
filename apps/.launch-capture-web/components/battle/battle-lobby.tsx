@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
-import { useHomeSummary, useMyLiveBattle } from "@scholau/api/react";
+import { useHomeSummary, useMyLiveBattle } from "@semms/api/react";
 import { InvitationsPanel } from "@/components/battle/invitations-panel";
 import { BattleHistory } from "@/components/battle/battle-history";
 import { LiveResumeCard } from "@/components/battle/live-resume-card";

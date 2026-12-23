@@ -1,6 +1,6 @@
 # Web application
 
-The `@scholau/web` workspace uses Next.js App Router. Run commands from the repository root.
+The `@semms/web` workspace uses Next.js App Router. Run commands from the repository root.
 
 | Directory | Purpose |
 | --- | --- |
@@ -10,6 +10,6 @@ The `@scholau/web` workspace uses Next.js App Router. Run commands from the repo
 | `public/` | Browser-served static assets. |
 | `scripts/` | Application-specific operational tools. |
 
-Create `.env.local` from `.env.example` before using authenticated workflows. `pnpm --filter @scholau/web dev` starts only the web application; `pnpm --filter @scholau/web start` serves an existing production build.
+Create `.env.local` from `.env.example` before using authenticated workflows. `pnpm --filter @semms/web dev` starts only the web application; `pnpm --filter @semms/web start` serves an existing production build.
 
 See [Getting started](../../README.md#getting-started), [architecture](../../docs/architecture.md), and the [R2 guide](../../docs/operations/r2-storage.md) before running storage scripts.

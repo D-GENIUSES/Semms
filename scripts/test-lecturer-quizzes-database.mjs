@@ -4,7 +4,7 @@ import { createChallengeTestDatabase } from "./lib/course-challenge-test-db.mjs"
 
 const { db, id, query, login, lecturer, students, offering, otherOffering } = await createChallengeTestDatabase();
 await db.exec(`alter table public.notifications
-  add column if not exists title text not null default 'ScholAu',
+  add column if not exists title text not null default 'Semms',
   add column if not exists category text not null default 'academic',
   add column if not exists expires_at timestamptz not null default (now()+interval '24 hours'),
   add column if not exists context jsonb not null default '{}'`);

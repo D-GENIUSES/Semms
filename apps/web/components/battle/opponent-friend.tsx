@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { Check, UserPlus, Users } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
-import type { BattleParticipant } from "@scholau/api";
-import { useFriendAction, useFriends } from "@scholau/api/react";
+import type { BattleParticipant } from "@semms/api";
+import { useFriendAction, useFriends } from "@semms/api/react";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { InlineError } from "@/components/ui/states";
@@ -27,7 +27,7 @@ export function BattleOpponentFriend({ opponent }: { opponent: BattleParticipant
       </div>
     </div>
     <div className="flex shrink-0 flex-col gap-2">
-      <Button variant={accepted || sent ? "outline" : "primary"} disabled={friends.isPending || friends.isError || action.isPending || accepted || sent} loading={action.isPending} onClick={() => action.mutate({ userId: opponent.user_id!, action: incoming ? "accept" : "request" }, { onSuccess: state => client.setQueryData(["scholau", "social", "friends"], state) })}>
+      <Button variant={accepted || sent ? "outline" : "primary"} disabled={friends.isPending || friends.isError || action.isPending || accepted || sent} loading={action.isPending} onClick={() => action.mutate({ userId: opponent.user_id!, action: incoming ? "accept" : "request" }, { onSuccess: state => client.setQueryData(["semms", "social", "friends"], state) })}>
         {accepted ? <Users size={16} aria-hidden /> : sent ? <Check size={16} aria-hidden /> : <UserPlus size={16} aria-hidden />}
         {friends.isPending ? "Checking friendship…" : accepted ? "Already friends" : sent ? "Request sent" : incoming ? "Accept friend request" : "Add friend"}
       </Button>

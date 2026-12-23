@@ -1,4 +1,4 @@
-import type { LessonBlock } from "@scholau/core";
+import type { LessonBlock } from "@semms/core";
 
 export type LessonStep = {
   id: string;

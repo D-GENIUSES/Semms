@@ -1,4 +1,4 @@
-import type { LessonBlock } from "@scholau/core";
+import type { LessonBlock } from "@semms/core";
 
 /** Imported plain-text notes are prose, even when stored in a legacy code block. */
 export function normalizeNoteBlocks(blocks: LessonBlock[]): LessonBlock[] {

@@ -1,6 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import type { LecturerOffering } from "@scholau/core";
+import type { LecturerOffering } from "@semms/core";
 import { EmptyState } from "@/components/ui/states";
 import { CreateQuizAction } from "./create-quiz-action";
 import { LecturerPageHeader } from "./page-header";

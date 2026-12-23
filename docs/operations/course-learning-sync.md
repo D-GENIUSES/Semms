@@ -52,8 +52,8 @@ JSON from `.content-sync/`, expand the lessons, review their explanations and
 checks, validate storage, save drafts and publish the reviewed content. Test the
 result with an enrolled student, including wrong-answer feedback and an assessment.
 
-For batch operation, privately set `SCHOLAU_SITE_URL` and a valid existing
-administrator's `SCHOLAU_ADMIN_ACCESS_TOKEN`. Never paste tokens into commands,
+For batch operation, privately set `SEMMS_SITE_URL` and a valid existing
+administrator's `SEMMS_ADMIN_ACCESS_TOKEN`. Never paste tokens into commands,
 logs or committed files. Run:
 
 ```powershell
@@ -88,6 +88,6 @@ Run database/browser tests from the repository root after generating bundles:
 `node scripts/test-course-materials.mjs` and
 `node scripts/test-course-materials-browser.mjs`.
 The database test uses the existing sibling `.xp-test-runtime` PGlite install.
-The browser test uses bundled Playwright (or `SCHOLAU_BROWSER_RUNTIME`) and a
+The browser test uses bundled Playwright (or `SEMMS_BROWSER_RUNTIME`) and a
 built web stylesheet. Production compilation passed using `next build --webpack`;
 Turbopack encountered a CSS worker process failure in this environment.

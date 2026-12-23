@@ -1,6 +1,6 @@
 # BIO 101 chapters 1–7
 
-Extracted from the scanned `BIO CH.1-7 .pdf` (63 pages, no text layer) by rendering pages and authoring ScholAu lessons directly. Gemini ingestion was not used.
+Extracted from the scanned `BIO CH.1-7 .pdf` (63 pages, no text layer) by rendering pages and authoring Semms lessons directly. Gemini ingestion was not used.
 
 - Notes: [extracted/NOTES.md](extracted/NOTES.md)
 - Page map: [page-map.json](page-map.json)

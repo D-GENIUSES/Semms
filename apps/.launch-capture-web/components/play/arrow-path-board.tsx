@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
-import type { PuzzleLevel, PuzzleState } from "@scholau/core";
+import type { PuzzleLevel, PuzzleState } from "@semms/core";
 import { Minus, Plus } from "lucide-react";
 
 export function ArrowPathBoard({ level, state, move, disabled = false, hint }: { level: PuzzleLevel; state: PuzzleState; move: (index: number) => boolean; disabled?: boolean; hint?: number }) {

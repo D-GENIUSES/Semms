@@ -3,8 +3,8 @@
 import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useState } from "react";
-import type { Attempt } from "@scholau/api";
-import { ASSESSMENT_KIND_LABEL, COPY } from "@scholau/core";
+import type { Attempt } from "@semms/api";
+import { ASSESSMENT_KIND_LABEL, COPY } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/dialog";
 

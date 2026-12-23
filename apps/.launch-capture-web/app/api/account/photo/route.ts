@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { isApiError } from "@scholau/api";
-import { createScholauApi } from "@scholau/api";
+import { isApiError } from "@semms/api";
+import { createSemmsApi } from "@semms/api";
 import { getRequestSupabase, allowRequestWrite } from "@/lib/supabase/request";
 import { cropSchema, MAX_PHOTO_BYTES, normalizeProfilePhoto, PhotoInputError } from "@/lib/profile-photo-image";
 import { getPhotoWriter, readPhotoBody } from "@/lib/profile-photo-server";
@@ -14,7 +14,7 @@ async function change(request: NextRequest, remove: boolean) {
     const client = await getRequestSupabase(request);
     const { data, error } = await client.auth.getUser();
     if (error || !data.user) return reply("Sign in to change your photo.", 401);
-    const profile = await createScholauApi(client).getMyProfile();
+    const profile = await createSemmsApi(client).getMyProfile();
     if (profile.id !== data.user.id) return reply("Account access required.", 403);
     const writer = getPhotoWriter();
     if (!writer) return reply("Photo uploads are not configured on this server yet.", 503);

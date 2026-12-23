@@ -10,7 +10,7 @@ const reject = async (fn, pattern) => { checks++; await assert.rejects(fn, patte
 
 try {
   await db.exec(`alter table public.notifications
-    add column if not exists title text not null default 'ScholAu',
+    add column if not exists title text not null default 'Semms',
     add column if not exists category text not null default 'academic',
     add column if not exists expires_at timestamptz not null default (now()+interval '24 hours'),
     add column if not exists context jsonb not null default '{}'`);

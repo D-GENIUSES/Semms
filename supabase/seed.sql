@@ -1,5 +1,5 @@
 -- =============================================================================================
--- ScholAu LOCAL DEVELOPMENT FIXTURES ONLY
+-- Semms LOCAL DEVELOPMENT FIXTURES ONLY
 -- =============================================================================================
 -- Everything in this file is placeholder fixture data for local development and automated tests.
 -- Per D01, no fabricated institution or course content may be shipped to staging/production:
@@ -7,8 +7,8 @@
 -- owner through the admin import + review + publish workflow.
 --
 -- Local test accounts (local only, never reuse elsewhere):
---   student@scholau.local / ScholauStudent#2026   (student)
---   admin@scholau.local   / ScholauAdmin#2026     (student + admin)
+--   student@scholau.local / SemmsStudent#2026   (student)
+--   admin@scholau.local   / SemmsAdmin#2026     (student + admin)
 -- =============================================================================================
 
 -- ---------------------------------------------------------------------------
@@ -43,10 +43,10 @@ insert into auth.users (instance_id, id, aud, role, email, encrypted_password, e
                         confirmation_token, recovery_token, email_change_token_new, email_change)
 values
   ('00000000-0000-0000-0000-000000000000', '90000000-0000-4000-8000-000000000001', 'authenticated', 'authenticated',
-   'student@scholau.local', extensions.crypt('ScholauStudent#2026', extensions.gen_salt('bf')), now(),
+   'student@scholau.local', extensions.crypt('SemmsStudent#2026', extensions.gen_salt('bf')), now(),
    '{"provider":"email","providers":["email"]}', '{"display_name":"Fixture Student","terms_accepted":true,"terms_version":"2026-10-19-draft-1","privacy_version":"2026-10-19-draft-1","age_declaration":"adult"}', now(), now(), '', '', '', ''),
   ('00000000-0000-0000-0000-000000000000', '90000000-0000-4000-8000-000000000002', 'authenticated', 'authenticated',
-   'admin@scholau.local', extensions.crypt('ScholauAdmin#2026', extensions.gen_salt('bf')), now(),
+   'admin@scholau.local', extensions.crypt('SemmsAdmin#2026', extensions.gen_salt('bf')), now(),
    '{"provider":"email","providers":["email"]}', '{"display_name":"Fixture Admin","terms_accepted":true,"terms_version":"2026-10-19-draft-1","privacy_version":"2026-10-19-draft-1","age_declaration":"adult"}', now(), now(), '', '', '', '')
 on conflict (id) do nothing;
 

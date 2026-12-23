@@ -3,7 +3,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { cache } from "react";
 import { z } from "zod";
-import type { LessonBlock } from "@scholau/core";
+import type { LessonBlock } from "@semms/core";
 import { publicCatalog, type PublicQuestion } from "@/lib/public-courses/catalog";
 import { getServerSupabase } from "@/lib/supabase/server";
 import type { CatalogSource, SharedStudyFeedback, SharedStudyQuestion, StudyLink, StudyShareErrorCode } from "./shared-study";

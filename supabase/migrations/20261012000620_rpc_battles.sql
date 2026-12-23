@@ -1,4 +1,4 @@
--- ScholAu migration 6c: 1v1 battles (direct invite + queue), authoritative schedule, finalization.
+-- Semms migration 6c: 1v1 battles (direct invite + queue), authoritative schedule, finalization.
 -- See 20261012000600_rpc_foundation.sql for the error convention and lock order.
 --
 -- Rules (D04-D06, D13): rules snapshot per battle; one live slot per user (not a quota);

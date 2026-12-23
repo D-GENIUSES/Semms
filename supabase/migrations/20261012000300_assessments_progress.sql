@@ -1,4 +1,4 @@
--- ScholAu migration 3: assessments, attempts and learning progress.
+-- Semms migration 3: assessments, attempts and learning progress.
 -- Attempts snapshot fixed question versions, order, option order, scoring version, feedback mode
 -- and deadline. Direct table access is denied; redacted RPCs return permitted data.
 

@@ -96,7 +96,7 @@ where c.code = 'BIO 101'
 order by a.kind;
 `;
 
-const sqlFile = join(tmpdir(), `scholau-bio101-q-${requestKey}.sql`);
+const sqlFile = join(tmpdir(), `semms-bio101-q-${requestKey}.sql`);
 writeFileSync(sqlFile, sql, "utf8");
 try {
   execSync(`npx supabase db query --linked -f "${sqlFile}"`, { cwd: root, stdio: "inherit" });

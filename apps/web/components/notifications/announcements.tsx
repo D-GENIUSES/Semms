@@ -2,16 +2,16 @@
 
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { newRequestKey } from "@scholau/api";
-import { useScholauApi } from "@scholau/api/react";
+import { newRequestKey } from "@semms/api";
+import { useSemmsApi } from "@semms/api/react";
 import { Button } from "@/components/ui/button";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 
 const field = "mt-1 block min-h-11 w-full rounded-control border border-line bg-surface-card px-3";
 
 export function Announcements({ admin = false }: { admin?: boolean }) {
-  const api = useScholauApi();
-  const audiences = useQuery({ queryKey: ["scholau", "announcement-audiences"], queryFn: () => api.getAnnouncementAudiences() });
+  const api = useSemmsApi();
+  const audiences = useQuery({ queryKey: ["semms", "announcement-audiences"], queryFn: () => api.getAnnouncementAudiences() });
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [target, setTarget] = useState("");
@@ -68,8 +68,8 @@ export function Announcements({ admin = false }: { admin?: boolean }) {
 }
 
 function PushHealth() {
-  const api = useScholauApi();
-  const health = useQuery({ queryKey: ["scholau", "push-health"], queryFn: () => api.getPushHealth(), refetchInterval: 30_000 });
+  const api = useSemmsApi();
+  const health = useQuery({ queryKey: ["semms", "push-health"], queryFn: () => api.getPushHealth(), refetchInterval: 30_000 });
   if (health.isPending) return <LoadingState label="Loading notification delivery health…" />;
   if (health.isError) return <ErrorState error={health.error} onRetry={() => void health.refetch()} />;
   return <section className="rounded-card border border-line bg-surface-card p-5" aria-labelledby="delivery-health">

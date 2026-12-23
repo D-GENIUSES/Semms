@@ -1,4 +1,4 @@
--- ScholAu migration 6b: profile, onboarding, catalog, lessons, assessments and home RPCs.
+-- Semms migration 6b: profile, onboarding, catalog, lessons, assessments and home RPCs.
 -- See 20261012000600_rpc_foundation.sql for the error convention and lock order.
 
 -- ---------------------------------------------------------------------------

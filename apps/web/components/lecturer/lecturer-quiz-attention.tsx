@@ -4,7 +4,7 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { useQueries } from "@tanstack/react-query";
-import type { LecturerOffering, LecturerQuiz } from "@scholau/core";
+import type { LecturerOffering, LecturerQuiz } from "@semms/core";
 import { lecturerQuizApi } from "@/lib/lecturer-quiz-api";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
 import { QuizStateBadge } from "@/components/lecturer-quizzes/quiz-ui";

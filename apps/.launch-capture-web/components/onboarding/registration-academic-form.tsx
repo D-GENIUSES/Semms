@@ -1,9 +1,9 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import type { Profile } from "@scholau/api";
-import { useScholauApi } from "@scholau/api/react";
-import { readRegistrationAcademic, SEMESTER_LABELS, type AcademicProfileInput } from "@scholau/core";
+import type { Profile } from "@semms/api";
+import { useSemmsApi } from "@semms/api/react";
+import { readRegistrationAcademic, SEMESTER_LABELS, type AcademicProfileInput } from "@semms/core";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 import { RegistrationStudyProfileForm } from "./registration-study-profile-form";
@@ -16,9 +16,9 @@ function uniqueMatch<T>(items: T[], matches: (item: T) => boolean): T | undefine
 }
 
 export function RegistrationAcademicForm({ profile, onCompleted }: { profile: Profile; onCompleted: (hasCatalogueProfile?: boolean) => void }) {
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const defaults = useQuery({
-    queryKey: ["scholau", "registration-academic-defaults", profile.id],
+    queryKey: ["semms", "registration-academic-defaults", profile.id],
     queryFn: async (): Promise<{ values: Partial<AcademicProfileInput>; labels: Partial<Record<keyof AcademicProfileInput, string>>; registration: ReturnType<typeof readRegistrationAcademic> }> => {
       const empty = { values: {}, labels: {}, registration: null };
       const { data, error } = await getBrowserSupabase().auth.getUser();

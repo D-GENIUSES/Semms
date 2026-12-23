@@ -1,5 +1,5 @@
-import { newRequestKey, parseRpcError, type AnySupabaseClient } from "@scholau/api";
-import type { LecturerApplication, LecturerApplicationInput, LecturerApplicationStatus, LecturerOffering } from "@scholau/core";
+import { newRequestKey, parseRpcError, type AnySupabaseClient } from "@semms/api";
+import type { LecturerApplication, LecturerApplicationInput, LecturerApplicationStatus, LecturerOffering } from "@semms/core";
 
 /** Uses the caller's session. No service-role credentials or browser-writable authorization. */
 export function lecturerApi(client: AnySupabaseClient) {

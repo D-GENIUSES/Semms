@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import type { LessonBlock } from "@scholau/core";
+import type { LessonBlock } from "@semms/core";
 import { splitLessonIntoSteps } from "@/lib/lesson-steps";
 import { normalizeNoteBlocks } from "@/lib/lesson-note-blocks";
 import { LessonBlocks } from "./blocks";

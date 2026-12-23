@@ -1,6 +1,6 @@
 "use client";
-import type { HomeSummary } from "@scholau/api";
-import { useHomeSummary } from "@scholau/api/react";
+import type { HomeSummary } from "@semms/api";
+import { useHomeSummary } from "@semms/api/react";
 import { HomePrompts } from "./home-prompts";
 import { HomeDashboard } from "./home-dashboard";
 import { ErrorState, LoadingState } from "@/components/ui/states";

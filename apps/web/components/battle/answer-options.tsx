@@ -2,7 +2,7 @@
 
 import { MathText } from "@/components/math/math-text";
 
-import type { BattleCurrentQuestion } from "@scholau/api";
+import type { BattleCurrentQuestion } from "@semms/api";
 import { cn } from "@/lib/utils";
 
 export function BattleAnswerOptions({ question, selected, disabled, received, onSelect }: {

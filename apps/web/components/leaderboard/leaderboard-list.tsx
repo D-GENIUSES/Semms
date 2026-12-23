@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 
 import Link from "next/link";
 
-import type { LeaderboardRow } from "@scholau/api";
+import type { LeaderboardRow } from "@semms/api";
 
-import { formatNumber, formatXp } from "@scholau/core";
+import { formatNumber, formatXp } from "@semms/core";
 
 import { OnlineAvatar } from "@/components/ui/online-avatar";
 

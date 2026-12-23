@@ -104,7 +104,7 @@ test("unusable push payloads still display a fallback so the browser keeps the s
   const f = pushFixture();
   const shown = await f.push(undefined);
   assert.equal(shown.length, 1);
-  assert.equal(shown[0].title, "ScholAu");
+  assert.equal(shown[0].title, "Semms");
 });
 
 test("activation keeps the closed-app device record", async () => {

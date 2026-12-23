@@ -1,9 +1,9 @@
 "use client";
 
 import { type CSSProperties, useEffect, useState } from "react";
-import { subscribeToSignals, topics } from "@scholau/api";
-import { useScholauApi, useSendBattleReaction } from "@scholau/api/react";
-import type { Battle } from "@scholau/api";
+import { subscribeToSignals, topics } from "@semms/api";
+import { useSemmsApi, useSendBattleReaction } from "@semms/api/react";
+import type { Battle } from "@semms/api";
 import { Button } from "@/components/ui/button";
 import { InlineError } from "@/components/ui/states";
 import { playTauntSound } from "@/lib/feedback-sounds";
@@ -21,7 +21,7 @@ export type BattleReactionEvent = {
 };
 
 export function useBattleReactionFeed(battleId: string | undefined, myUserId: string | undefined) {
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const [event, setEvent] = useState<BattleReactionEvent | null>(null);
 
   useEffect(() => {

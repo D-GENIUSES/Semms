@@ -215,13 +215,13 @@ importers:
       '@radix-ui/react-slot':
         specifier: ^1.2.3
         version: 1.4.0(@types/react@19.3.0)(react@19.3.0)
-      '@scholau/api':
+      '@semms/api':
         specifier: workspace:*
         version: link:../../packages/api
-      '@scholau/core':
+      '@semms/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@scholau/tokens':
+      '@semms/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
       '@supabase/ssr':
@@ -309,7 +309,7 @@ importers:
 
   packages/api:
     dependencies:
-      '@scholau/core':
+      '@semms/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:

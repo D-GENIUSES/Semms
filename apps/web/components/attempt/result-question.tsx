@@ -1,7 +1,7 @@
 import { QuestionActions } from "@/components/question-actions";
 import { MathText } from "@/components/math/math-text";
 import { PracticeCorrection } from "./practice-correction";
-import type { AttemptQuestion } from "@scholau/api";
+import type { AttemptQuestion } from "@semms/api";
 import { cn } from "@/lib/utils";
 import { CorrectnessBadge } from "./answer-feedback";
 

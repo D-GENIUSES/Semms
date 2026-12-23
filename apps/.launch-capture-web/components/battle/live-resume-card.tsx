@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import type { LiveBattle } from "@scholau/api";
-import type { BattleState } from "@scholau/core";
+import type { LiveBattle } from "@semms/api";
+import type { BattleState } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 

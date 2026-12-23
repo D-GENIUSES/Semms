@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export function LogoMark({ className, title }: { className?: string; title?: string }) {
   return (
     <Image
-      src="/brand/scholau-logo-mark.svg"
+      src="/brand/semms-logo-mark.svg"
       alt={title ?? ""}
       aria-hidden={title ? undefined : true}
       width={36}
@@ -21,14 +21,14 @@ export function Logo({ className, compact, variant = "color" }: { className?: st
   if (compact) {
     return (
       <span className={cn("inline-flex items-center", className)}>
-        <LogoMark title="ScholAu" />
+        <LogoMark title="Semms" />
       </span>
     );
   }
   return (
     <Image
-      src={variant === "white" ? "/brand/scholau-logo-white.svg" : "/brand/scholau-logo-full.svg"}
-      alt="ScholAu"
+      src={variant === "white" ? "/brand/semms-logo-white.svg" : "/brand/semms-logo-full.svg"}
+      alt="Semms"
       width={137}
       height={36}
       unoptimized

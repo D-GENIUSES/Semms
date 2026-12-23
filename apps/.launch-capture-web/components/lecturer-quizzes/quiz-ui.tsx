@@ -1,5 +1,5 @@
-import type { LecturerQuizState } from "@scholau/core";
-import { formatDateTime, pluralize } from "@scholau/core";
+import type { LecturerQuizState } from "@semms/core";
+import { formatDateTime, pluralize } from "@semms/core";
 import { Badge } from "@/components/ui/misc";
 import { Alert } from "@/components/ui/alert";
 

@@ -81,7 +81,7 @@ try {
     });
     await page.goto(`${origin}/design-preview/battle-flow/ui-fixture`, { waitUntil: "load", timeout: 120000 });
     await page.getByRole("heading", { name: "Question 1 of 4" }).waitFor();
-    await page.locator('[data-scholau-splash]').waitFor({ state: "hidden", timeout: 30000 });
+    await page.locator('[data-semms-splash]').waitFor({ state: "hidden", timeout: 30000 });
     pages.push(page);
   }
   const [a, b] = pages;

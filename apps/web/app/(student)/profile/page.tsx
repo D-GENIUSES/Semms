@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ProfileView } from "@/components/profile/profile-view";
 import { getServerSupabase } from "@/lib/supabase/server";
-import { readRegistrationAcademic } from "@scholau/core";
+import { readRegistrationAcademic } from "@semms/core";
 
 export const metadata: Metadata = { title: "Profile" };
 

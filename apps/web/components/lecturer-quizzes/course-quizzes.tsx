@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { Download, Plus } from "lucide-react";
-import { qk } from "@scholau/api";
-import { shouldRetry } from "@scholau/api/react";
-import type { LecturerQuizList } from "@scholau/api";
-import type { LecturerQuiz, LecturerQuizExport, LecturerQuizRosterRow } from "@scholau/core";
+import { qk } from "@semms/api";
+import { shouldRetry } from "@semms/api/react";
+import type { LecturerQuizList } from "@semms/api";
+import type { LecturerQuiz, LecturerQuizExport, LecturerQuizRosterRow } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/misc";

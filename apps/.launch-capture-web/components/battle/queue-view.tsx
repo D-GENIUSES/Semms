@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { Swords } from "lucide-react";
 import type { ReactNode } from "react";
-import type { QueueEntry } from "@scholau/api";
-import { COPY, formatCountdown } from "@scholau/core";
+import type { QueueEntry } from "@semms/api";
+import { COPY, formatCountdown } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { useServerCountdown, useServerElapsed } from "@/lib/hooks";

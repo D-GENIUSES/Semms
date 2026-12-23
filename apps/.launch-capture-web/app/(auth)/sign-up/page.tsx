@@ -11,8 +11,8 @@ import { AuthMethodOptions } from "@/components/auth/auth-method-options";
 import { AuthNotices } from "@/components/auth/auth-notices";
 
 export const metadata: Metadata = {
-  title: "Create a ScholAu account",
-  description: "Create a ScholAu student account to study, practise and compete, or apply for lecturer access.",
+  title: "Create a Semms account",
+  description: "Create a Semms student account to study, practise and compete, or apply for lecturer access.",
   alternates: { canonical: "https://scholau.com/sign-up" },
   robots: { index: true, follow: true },
 };

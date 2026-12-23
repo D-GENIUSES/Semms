@@ -1,4 +1,4 @@
-# SCHOLAU
+# SEMMS
 
 A university learning platform that connects each student's academic curriculum with lessons, assessments, and competitive learning. This monorepo contains the web application, shared packages, and the database schema and access rules.
 
@@ -23,19 +23,19 @@ Features present in source are not necessarily deployed to production. Lessons a
 | Layer | Technology | Responsibility |
 | --- | --- | --- |
 | Application | Next.js, React, TypeScript | Routes, interface, sessions, and server endpoints. |
-| Client data | TanStack Query, `@scholau/api` | Queries, mutations, data contracts, and realtime updates. |
-| Domain | `@scholau/core`, Zod | Shared types, validation, and domain utilities. |
-| Design | Tailwind CSS, `@scholau/tokens` | Visual tokens, styles, and design foundations. |
+| Client data | TanStack Query, `@semms/api` | Queries, mutations, data contracts, and realtime updates. |
+| Domain | `@semms/core`, Zod | Shared types, validation, and domain utilities. |
+| Design | Tailwind CSS, `@semms/tokens` | Visual tokens, styles, and design foundations. |
 | Backend | Supabase, PostgreSQL | Authentication, RPCs, access policies, and persistence. |
 | Assets | Supabase Storage, Cloudflare R2 | Private lesson assets, selected through server configuration. |
 | Workspace | pnpm workspaces, Turborepo | Dependency management and cross-package tasks. |
 
-The web application imports shared packages through `@scholau/*`. SQL migrations define the persistent schema and business rules. See [architecture and package boundaries](docs/architecture.md).
+The web application imports shared packages through `@semms/*`. SQL migrations define the persistent schema and business rules. See [architecture and package boundaries](docs/architecture.md).
 
 ## Repository layout
 
 ```text
-SCHOLAU/
+SEMMS/
 ├── .github/                 # CI workflows and collaboration templates
 ├── apps/
 │   └── web/
@@ -81,7 +81,7 @@ Use the pnpm version declared by the repository. If your installation includes C
 
 ```bash
 git clone https://github.com/D-GENIUSES/SCHOLAU.git
-cd SCHOLAU
+cd SEMMS
 pnpm install --frozen-lockfile
 ```
 
@@ -149,7 +149,7 @@ Run workspace tasks from the repository root.
 | `pnpm lint` | Run web ESLint and the checks declared by shared packages. |
 | `pnpm typecheck` | Generate route types and check TypeScript across workspaces. |
 | `pnpm build` | Compile the application and run task dependencies. |
-| `pnpm --filter @scholau/web start` | Serve an existing production web build. |
+| `pnpm --filter @semms/web start` | Serve an existing production web build. |
 | `supabase test db` | Run SQL tests against a prepared local database. |
 
 GitHub Actions installs dependencies with the frozen lockfile, then runs lint, type checking, and a production build. CI does not deploy the application or modify a database. SQL tests run separately and require a prepared instance.

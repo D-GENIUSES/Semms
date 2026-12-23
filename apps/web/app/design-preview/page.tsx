@@ -7,7 +7,7 @@ import { ArenaPreview } from "@/components/battle/arena-preview";
 import { BattleLobbyPreview } from "@/components/battle/lobby-preview";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import type { HomeSummary } from "@scholau/api";
+import type { HomeSummary } from "@semms/api";
 import { FirstLessonPreview } from "@/components/lesson/first-lesson-preview";
 import { HomeDashboard } from "@/components/home/home-dashboard";
 import { ShellFrame } from "@/components/shell/shell-frame";

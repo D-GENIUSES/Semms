@@ -1,7 +1,7 @@
 "use client";
 
 import { WifiOff } from "lucide-react";
-import { COPY } from "@scholau/core";
+import { COPY } from "@semms/core";
 import { useOnline } from "@/lib/hooks";
 
 export function OfflineIndicator() {

@@ -2,13 +2,13 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { useScholauApi } from "@scholau/api/react";
+import { useSemmsApi } from "@semms/api/react";
 import { NativeSelect } from "@/components/ui/input";
 import { LoadingState, EmptyState } from "@/components/ui/states";
 import { AdminPageHeader, AdminErrorState } from "./shared";
 import { editorialKey, useEditorialContext } from "./editorial-data";
 export function EditorialReadiness() {
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const p = useSearchParams();
   const router = useRouter();
   const context = useEditorialContext();

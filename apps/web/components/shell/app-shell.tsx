@@ -1,8 +1,8 @@
 "use client";
 import { usePathname } from "next/navigation";
-import type { HomeSummary, Profile } from "@scholau/api";
+import type { HomeSummary, Profile } from "@semms/api";
 import type { ReactNode } from "react";
-import { useHomeSummary, useProfile, useUserSignals } from "@scholau/api/react";
+import { useHomeSummary, useProfile, useUserSignals } from "@semms/api/react";
 import { StudentAd } from "./student-ad";
 import { ShellFrame } from "./shell-frame";
 import { BattleChallengeAlert } from "@/components/battle/battle-challenge-alert";

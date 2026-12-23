@@ -1,5 +1,5 @@
-import { parseRpcError, type AnySupabaseClient } from "@scholau/api";
-import type { ChallengeDetail, ChallengeDraft, ChallengeList, ChallengeQuestion, ChallengeRoster, CourseChallenge } from "@scholau/core";
+import { parseRpcError, type AnySupabaseClient } from "@semms/api";
+import type { ChallengeDetail, ChallengeDraft, ChallengeList, ChallengeQuestion, ChallengeRoster, CourseChallenge } from "@semms/core";
 export function challengeApi(client: AnySupabaseClient) {
   async function rpc<T>(name: string, args: Record<string, unknown>): Promise<T> {
     const { data, error, status } = await client.rpc(name, args);

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Check, ChevronRight, Clock } from "lucide-react";
-import type { CourseModule, CourseOverview } from "@scholau/api";
+import type { CourseModule, CourseOverview } from "@semms/api";
 import { Button } from "@/components/ui/button";
 import { EmptyState, LoadingState } from "@/components/ui/states";
 import { Progress } from "@/components/ui/misc";

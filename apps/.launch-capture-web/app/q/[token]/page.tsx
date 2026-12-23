@@ -15,11 +15,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { token } = await params;
   const question = await getSharedStudyQuestion(token);
   const robots = { index: false, follow: false };
-  if (!question) return { title: "Question unavailable", robots, ...socialMetadata("ScholAu", "Study. Compete. Rise.", `/q/${encodeURIComponent(token)}`) };
+  if (!question) return { title: "Question unavailable", robots, ...socialMetadata("Semms", "Study. Compete. Rise.", `/q/${encodeURIComponent(token)}`) };
   const title = question.topic ? `Can you solve this? · ${question.topic}` : "Can you solve this?";
   const description = studyInvitation(question.topic);
   const url = `${SITE_URL}/q/${token}`;
-  const image = { ...BRAND_PREVIEW, url: `${url}/preview?v=2`, alt: "A study question on ScholAu - Can you solve this?" };
+  const image = { ...BRAND_PREVIEW, url: `${url}/preview?v=2`, alt: "A study question on Semms - Can you solve this?" };
   return {
     title,
     description,
@@ -41,7 +41,7 @@ export default async function SharedStudyPage({ params, searchParams }: Props) {
   return (
     <main id="main" className="min-h-dvh bg-surface-page px-4 py-8 sm:py-14">
       <div className="mx-auto flex max-w-xl flex-col gap-5">
-        <Link href="/home" className="self-start text-lg font-bold text-brand-primary">ScholAu</Link>
+        <Link href="/home" className="self-start text-lg font-bold text-brand-primary">Semms</Link>
         <header>
           <h1 className="text-3xl font-bold tracking-tight">Think you can get this one right?</h1>
           <p className="mt-2 text-sm text-ink-muted">Try one question and see the explanation after you answer.</p>

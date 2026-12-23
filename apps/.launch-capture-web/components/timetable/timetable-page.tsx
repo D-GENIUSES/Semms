@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, CalendarCog, Check, ChevronLeft } from "lucide-react";
-import { useHomeSummary, useProfile, useScholauApi } from "@scholau/api/react";
+import { useHomeSummary, useProfile, useSemmsApi } from "@semms/api/react";
 import styles from "./timetable.module.css";
 import { ClockTimePicker } from "./clock-time-picker";
 
@@ -47,7 +47,7 @@ function hourLabel(hour: number) {
 
 export function TimetablePage() {
   const router = useRouter();
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const summary = useHomeSummary();
   const profile = useProfile();
   const courses = summary.data?.enrolled_courses ?? [];

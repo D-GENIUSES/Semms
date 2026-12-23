@@ -1,4 +1,4 @@
-import type { BattleCancelReason, BattleOutcome } from "@scholau/core";
+import type { BattleCancelReason, BattleOutcome } from "@semms/core";
 import { Badge } from "@/components/ui/misc";
 
 const OUTCOME = {

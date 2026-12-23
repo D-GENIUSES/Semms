@@ -1,4 +1,4 @@
-import type { LessonBlock } from "@scholau/core";
+import type { LessonBlock } from "@semms/core";
 import { Equation, MathText } from "./math-text";
 
 export function WorkedExample({ block }: { block: Extract<LessonBlock, { type: "worked_example" }> }) {

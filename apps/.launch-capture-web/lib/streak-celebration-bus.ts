@@ -1,4 +1,4 @@
-import type { Streak } from "@scholau/api";
+import type { Streak } from "@semms/api";
 import { markStreakCelebrationShown, streakCelebrationAlreadyShown } from "./streak-celebration";
 
 export type StreakCelebrationPayload = {

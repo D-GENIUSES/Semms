@@ -1,4 +1,4 @@
-import type { CourseModule } from "@scholau/api";
+import type { CourseModule } from "@semms/api";
 
 /** Source filenames and photo references belong to editorial evidence, not navigation. */
 export function materialTitle(title: string, fallback: string): string {

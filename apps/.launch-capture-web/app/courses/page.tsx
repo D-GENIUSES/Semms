@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Adeleke University course samples",
-  description: "Free STA 111, STA 112, STA 121 and BIO 101 lessons and practice questions on ScholAu.",
+  description: "Free STA 111, STA 112, STA 121 and BIO 101 lessons and practice questions on Semms.",
   alternates: { canonical: `${SITE_URL}/courses` },
   robots: { index: true, follow: true },
 };

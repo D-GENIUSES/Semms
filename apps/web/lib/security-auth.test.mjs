@@ -216,8 +216,8 @@ test("account destination uses database roles and honors blocked accounts", asyn
   let offerings = [];
   const { accountDestination } = load("./auth-destination.ts", {
     "server-only": {},
-    "@scholau/api": { isApiError: (error, code) => error.code === code, createScholauApi: () => ({ getMyProfile: async () => { if (failure) throw { code: failure, field_errors: { registration_required: true } }; return { roles, needs_onboarding: onboarding, academic }; }, getCatalog: async () => ({ offerings }) }) },
-    "@scholau/core": { readRegistrationAcademic: () => null, ServerClock: class {} },
+    "@semms/api": { isApiError: (error, code) => error.code === code, createSemmsApi: () => ({ getMyProfile: async () => { if (failure) throw { code: failure, field_errors: { registration_required: true } }; return { roles, needs_onboarding: onboarding, academic }; }, getCatalog: async () => ({ offerings }) }) },
+    "@semms/core": { readRegistrationAcademic: () => null, ServerClock: class {} },
     "@/lib/utils": { safeNext },
     "@/lib/supabase/server": { getServerSupabase: async () => ({ auth: { getClaims: async () => ({ data: { claims: {} } }) } }) },
     "@/lib/course-electives": { chosenElectives, electiveGroups },

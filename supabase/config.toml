@@ -1,7 +1,7 @@
-# Supabase CLI configuration for ScholAu (local development).
+# Supabase CLI configuration for Semms (local development).
 # Hosted projects are configured in the dashboard / via `supabase link` + `supabase config push`.
 
-project_id = "scholau"
+project_id = "semms"
 
 [api]
 enabled = true
@@ -80,11 +80,11 @@ otp_expiry = 600
 otp_length = 6
 
 [auth.email.template.confirmation]
-subject = "Your ScholAu verification code"
+subject = "Your Semms verification code"
 content_path = "./supabase/templates/confirmation.html"
 
 [auth.email.template.recovery]
-subject = "Reset your ScholAu password"
+subject = "Reset your Semms password"
 content_path = "./supabase/templates/recovery.html"
 
 [auth.sms]

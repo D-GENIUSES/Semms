@@ -1,4 +1,4 @@
-import type { LecturerQuizDraft, QuizEditorStep } from "@scholau/core";
+import type { LecturerQuizDraft, QuizEditorStep } from "@semms/core";
 
 const KEY_PREFIX = "scholau:lecturer-quiz-editor:";
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;

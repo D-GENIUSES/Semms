@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import type { ChallengeDetail } from "@scholau/core";
+import type { ChallengeDetail } from "@semms/core";
 import { MathText } from "@/components/math/math-text";
 import { Button } from "@/components/ui/button";
 import { ChallengeEditor } from "./challenge-editor";

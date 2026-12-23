@@ -124,7 +124,7 @@ from public.assessments a join public.assessment_versions av on av.assessment_id
 join public.assessment_questions aq on aq.assessment_version_id=av.id
 where a.title='MATHS 201: Complete topics mock' group by a.title,av.question_count,av.duration_seconds;
 ${process.argv.includes('--apply') ? 'commit' : 'rollback'};`;
-const file=join(tmpdir(),`scholau-maths201-${randomUUID()}.sql`);
+const file=join(tmpdir(),`semms-maths201-${randomUUID()}.sql`);
 writeFileSync(file,sql);
 try {
   execFileSync('powershell.exe',['-NoProfile','-Command',`& supabase.cmd db query --linked -f '${file.replaceAll("'","''")}'`], {

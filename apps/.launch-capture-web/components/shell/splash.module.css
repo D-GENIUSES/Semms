@@ -7,7 +7,7 @@
   overflow: hidden;
   background: #fff;
 }
-:global(html[data-scholau-launch="cold"]) .screen { display: grid; }
+:global(html[data-semms-launch="cold"]) .screen { display: grid; }
 .intro { position: absolute; inset: 0; display: grid; place-items: center; background: #0866e8; }
 .intro svg { width: clamp(104px, 34vmin, 164px); height: auto; }
 .screen[data-playing="true"] .intro { display: none; }

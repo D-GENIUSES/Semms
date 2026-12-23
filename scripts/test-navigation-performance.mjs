@@ -62,7 +62,7 @@ test("assessment reads start together and preserve independent failures", async 
   const route = () => null;
   const render = load("apps/web/app/(student)/study/courses/[offeringId]/assessments/page.tsx", {
     react: web("react"),
-    "@scholau/api": { isApiError: () => false },
+    "@semms/api": { isApiError: () => false },
     "@/lib/session": { getSessionApi: async () => ({
       getCourseOverview: () => overview,
       listCourseQuizzes: async () => { quizStarted = true; throw new Error("quiz unavailable"); },

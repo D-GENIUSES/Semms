@@ -9,7 +9,7 @@ import { useId, useState } from "react";
 import { QuestionActions } from "@/components/question-actions";
 import type { StudyReport, StudySource } from "@/lib/shared-study";
 import { Button } from "@/components/ui/button";
-import type { LessonBlock } from "@scholau/core";
+import type { LessonBlock } from "@semms/core";
 import { Skeleton } from "@/components/ui/misc";
 import { shuffleIndexedChoices } from "@/lib/shuffle-options";
 import { cn } from "@/lib/utils";
@@ -150,7 +150,7 @@ function LessonCheckpoint({ block, actions }: { block: Checkpoint; actions?: { s
 function LessonImage({ path, alt, caption }: { path: string; alt: string; caption?: string }) {
   const [broken, setBroken] = useState(false);
   const signed = useQuery({
-    queryKey: ["scholau", "lesson-asset", path],
+    queryKey: ["semms", "lesson-asset", path],
     queryFn: async () => {
       const response = await fetch(`/api/lesson-assets?path=${encodeURIComponent(path)}`, { cache: "no-store", credentials: "same-origin" });
       if (!response.ok) throw new Error("Image unavailable");

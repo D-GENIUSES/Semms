@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { FriendPerson } from "@scholau/api";
-import { useFriendAction, useFriends } from "@scholau/api/react";
+import type { FriendPerson } from "@semms/api";
+import { useFriendAction, useFriends } from "@semms/api/react";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -62,7 +62,7 @@ export function ProfileFriends() {
       <Card>
         <CardHeader>
           <CardTitle>Friends{accepted.length ? ` (${accepted.length})` : ""}</CardTitle>
-          <p className="text-sm text-ink-muted">People you are connected with on ScholAu.</p>
+          <p className="text-sm text-ink-muted">People you are connected with on Semms.</p>
         </CardHeader>
         <CardContent>
           {accepted.length ? (

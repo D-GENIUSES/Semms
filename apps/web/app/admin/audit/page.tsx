@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import type { AuditItem } from "@scholau/api";
-import { useAdminAudit } from "@scholau/api/react";
-import { formatDateTime } from "@scholau/core";
+import type { AuditItem } from "@semms/api";
+import { useAdminAudit } from "@semms/api/react";
+import { formatDateTime } from "@semms/core";
 import { type Column, DataTable } from "@/components/admin/data-table";
 import { AdminErrorState, CopyableId, FilterSelect, humanize } from "@/components/admin/shared";
 import { Button } from "@/components/ui/button";

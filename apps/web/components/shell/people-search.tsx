@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowUpLeft, Clock3, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { useProfile, useSearchFriends } from "@scholau/api/react";
+import { useProfile, useSearchFriends } from "@semms/api/react";
 import { Avatar } from "@/components/ui/avatar";
 import { InlineError } from "@/components/ui/states";
 

@@ -14,7 +14,7 @@
         "message": "4 tl.fromTo() calls target \"#calendar-hand\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
         "selector": "#calendar-hand",
         "dataAttributes": {},
-        "sourceFile": "C:\\Users\\DELL\\Desktop\\scholau\\SCHOLAU\\brag-reference-match\\compositions\\calendar.html",
+        "sourceFile": "C:\\Users\\DELL\\Desktop\\semms\\SEMMS\\brag-reference-match\\compositions\\calendar.html",
         "bbox": {
           "x": 0,
           "y": 0,
@@ -30,7 +30,7 @@
         "message": "2 tl.fromTo() calls target \"#dot-ring\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
         "selector": "#dot-ring",
         "dataAttributes": {},
-        "sourceFile": "C:\\Users\\DELL\\Desktop\\scholau\\SCHOLAU\\brag-reference-match\\compositions\\calendar.html",
+        "sourceFile": "C:\\Users\\DELL\\Desktop\\semms\\SEMMS\\brag-reference-match\\compositions\\calendar.html",
         "bbox": {
           "x": 0,
           "y": 0,
@@ -46,7 +46,7 @@
         "message": "2 tl.fromTo() calls target \"#phone\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
         "selector": "#phone",
         "dataAttributes": {},
-        "sourceFile": "C:\\Users\\DELL\\Desktop\\scholau\\SCHOLAU\\brag-reference-match\\compositions\\opening.html",
+        "sourceFile": "C:\\Users\\DELL\\Desktop\\semms\\SEMMS\\brag-reference-match\\compositions\\opening.html",
         "bbox": {
           "x": 0,
           "y": 0,
@@ -62,7 +62,7 @@
         "message": "2 tl.fromTo() calls target \"#sentence\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
         "selector": "#sentence",
         "dataAttributes": {},
-        "sourceFile": "C:\\Users\\DELL\\Desktop\\scholau\\SCHOLAU\\brag-reference-match\\compositions\\powers.html",
+        "sourceFile": "C:\\Users\\DELL\\Desktop\\semms\\SEMMS\\brag-reference-match\\compositions\\powers.html",
         "bbox": {
           "x": 0,
           "y": 0,
@@ -78,7 +78,7 @@
         "message": "3 tl.fromTo() calls target \"#power-hand\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
         "selector": "#power-hand",
         "dataAttributes": {},
-        "sourceFile": "C:\\Users\\DELL\\Desktop\\scholau\\SCHOLAU\\brag-reference-match\\compositions\\powers.html",
+        "sourceFile": "C:\\Users\\DELL\\Desktop\\semms\\SEMMS\\brag-reference-match\\compositions\\powers.html",
         "bbox": {
           "x": 0,
           "y": 0,
@@ -94,7 +94,7 @@
         "message": "2 tl.fromTo() calls target \"#progress-world\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
         "selector": "#progress-world",
         "dataAttributes": {},
-        "sourceFile": "C:\\Users\\DELL\\Desktop\\scholau\\SCHOLAU\\brag-reference-match\\compositions\\progress.html",
+        "sourceFile": "C:\\Users\\DELL\\Desktop\\semms\\SEMMS\\brag-reference-match\\compositions\\progress.html",
         "bbox": {
           "x": 0,
           "y": 0,
@@ -110,7 +110,7 @@
         "message": "2 tl.fromTo() calls target \"#progress-title\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
         "selector": "#progress-title",
         "dataAttributes": {},
-        "sourceFile": "C:\\Users\\DELL\\Desktop\\scholau\\SCHOLAU\\brag-reference-match\\compositions\\progress.html",
+        "sourceFile": "C:\\Users\\DELL\\Desktop\\semms\\SEMMS\\brag-reference-match\\compositions\\progress.html",
         "bbox": {
           "x": 0,
           "y": 0,
@@ -316,7 +316,7 @@
           },
           {
             "selector": "#phone > div:nth-of-type(5)",
-            "text": "ScholAu",
+            "text": "Semms",
             "fontPx": 6.55,
             "time": 0,
             "seconds": 1.875

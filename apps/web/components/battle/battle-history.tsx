@@ -2,9 +2,9 @@
 
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import type { BattleHistoryItem } from "@scholau/api";
-import { useBattleHistory } from "@scholau/api/react";
-import { formatDate, formatXpDelta } from "@scholau/core";
+import type { BattleHistoryItem } from "@semms/api";
+import { useBattleHistory } from "@semms/api/react";
+import { formatDate, formatXpDelta } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import { EmptyState, ErrorState, InlineError, LoadingState } from "@/components/ui/states";
 import { OutcomeBadge } from "./outcome";

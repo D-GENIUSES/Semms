@@ -1,4 +1,4 @@
-import type { LecturerQuizExport, LecturerQuizExportRow, LecturerQuizQuestion } from "@scholau/core";
+import type { LecturerQuizExport, LecturerQuizExportRow, LecturerQuizQuestion } from "@semms/core";
 
 export const EXPORT_STATUS_LABELS: Record<LecturerQuizExportRow["status"], string> = {
   submitted: "Submitted",
@@ -211,7 +211,7 @@ export async function buildQuizResultsWorkbook(data: LecturerQuizExport): Promis
   const analysis = questionAnalysis(data);
   const exportedAt = new Date();
   const wb = new ExcelJS.Workbook();
-  wb.creator = "Scholau";
+  wb.creator = "Semms";
   wb.created = exportedAt;
 
   const summary = wb.addWorksheet("Summary", { views: [{ state: "frozen", ySplit: 1 }] });

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 export default function NotFound() {
   return (
     <main id="main" tabIndex={-1} className="mx-auto flex min-h-dvh max-w-lg flex-col items-center justify-center gap-4 px-4 text-center">
-      <Link href="/" aria-label="ScholAu home" className="rounded-control">
+      <Link href="/" aria-label="Semms home" className="rounded-control">
         <Logo />
       </Link>
       <h1 className="text-2xl font-bold">We couldn&apos;t find that page</h1>
@@ -15,7 +15,7 @@ export default function NotFound() {
           <Link href="/home">Go to Home</Link>
         </Button>
         <Button asChild variant="outline">
-          <Link href="/">ScholAu start page</Link>
+          <Link href="/">Semms start page</Link>
         </Button>
       </div>
     </main>

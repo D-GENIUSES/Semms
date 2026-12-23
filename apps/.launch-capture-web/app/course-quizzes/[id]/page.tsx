@@ -1,4 +1,4 @@
-import { isApiError, type LecturerQuizDetail } from "@scholau/api";
+import { isApiError, type LecturerQuizDetail } from "@semms/api";
 import { getSessionApi } from "@/lib/session";
 import { QuizRoomLoader } from "./quiz-room-loader";
 

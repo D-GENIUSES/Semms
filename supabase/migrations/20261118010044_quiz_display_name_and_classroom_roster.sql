@@ -1,5 +1,5 @@
 -- Let learners choose the name attached to this quiz attempt, and retain the
--- existing profile name for their account and other ScholAu features.
+-- existing profile name for their account and other Semms features.
 create function public.start_lecturer_quiz_attempt_v2(
   p_quiz_id uuid,
   p_matric_number text,

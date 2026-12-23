@@ -4,13 +4,13 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { isApiError } from "@scholau/api";
-import type { LecturerQuizDetail } from "@scholau/api";
+import { isApiError } from "@semms/api";
+import type { LecturerQuizDetail } from "@semms/api";
 import { useQueryClient } from "@tanstack/react-query";
 import { celebrateActivity } from "@/lib/celebrate-activity";
-import { useCourseQuiz, useScholauApi } from "@scholau/api/react";
-import type { LecturerQuizAttempt } from "@scholau/core";
-import { canonicalAnswerToDisplayIndex, isNestedOptionOrdersForQuestions } from "@scholau/core";
+import { useCourseQuiz, useSemmsApi } from "@semms/api/react";
+import type { LecturerQuizAttempt } from "@semms/core";
+import { canonicalAnswerToDisplayIndex, isNestedOptionOrdersForQuestions } from "@semms/core";
 import { MathText } from "@/components/math/math-text";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
@@ -78,7 +78,7 @@ export function QuizRoom({ id, initialDetail }: { id: string; initialDetail?: Le
   const [actionError, setActionError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
   const query = useCourseQuiz(id, initialDetail);
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const qc = useQueryClient();
   const activeAttempt = useRef<string | null>(null);
   useEffect(() => {

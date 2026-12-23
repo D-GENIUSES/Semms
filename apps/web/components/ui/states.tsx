@@ -3,8 +3,8 @@
 import { BookOpen, RefreshCw, WifiOff } from "lucide-react";
 import type * as React from "react";
 import { useEffect, useState } from "react";
-import { isApiError } from "@scholau/api";
-import { errorMessage } from "@scholau/core";
+import { isApiError } from "@semms/api";
+import { errorMessage } from "@semms/core";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { useOnline } from "@/lib/hooks";
@@ -76,7 +76,7 @@ export function ErrorState({
   const message = apiErr ? errorMessage(apiErr) : "Something went wrong. Please try again.";
 
   useEffect(() => {
-    if (apiErr?.reference) console.warn("[scholau]", apiErr.code, apiErr.reference);
+    if (apiErr?.reference) console.warn("[semms]", apiErr.code, apiErr.reference);
   }, [apiErr]);
 
   const heading = offline
@@ -123,7 +123,7 @@ export function ErrorState({
 export function InlineError({ error, className }: { error: unknown; className?: string }) {
   const apiErr = isApiError(error) ? error : null;
   useEffect(() => {
-    if (apiErr?.reference) console.warn("[scholau]", apiErr.code, apiErr.reference);
+    if (apiErr?.reference) console.warn("[semms]", apiErr.code, apiErr.reference);
   }, [apiErr]);
   if (!error) return null;
   return (

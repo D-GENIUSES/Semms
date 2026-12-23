@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
 import {createArrowPathLevels} from './arrow-path-levels.mjs';
-const runtime=createRequire(path.resolve(process.env.PLAY_TEST_RUNTIME??'C:/Users/DELL/AppData/Local/Temp/scholau-play-test-runtime','package.json'));
+const runtime=createRequire(path.resolve(process.env.PLAY_TEST_RUNTIME??'C:/Users/DELL/AppData/Local/Temp/semms-play-test-runtime','package.json'));
 const {chromium}=runtime('playwright');
 const pairs=[...fs.readFileSync('supabase/migrations/20261130000100_play_puzzles.sql','utf8').matchAll(/\('([^']+)','pairs',(\d+),1,(\d+),'(\[[^']+\])'::jsonb\)/g)].slice(0,2).map(m=>({id:m[1],game:'pairs',ordinal:+m[2],version:1,width:+m[3],cells:JSON.parse(m[4])}));
 const levels=[...createArrowPathLevels(true).slice(0,3),...pairs];

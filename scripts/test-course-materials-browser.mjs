@@ -9,7 +9,7 @@ const root=process.cwd(), web=path.join(root,'apps/web'), fixture=path.join(root
 mkdirSync(fixture,{recursive:true});
 const require=createRequire(path.join(web,'package.json'));
 const {webpack}=require('next/dist/compiled/webpack/webpack');
-const browserRequire=createRequire(path.join(process.env.SCHOLAU_BROWSER_RUNTIME || path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node'),'package.json'));
+const browserRequire=createRequire(path.join(process.env.SEMMS_BROWSER_RUNTIME || path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node'),'package.json'));
 const {chromium}=browserRequire('playwright');
 writeFileSync(path.join(fixture,'loader.cjs'),`const ts=require(${JSON.stringify(require.resolve('typescript'))});module.exports=function(s){return ts.transpileModule(s,{compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText}`);
 writeFileSync(path.join(fixture,'entry.tsx'),`

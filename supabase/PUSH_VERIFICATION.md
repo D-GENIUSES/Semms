@@ -1,6 +1,6 @@
 # Push notification verification — 17 October 2026
 
-Implemented in `C:/Users/DELL/Desktop/scholau/SCHOLAU`. Existing unrelated local edits were preserved.
+Implemented in `C:/Users/DELL/Desktop/semms/SEMMS`. Existing unrelated local edits were preserved.
 
 ## Passed
 
@@ -43,7 +43,7 @@ supabase test db
 ```
 
 The existing workspace integration harness and added browser/runtime scripts live in
-`C:/Users/DELL/Documents/ChatGPT/SCHOLAU`: `app_database_check.mjs`, `push_browser_check.cjs`,
+`C:/Users/DELL/Documents/ChatGPT/SEMMS`: `app_database_check.mjs`, `push_browser_check.cjs`,
 `push_worker_check.cjs`, `push_scheduler_check.mjs` and `push_runtime_check.cjs`.
 The runtime smoke script expects the built app on localhost:3118. Browser/worker fixtures are
 isolated and must not be interpreted as real push-provider or physical-device verification.

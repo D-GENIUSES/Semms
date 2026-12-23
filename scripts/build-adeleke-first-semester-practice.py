@@ -165,7 +165,7 @@ def build():
             options=options[shift:]+options[:shift]
             questions.append(dict(prompt=prompt,options=options,correct=options.index(answer),solution=dict(text=rest[3],provenance='authored')))
         assert len(questions)==5
-        new.append(dict(id='adeleke-20261206-'+code.lower().replace(' ','-')+'-practice',courseCode=code,courseLabel=titles[code],kind='practice',title=f'{code} · Introductory practice',year='',source='ScholAu-authored practice',sourceReference='scripts/build-adeleke-first-semester-practice.py',answerKeyAvailable=True,durationMinutes=10,notes='Original introductory practice questions with explanations. These are not past university examination questions.',questions=questions))
+        new.append(dict(id='adeleke-20261206-'+code.lower().replace(' ','-')+'-practice',courseCode=code,courseLabel=titles[code],kind='practice',title=f'{code} · Introductory practice',year='',source='Semms-authored practice',sourceReference='scripts/build-adeleke-first-semester-practice.py',answerKeyAvailable=True,durationMinutes=10,notes='Original introductory practice questions with explanations. These are not past university examination questions.',questions=questions))
     path.write_text(json.dumps(papers+new,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     registration='\n-- Register original practice sets for completion tracking.\ninsert into private.streak_past_papers (id,course_code,question_count) values\n'+',\n'.join("('%s','%s',%d)"%(p['id'],p['courseCode'],len(p['questions'])) for p in new)+'\non conflict(id) do update set course_code=excluded.course_code,question_count=excluded.question_count;\n'
     migration=ROOT/'supabase/migrations/20261206000200_adeleke_past_paper_codes.sql'

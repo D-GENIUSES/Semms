@@ -3,9 +3,9 @@
 import { ProfilePhotoEditor } from "@/components/profile/profile-photo-editor";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import type { Profile } from "@scholau/api";
-import { useUpdateProfile } from "@scholau/api/react";
-import { fieldErrorMessage, type UpdateProfileInput, updateProfileSchema } from "@scholau/core";
+import type { Profile } from "@semms/api";
+import { useUpdateProfile } from "@semms/api/react";
+import { fieldErrorMessage, type UpdateProfileInput, updateProfileSchema } from "@semms/core";
 import { CheckboxField } from "@/components/auth/checkbox-field";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";

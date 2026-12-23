@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { COPY } from "@scholau/core";
+import { COPY } from "@semms/core";
 import "./battle-rules.css";
 import { Card } from "@/components/ui/card";
 

@@ -94,7 +94,7 @@ join public.question_versions qv on qv.question_id=q.id and qv.status='published
 join private.question_answer_keys k on k.question_version_id=qv.id
 where c.code='MTH 201' and q.logical_key like 'mth201-exam-20261213-%';
 ${process.argv.includes('--apply') ? 'commit' : 'rollback'};`;
-const file=join(tmpdir(),`scholau-maths201-${randomUUID()}.sql`);
+const file=join(tmpdir(),`semms-maths201-${randomUUID()}.sql`);
 writeFileSync(file,sql);
 try {
   execFileSync('powershell.exe',['-NoProfile','-Command',`& supabase.cmd db query --linked -f '${file.replaceAll("'","''")}'`], {

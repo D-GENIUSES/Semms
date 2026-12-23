@@ -3,8 +3,8 @@
 import { Archive, Check, CheckCircle2, Copy, PencilLine } from "lucide-react";
 import Link from "next/link";
 import { type ReactNode, useId, useState } from "react";
-import { isApiError } from "@scholau/api";
-import { type ContentStatus, fieldErrorMessage, reasonSchema } from "@scholau/core";
+import { isApiError } from "@semms/api";
+import { type ContentStatus, fieldErrorMessage, reasonSchema } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { Field } from "@/components/ui/field";

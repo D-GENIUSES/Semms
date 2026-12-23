@@ -2,8 +2,8 @@
 
 import { ChevronDown, List } from "lucide-react";
 import { useEffect, useId, useRef } from "react";
-import type { HomeSummary } from "@scholau/api";
-import { pluralize } from "@scholau/core";
+import type { HomeSummary } from "@semms/api";
+import { pluralize } from "@semms/core";
 import { Progress } from "@/components/ui/misc";
 import { cn } from "@/lib/utils";
 

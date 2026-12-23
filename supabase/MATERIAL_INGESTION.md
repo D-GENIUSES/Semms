@@ -25,7 +25,7 @@ Set Vault secrets (same pattern as push):
 - `ingestion_worker_url` — e.g. `https://your-app/api/material-ingestion/worker`
 - `ingestion_worker_secret` — matches `INGESTION_WORKER_SECRET`
 
-Cron job `scholau-ingestion-recovery` calls `private.wake_ingestion_worker()` each minute when `pg_cron` is available.
+Cron job `semms-ingestion-recovery` calls `private.wake_ingestion_worker()` each minute when `pg_cron` is available.
 
 Local dev: upload triggers an inline fetch to the worker when `INGESTION_WORKER_SECRET` is set.
 

@@ -4,9 +4,9 @@ import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, Clock, Layers, Refre
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useRef } from "react";
-import { type CompleteLessonResult, isApiError, type Lesson } from "@scholau/api";
-import { useCompleteLesson, useCourseOverview, useHomeSummary, useLesson, useProfile, useStartLesson } from "@scholau/api/react";
-import { briefFlashcardBack, COPY, formatDate, formatXpDelta, pluralize } from "@scholau/core";
+import { type CompleteLessonResult, isApiError, type Lesson } from "@semms/api";
+import { useCompleteLesson, useCourseOverview, useHomeSummary, useLesson, useProfile, useStartLesson } from "@semms/api/react";
+import { briefFlashcardBack, COPY, formatDate, formatXpDelta, pluralize } from "@semms/core";
 import { FIRST_LESSON_CELEBRATION_MS } from "@/components/lesson/first-lesson-celebration";
 import { LessonStepper } from "@/components/lesson/lesson-stepper";
 import { LessonClips } from "@/components/lesson/lesson-clips";

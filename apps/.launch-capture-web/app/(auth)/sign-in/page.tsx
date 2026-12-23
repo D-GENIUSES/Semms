@@ -5,8 +5,8 @@ import { authContext } from "@/components/auth/auth-navigation";
 import { AuthNotices } from "@/components/auth/auth-notices";
 
 export const metadata: Metadata = {
-  title: "Sign in to ScholAu",
-  description: "Sign in to ScholAu to continue your university courses, practice tests and quiz battles.",
+  title: "Sign in to Semms",
+  description: "Sign in to Semms to continue your university courses, practice tests and quiz battles.",
   alternates: { canonical: "https://scholau.com/sign-in" },
   robots: { index: true, follow: true },
 };

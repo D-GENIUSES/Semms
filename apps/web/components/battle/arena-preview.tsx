@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { Battle } from "@scholau/api";
+import type { Battle } from "@semms/api";
 import { FocusShell } from "@/components/shell/focus-shell";
 import { Button } from "@/components/ui/button";
 import { BattleScoreboard } from "./arena";

@@ -3,9 +3,9 @@ import { MathText } from "@/components/math/math-text";
 
 import { CheckCircle2, X } from "lucide-react";
 import { type ReactNode, useEffect, useRef } from "react";
-import type { AdminAssessmentVersionRow, AdminLessonVersionRow } from "@scholau/api";
-import { useAdminIngestionEvidence, useAdminQuestion } from "@scholau/api/react";
-import { ASSESSMENT_KIND_LABEL, type ContentStatus, formatDateTime, formatDuration } from "@scholau/core";
+import type { AdminAssessmentVersionRow, AdminLessonVersionRow } from "@semms/api";
+import { useAdminIngestionEvidence, useAdminQuestion } from "@semms/api/react";
+import { ASSESSMENT_KIND_LABEL, type ContentStatus, formatDateTime, formatDuration } from "@semms/core";
 import { FlashcardDeck } from "@/components/lesson/flashcard-deck";
 import type { ExamFlashcard } from "@/lib/lesson-exam-cards";
 import { Alert } from "@/components/ui/alert";

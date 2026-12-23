@@ -11,9 +11,9 @@ export const LAUNCH_BOOTSTRAP = String.raw`(()=>{
   } catch {
     try { seen=Boolean(document.referrer&&new URL(document.referrer).origin===location.origin); } catch {}
   }
-  root.dataset.scholauLaunch=returning||seen?"warm":"cold";
-  const finish=()=>{root.dataset.scholauLaunch="warm";};
-  if(root.dataset.scholauLaunch==="cold") setTimeout(finish,8000);
+  root.dataset.semmsLaunch=returning||seen?"warm":"cold";
+  const finish=()=>{root.dataset.semmsLaunch="warm";};
+  if(root.dataset.semmsLaunch==="cold") setTimeout(finish,8000);
   addEventListener("pageshow",event=>{if(event.persisted)finish();});
   addEventListener("pagehide",finish);
 })();`;

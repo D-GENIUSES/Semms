@@ -71,7 +71,7 @@ declare v_uid uuid:=auth.uid(); v_deactivated timestamptz;
 begin
   if v_uid is null then perform private.raise_error('UNAUTHENTICATED'); end if;
   select deactivated_at into v_deactivated from public.profiles where id=v_uid;
-  if not found then perform private.raise_error('UNAUTHENTICATED','No ScholAu profile exists for this session.'); end if;
+  if not found then perform private.raise_error('UNAUTHENTICATED','No Semms profile exists for this session.'); end if;
   if v_deactivated is not null then perform private.raise_error('FORBIDDEN','This account is deactivated.'); end if;
   if exists(select 1 from private.pending_registrations where user_id=v_uid) then
     perform private.raise_error('INVALID_STATE','Complete your registration to continue.',jsonb_build_object('registration_required',true));

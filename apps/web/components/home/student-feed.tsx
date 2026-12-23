@@ -3,8 +3,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { useEffect } from "react";
 import { ArrowRight, BookOpen, ChevronRight, ClipboardList, FileText, Gift, Layers, MessageCircle, Music2, Play, Plus, ListChecks } from "lucide-react";
-import { useLesson } from "@scholau/api/react";
-import type { HomeSummary, Lesson } from "@scholau/api";
+import { useLesson } from "@semms/api/react";
+import type { HomeSummary, Lesson } from "@semms/api";
 import { ReportDialog } from "@/components/report-dialog";
 
 type Kind = "Task" | "Countdown";
@@ -66,7 +66,7 @@ export function StudentFeed({ summary, owner }: { summary?: HomeSummary; owner?:
       <Link className="flex items-center gap-2 font-semibold" href={summary ? "/profile" : "/home?view=profile"}><span aria-hidden="true" className="grid size-12 place-items-center rounded-full bg-brand-primary text-lg font-semibold text-white">{name.slice(0, 1).toUpperCase()}</span>Hey, {name}</Link>
     </header>
     <section className="student-continue grid min-w-0 gap-3">
-      <div className="flex items-center justify-between"><h1 className="font-semibold">{summary ? "Continue studying" : "Explore ScholAu"}</h1><Link className="inline-flex items-center gap-1 text-sm font-semibold text-brand-primary" href={summary ? "/study" : "/courses"}>See all <ChevronRight size={16}/></Link></div>
+      <div className="flex items-center justify-between"><h1 className="font-semibold">{summary ? "Continue studying" : "Explore Semms"}</h1><Link className="inline-flex items-center gap-1 text-sm font-semibold text-brand-primary" href={summary ? "/study" : "/courses"}>See all <ChevronRight size={16}/></Link></div>
       {courses.length > 0 && <div className="student-course-picker flex gap-2 overflow-x-auto pb-1">{courses.map(c => <button type="button" key={c.offering_id} aria-pressed={course?.offering_id === c.offering_id} onClick={() => select(c.offering_id)} className="student-course-chip shrink-0 rounded-full border border-line bg-white px-4 text-xs font-medium aria-pressed:border-brand-primary aria-pressed:text-brand-primary">{c.code}</button>)}</div>}
       <div data-tour={course ? "has-course" : undefined} className="student-course-card grid gap-4 rounded-card border border-line bg-surface-tint p-4">
         <div data-tour="course" className="flex min-w-0 items-center gap-3">
@@ -98,7 +98,7 @@ export function StudentFeed({ summary, owner }: { summary?: HomeSummary; owner?:
       }}><label>{kind} title<input required name="title" className="block w-full rounded-control border p-2"/></label><label>Date<input required name="date" type="date" defaultValue={today} className="block rounded-control border p-2"/></label><div className="flex gap-4"><button className="font-semibold text-brand-primary">Save</button><button type="button" onClick={()=>choose(null)}>Cancel</button></div>{error && <p role="alert">{error}</p>}</form>}
       {entries.some(e=>e.date!==today) && <details className="mt-3 text-sm"><summary>Other dates</summary>{entries.filter(e=>e.date!==today).map((e,i)=><p key={i}>{e.date} · {e.kind} · {e.title}</p>)}</details>}
     </section>
-    <section className="student-home-extras" aria-label="More from ScholAu">
+    <section className="student-home-extras" aria-label="More from Semms">
       <AudioExplainer lessonId={lesson?.lesson_id} fallbackHref={href} />
       <div className="student-home-action-grid">
         <button type="button" className="student-home-action student-home-action-invite" onClick={async () => {
@@ -106,7 +106,7 @@ export function StudentFeed({ summary, owner }: { summary?: HomeSummary; owner?:
           const inviteUrl = `${window.location.origin}/sign-up`;
           try {
             if (navigator.share) {
-              await navigator.share({ title: "Join me on ScholAu", text: "Study with me on ScholAu.", url: inviteUrl });
+              await navigator.share({ title: "Join me on Semms", text: "Study with me on Semms.", url: inviteUrl });
             } else {
               await navigator.clipboard.writeText(inviteUrl);
               setShareNotice("Your invite link has been copied.");
@@ -119,7 +119,7 @@ export function StudentFeed({ summary, owner }: { summary?: HomeSummary; owner?:
           <span className="student-home-action-icon student-home-action-gift"><Gift size={26}/></span>
           <ArrowRight className="student-home-action-arrow" size={20}/>
           <strong>Invite friends</strong>
-          <span>Share ScholAu with your friends.</span>
+          <span>Share Semms with your friends.</span>
         </button>
         {summary ? (
           <button type="button" className="student-home-action student-home-action-support" onClick={() => setSupportOpen(true)}>
@@ -184,7 +184,7 @@ function AudioExplainer({ lessonId, fallbackHref }: { lessonId?: string; fallbac
 
   return (
     <article className="student-audio-card">
-      <div className="student-audio-label"><span>GET THE MOST OUT OF SCHOLAU</span></div>
+      <div className="student-audio-label"><span>GET THE MOST OUT OF SEMMS</span></div>
       <div className="student-audio-main">
         <span className="student-audio-icon"><Music2 size={26} fill="currentColor"/></span>
         <div className="student-audio-copy">

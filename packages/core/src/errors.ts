@@ -1,4 +1,4 @@
-/** Stable ScholAu error codes (see supabase/migrations/*_rpc_foundation.sql). */
+/** Stable Semms error codes (see supabase/migrations/*_rpc_foundation.sql). */
 export const ERROR_CODES = [
   "UNAUTHENTICATED",
   "FORBIDDEN",
@@ -24,7 +24,7 @@ export const ERROR_CODES = [
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
 
-export interface ScholauErrorShape {
+export interface SemmsErrorShape {
   code: ErrorCode;
   message: string;
   retryable: boolean;
@@ -50,18 +50,18 @@ export const ERROR_COPY: Record<ErrorCode, string> = {
   STALE_REVISION: "Your data is out of date. We refreshed it. Please try again.",
   BATTLE_FULL: "This battle can no longer be joined.",
   QUEUE_EXPIRED: "This invitation or queue entry has expired.",
-  VERSION_UNSUPPORTED: "Please refresh to get the latest version of ScholAu.",
+  VERSION_UNSUPPORTED: "Please refresh to get the latest version of Semms.",
   RATE_LIMITED: "Too many requests. Please wait a moment and try again.",
   VALIDATION_FAILED: "Some details need fixing.",
   NOT_FOUND: "We couldn't find that.",
   SLOT_BUSY: "You already have a live battle or queue entry.",
   INVALID_STATE: "That action isn't available right now.",
-  MAINTENANCE: "ScholAu is under maintenance. Please try again soon.",
+  MAINTENANCE: "Semms is under maintenance. Please try again soon.",
   NETWORK: "You're offline or the connection dropped. Please retry.",
   UNKNOWN: "Something went wrong. Please try again.",
 };
 
-export function errorMessage(err: Pick<ScholauErrorShape, "code" | "message"> | null | undefined): string {
+export function errorMessage(err: Pick<SemmsErrorShape, "code" | "message"> | null | undefined): string {
   if (!err) return ERROR_COPY.UNKNOWN;
   if (err.message && err.code !== "UNKNOWN" && err.code !== "NETWORK") return err.message;
   return ERROR_COPY[err.code] ?? ERROR_COPY.UNKNOWN;

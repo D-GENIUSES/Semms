@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { Archive, Send } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { newRequestKey } from "@scholau/api";
-import { useAdminPublish, useAdminRetire } from "@scholau/api/react";
-import type { AdminEntityType, ContentStatus } from "@scholau/core";
+import { newRequestKey } from "@semms/api";
+import { useAdminPublish, useAdminRetire } from "@semms/api/react";
+import type { AdminEntityType, ContentStatus } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { MutationError, ReasonDialog } from "./shared";

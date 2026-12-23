@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 function streakCaption(count: number) {
-  return `I'm on a ${count}-day learning streak on SCHOLAU! One day at a time. https://scholau.com`;
+  return `I'm on a ${count}-day learning streak on SEMMS! One day at a time. https://scholau.com`;
 }
 
 export function StreakSharePanel({ days, active }: { days: number; active: boolean }) {
@@ -29,7 +29,7 @@ export function StreakSharePanel({ days, active }: { days: number; active: boole
     ctx.fillStyle = "#ffffff";
     ctx.textAlign = "center";
     ctx.font = "bold 48px system-ui, sans-serif";
-    ctx.fillText("SCHOLAU", 540, 130);
+    ctx.fillText("SEMMS", 540, 130);
     ctx.save();
     ctx.translate(420, 245);
     ctx.scale(10, 10);
@@ -54,7 +54,7 @@ export function StreakSharePanel({ days, active }: { days: number; active: boole
         return;
       }
       url = URL.createObjectURL(blob);
-      setAsset({ file: new File([blob], `scholau-${count}-day-streak.png`, { type: "image/png" }), url, days: count });
+      setAsset({ file: new File([blob], `semms-${count}-day-streak.png`, { type: "image/png" }), url, days: count });
     }, "image/png");
     return () => {
       disposed = true;
@@ -70,9 +70,9 @@ export function StreakSharePanel({ days, active }: { days: number; active: boole
       if (!navigator.share) {
         setStatus("Save your image and upload it to your favourite social app.");
       } else if (asset && asset.days === count && navigator.canShare?.({ files: [asset.file] })) {
-        await navigator.share({ files: [asset.file], title: "My SCHOLAU streak" });
+        await navigator.share({ files: [asset.file], title: "My SEMMS streak" });
       } else {
-        await navigator.share({ title: "My SCHOLAU streak", text: caption });
+        await navigator.share({ title: "My SEMMS streak", text: caption });
       }
     } catch (error) {
       if (!(error instanceof DOMException && error.name === "AbortError")) {
@@ -93,7 +93,7 @@ export function StreakSharePanel({ days, active }: { days: number; active: boole
         width={1080}
         height={1350}
         role="img"
-        aria-label={`${count}-day SCHOLAU learning streak`}
+        aria-label={`${count}-day SEMMS learning streak`}
         className="mx-auto w-full max-w-[240px] rounded-2xl"
       />
       <div className="flex flex-wrap justify-center gap-2">

@@ -1,5 +1,5 @@
 /**
- * Local PHY 101 ingest (uses fixed @scholau/core normalize; does not need prod worker deploy).
+ * Local PHY 101 ingest (uses fixed @semms/core normalize; does not need prod worker deploy).
  * node --env-file=apps/web/.env.local --import tsx apps/web/scripts/run-phy101-local-ingest.mjs
  */
 import { createHash, randomUUID } from "node:crypto";
@@ -15,7 +15,7 @@ import {
   estimateMinutes,
   generateConceptFromSource,
   stableLogicalKey,
-} from "@scholau/core/ingestion";
+} from "@semms/core/ingestion";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -43,7 +43,7 @@ function sqlQuote(s) {
 }
 
 function runSql(sql, label) {
-  const sqlFile = join(tmpdir(), `scholau-phy101-local-${randomUUID()}.sql`);
+  const sqlFile = join(tmpdir(), `semms-phy101-local-${randomUUID()}.sql`);
   writeFileSync(sqlFile, sql.trim());
   try {
     console.log(label);

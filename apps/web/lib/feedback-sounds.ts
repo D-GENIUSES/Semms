@@ -165,7 +165,7 @@ export function feedbackSoundEnabled(): boolean {
 export function setFeedbackSoundEnabled(on: boolean): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, on ? "on" : "off");
-    window.dispatchEvent(new Event("scholau-sound"));
+    window.dispatchEvent(new Event("semms-sound"));
   } catch {
     // ignore
   }

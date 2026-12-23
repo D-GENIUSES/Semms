@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { CheckCircle2, CircleDashed } from "lucide-react";
-import type { Battle, BattleParticipant } from "@scholau/api";
-import { useReadyBattle } from "@scholau/api/react";
+import type { Battle, BattleParticipant } from "@semms/api";
+import { useReadyBattle } from "@semms/api/react";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";

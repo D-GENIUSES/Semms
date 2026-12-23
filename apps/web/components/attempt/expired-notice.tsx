@@ -1,7 +1,7 @@
 "use client";
 
 import { RefreshCw } from "lucide-react";
-import { COPY } from "@scholau/core";
+import { COPY } from "@semms/core";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { InlineError, Spinner } from "@/components/ui/states";

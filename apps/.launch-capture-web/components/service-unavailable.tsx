@@ -1,12 +1,12 @@
 import { RefreshCw, WifiOff } from "lucide-react";
 import Link from "next/link";
-import { COPY } from "@scholau/core";
+import { COPY } from "@semms/core";
 import { Logo } from "./logo";
 
 export function ServiceUnavailable({ reference, message }: { reference?: string; message?: string }) {
   if (reference) {
     // Keep for support logs; never render in the UI.
-    console.warn("[scholau] service unavailable", reference);
+    console.warn("[semms] service unavailable", reference);
   }
   return (
     <main id="main" className="mx-auto flex min-h-dvh max-w-lg flex-col items-center justify-center gap-5 px-4 text-center">
@@ -15,7 +15,7 @@ export function ServiceUnavailable({ reference, message }: { reference?: string;
         <WifiOff className="size-7" />
       </span>
       <div className="space-y-2">
-        <h1 className="text-2xl font-bold tracking-tight">We can&apos;t reach ScholAu right now</h1>
+        <h1 className="text-2xl font-bold tracking-tight">We can&apos;t reach Semms right now</h1>
         <p className="text-ink-muted">{message ?? COPY.empty.serviceUnavailable}</p>
       </div>
       <div className="flex flex-wrap justify-center gap-2">

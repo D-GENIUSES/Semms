@@ -1,4 +1,4 @@
-# Builds ScholAu admin-import JSON from course notes already extracted in this folder.
+# Builds Semms admin-import JSON from course notes already extracted in this folder.
 # Chapters are importer modules (module_position / module_title). Questions carry the
 # same chapter and lesson fields so they stay attached; the live RPC ignores unknown
 # keys and links a question only after lesson_id is a real uuid.

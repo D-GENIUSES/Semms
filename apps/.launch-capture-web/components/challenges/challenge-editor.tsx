@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import type { ChallengeDetail, ChallengeDraft, ChallengeQuestion } from "@scholau/core";
+import type { ChallengeDetail, ChallengeDraft, ChallengeQuestion } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import { Input, NativeSelect, Textarea } from "@/components/ui/input";
 import { api, Failure, Paging } from "./course-challenges";

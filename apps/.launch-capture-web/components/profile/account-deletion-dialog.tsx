@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { useReportContent } from "@scholau/api/react";
-import { formatDateTime } from "@scholau/core";
+import { useReportContent } from "@semms/api/react";
+import { formatDateTime } from "@semms/core";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogTitle, DialogTrigger } from "@/components/ui/dialog";

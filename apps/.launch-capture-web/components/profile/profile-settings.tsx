@@ -3,8 +3,8 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowLeft, ChevronRight } from "lucide-react";
-import type { Profile } from "@scholau/api";
-import type { RegistrationAcademicInput } from "@scholau/core";
+import type { Profile } from "@semms/api";
+import type { RegistrationAcademicInput } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import { LegalLinks } from "@/components/legal-links";
 import { ReportDialog } from "@/components/report-dialog";

@@ -3,8 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useId } from "react";
 import { Award, BookOpen, Check, GraduationCap, Layers, Star, Target } from "lucide-react";
-import { useStartTopicReview, useXpProgress } from "@scholau/api/react";
-import { formatDateTime, formatXpDelta, XP_BADGES, xpProgress } from "@scholau/core";
+import { useStartTopicReview, useXpProgress } from "@semms/api/react";
+import { formatDateTime, formatXpDelta, XP_BADGES, xpProgress } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/misc";

@@ -132,7 +132,7 @@ function Brand() {
     <span className="inline-flex min-w-0 items-center gap-2">
       <Link
         href="/admin"
-        aria-label="ScholAu admin overview"
+        aria-label="Semms admin overview"
         className="shrink-0"
       >
         <Logo className="!h-7" />
@@ -156,7 +156,7 @@ const navLinkClass = (active: boolean) =>
       : "text-ink-muted hover:bg-surface-page hover:text-ink",
   );
 
-const serverCheckNote = "ScholAu administration";
+const serverCheckNote = "Semms administration";
 
 export function AdminShell({
   children,
@@ -255,7 +255,7 @@ export function AdminShell({
           </div>
           <div className="flex min-w-0 items-center gap-2">
             <span className="hidden text-xs text-ink-muted sm:block">
-              ScholAu workspace
+              Semms workspace
             </span>
             <AccountPhotoLink />
             <button

@@ -1,12 +1,12 @@
 # Vercel deployment from GitHub
 
-SCHOLAU is deployed using Vercel's native GitHub integration. Import
+SEMMS is deployed using Vercel's native GitHub integration. Import
 `D-GENIUSES/SCHOLAU`, select the existing account, and use these project settings:
 
 - Root Directory: `apps/web`; include source files outside the root directory.
 - Framework: Next.js; Node.js: 24.x.
 - Install: `pnpm install --frozen-lockfile`.
-- Build: `pnpm --filter @scholau/web build`.
+- Build: `pnpm --filter @semms/web build`.
 - Production branch: `main`, the single active application branch.
 
 Run the relevant checks, then commit and push directly to `main` to deploy. Do not create feature branches or pull requests. Inspect the resulting Git deployment

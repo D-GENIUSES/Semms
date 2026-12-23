@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { useParams } from "next/navigation";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { ScholauApi } from "@scholau/api";
-import { ScholauApiProvider } from "@scholau/api/react";
+import type { SemmsApi } from "@semms/api";
+import { SemmsApiProvider } from "@semms/api/react";
 import BattlePage from "@/app/(focus)/battles/[id]/page";
 import QueuePage from "@/app/(focus)/battles/queue/page";
 import { FocusShell } from "@/components/shell/focus-shell";
@@ -52,9 +52,9 @@ export function BattleFlowPreview() {
       getMyProfile: async () => ({ xp_total: 120 }),
       getXpProgress: async () => ({ xp_total: 120, badges: [], reviews: [] }),
       getFriends: async () => ({ people: [], username: "preview" }),
-    } as unknown as ScholauApi;
+    } as unknown as SemmsApi;
   });
-  return <QueryClientProvider client={client}><ScholauApiProvider api={api}>
+  return <QueryClientProvider client={client}><SemmsApiProvider api={api}>
     <FocusShell>{id === "queue" ? <QueuePage /> : <BattlePage />}</FocusShell>
-  </ScholauApiProvider></QueryClientProvider>;
+  </SemmsApiProvider></QueryClientProvider>;
 }

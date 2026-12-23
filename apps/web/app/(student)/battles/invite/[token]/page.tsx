@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { isApiError } from "@scholau/api";
-import { useAcceptBattle, useBattleInvitePreview } from "@scholau/api/react";
+import { isApiError } from "@semms/api";
+import { useAcceptBattle, useBattleInvitePreview } from "@semms/api/react";
 import { slotBusyHref } from "@/components/battle/action-error";
 import { BattleRulesList } from "@/components/battle/rules-card";
 import { Alert } from "@/components/ui/alert";
@@ -121,7 +121,7 @@ function InviteError({ error, onRetry }: { error: unknown; onRetry: () => void }
       <Alert
         tone="error"
         role="alert"
-        title="We couldn't reach ScholAu"
+        title="We couldn't reach Semms"
         action={
           <Button size="sm" variant="secondary" onClick={onRetry}>
             Retry

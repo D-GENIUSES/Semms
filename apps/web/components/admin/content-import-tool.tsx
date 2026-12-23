@@ -3,9 +3,9 @@
 import { CheckCircle2, Download, FileUp, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { type ChangeEvent, useId, useState } from "react";
-import { type ImportResult, newRequestKey } from "@scholau/api";
-import { useAdminImport } from "@scholau/api/react";
-import { formatNumber, pluralize } from "@scholau/core";
+import { type ImportResult, newRequestKey } from "@semms/api";
+import { useAdminImport } from "@semms/api/react";
+import { formatNumber, pluralize } from "@semms/core";
 import { CsvParseError, csvToObjects, downloadText, toCsv } from "@/components/admin/csv";
 import { type Column, DataTable } from "@/components/admin/data-table";
 import { MutationError } from "@/components/admin/shared";
@@ -160,7 +160,7 @@ function ErrorsPanel({ result, kind }: { result: ImportResult; kind: Kind }) {
           size="sm"
           onClick={() =>
             downloadText(
-              `scholau-${kind}-import-errors.csv`,
+              `semms-${kind}-import-errors.csv`,
               toCsv([["row", "field", "message"], ...result.errors.map((e) => [e.row, e.field, e.message])]),
             )
           }
@@ -310,8 +310,8 @@ export default function AdminImportPage() {
   };
 
   const downloadTemplate = () => {
-    if (kind === "questions") downloadText("scholau-questions-template.csv", toCsv([QUESTION_HEADERS, QUESTION_EXAMPLE]));
-    else downloadText("scholau-lessons-template.json", `${JSON.stringify(LESSON_TEMPLATE, null, 2)}\n`, "application/json;charset=utf-8");
+    if (kind === "questions") downloadText("semms-questions-template.csv", toCsv([QUESTION_HEADERS, QUESTION_EXAMPLE]));
+    else downloadText("semms-lessons-template.json", `${JSON.stringify(LESSON_TEMPLATE, null, 2)}\n`, "application/json;charset=utf-8");
   };
 
   const validRows = current ? current.result.row_count - new Set(current.result.errors.map((e) => e.row)).size : 0;

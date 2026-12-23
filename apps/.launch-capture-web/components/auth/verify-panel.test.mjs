@@ -13,7 +13,7 @@ function harness(verifyOtp) {
   const component = () => null;
   const mocks = {
     react: hooks, "react/jsx-runtime": jsx, "next/link": { default: component },
-    "@scholau/core": { emailSchema: { safeParse: email => ({ success: true, data: email }) } },
+    "@semms/core": { emailSchema: { safeParse: email => ({ success: true, data: email }) } },
     "@/components/ui/button": { Button: component }, "@/components/ui/field": { Field: component },
     "@/components/ui/input": { Input: component }, "./auth-heading": { AuthHeading: component },
     "./auth-errors": { authErrorMessage: () => "Retry" }, "@/lib/utils": { safeNext: value => value || "/home" },

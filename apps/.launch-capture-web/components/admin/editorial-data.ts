@@ -1,24 +1,24 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
-import { useScholauApi } from "@scholau/api/react";
-import type { EditorialFilters, EditorialType } from "@scholau/api";
-export const editorialKey = ["scholau", "admin", "editorial"] as const;
+import { useSemmsApi } from "@semms/api/react";
+import type { EditorialFilters, EditorialType } from "@semms/api";
+export const editorialKey = ["semms", "admin", "editorial"] as const;
 export function useEditorialContext() {
-  const api = useScholauApi();
+  const api = useSemmsApi();
   return useQuery({
     queryKey: [...editorialKey, "context"],
     queryFn: () => api.admin.editorialContext(),
   });
 }
 export function useEditorialList(filters: EditorialFilters) {
-  const api = useScholauApi();
+  const api = useSemmsApi();
   return useQuery({
     queryKey: [...editorialKey, "list", filters],
     queryFn: () => api.admin.editorialList(filters),
   });
 }
 export function useEditorialItem(type: EditorialType, id: string) {
-  const api = useScholauApi();
+  const api = useSemmsApi();
   return useQuery({
     queryKey: [...editorialKey, "item", type, id],
     queryFn: () => api.admin.editorialItem(type, id),

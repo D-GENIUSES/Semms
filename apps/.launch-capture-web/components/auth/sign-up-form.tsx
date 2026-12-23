@@ -5,7 +5,7 @@ import Link from "next/link";
 import { signupRequest } from "@/lib/signup-request";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { type SignUpInput, signUpSchema, registrationAcademicMetadata } from "@scholau/core";
+import { type SignUpInput, signUpSchema, registrationAcademicMetadata } from "@semms/core";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";

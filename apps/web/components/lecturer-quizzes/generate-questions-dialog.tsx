@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { LecturerQuizQuestion } from "@scholau/core";
+import type { LecturerQuizQuestion } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,

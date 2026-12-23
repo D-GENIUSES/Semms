@@ -1,8 +1,8 @@
 import { LockKeyhole } from "lucide-react";
 
-import type { LeaderboardPage, League } from "@scholau/api";
+import type { LeaderboardPage, League } from "@semms/api";
 
-import { formatNumber } from "@scholau/core";
+import { formatNumber } from "@semms/core";
 
 
 

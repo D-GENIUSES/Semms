@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
-import { newRequestKey, parseRpcError } from "@scholau/api";
-import type { LecturerOffering } from "@scholau/core";
+import { newRequestKey, parseRpcError } from "@semms/api";
+import type { LecturerOffering } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { ErrorState, LoadingState } from "@/components/ui/states";
@@ -55,11 +55,11 @@ export function LecturerAnnouncements({ initialCourse }: { initialCourse?: strin
   const [message, setMessage] = useState("");
   const [problem, setProblem] = useState(false);
   const courses = useQuery({
-    queryKey: ["scholau", "lecturer-announcement-courses"],
+    queryKey: ["semms", "lecturer-announcement-courses"],
     queryFn: () => lecturerApi(getBrowserSupabase()).courses(),
   });
   const history = useQuery({
-    queryKey: ["scholau", "lecturer-announcement-history", offset],
+    queryKey: ["semms", "lecturer-announcement-history", offset],
     queryFn: () => request<{ items: Post[] }>("list_lecturer_announcements_v1", { p_offset: offset }),
     refetchInterval: 30_000,
   });

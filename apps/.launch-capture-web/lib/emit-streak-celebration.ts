@@ -1,4 +1,4 @@
-import type { Streak } from "@scholau/api";
+import type { Streak } from "@semms/api";
 import { celebrationPayload, emitStreakCelebration, streakAdvanced } from "@/lib/streak-celebration-bus";
 
 /** Celebrate the first confirmed activity of the day across all activity types. */

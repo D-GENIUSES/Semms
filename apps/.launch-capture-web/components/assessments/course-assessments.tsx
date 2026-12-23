@@ -11,9 +11,9 @@ const CourseQuizzes = dynamic(
   () => import("@/components/lecturer-quizzes/course-quizzes").then((m) => m.CourseQuizzes),
   { loading: () => <p className="text-sm text-ink-muted" role="status">Loading class quizzes…</p> },
 );
-import { type CourseAssessment, type CourseOverview, type LecturerQuizList, isApiError } from "@scholau/api";
-import { useCourseQuizzes, useStartAttempt, useStartTopicQuiz, useTopicQuizOptions } from "@scholau/api/react";
-import { ASSESSMENT_XP_COPY, formatDuration, pluralize } from "@scholau/core";
+import { type CourseAssessment, type CourseOverview, type LecturerQuizList, isApiError } from "@semms/api";
+import { useCourseQuizzes, useStartAttempt, useStartTopicQuiz, useTopicQuizOptions } from "@semms/api/react";
+import { ASSESSMENT_XP_COPY, formatDuration, pluralize } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import { Input, NativeSelect } from "@/components/ui/input";
 import { Badge } from "@/components/ui/misc";

@@ -2,14 +2,14 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { qk } from "@scholau/api";
-import { useScholauApi } from "@scholau/api/react";
+import { qk } from "@semms/api";
+import { useSemmsApi } from "@semms/api/react";
 
 const fresh = 60_000;
 
 /** Prefetch in idle slices so first paint stays responsive. */
 export function WarmCache() {
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const qc = useQueryClient();
   useEffect(() => {
     const warmNow = () => {
@@ -21,10 +21,10 @@ export function WarmCache() {
     const warmLater = () => {
       void Promise.allSettled([
         qc.prefetchQuery({ queryKey: qk.catalog(), queryFn: api.getCatalog, staleTime: fresh }),
-        qc.prefetchQuery({ queryKey: ["scholau", "xp"], queryFn: api.getXpProgress, staleTime: 30_000 }),
-        qc.prefetchQuery({ queryKey: ["scholau", "social", "invitations"], queryFn: api.getBattleInvitations, staleTime: fresh }),
-        qc.prefetchQuery({ queryKey: ["scholau", "social", "setup", null], queryFn: () => api.getBattleSetup(null), staleTime: fresh }),
-        qc.prefetchQuery({ queryKey: ["scholau", "social", "friends"], queryFn: api.getFriends, staleTime: fresh }),
+        qc.prefetchQuery({ queryKey: ["semms", "xp"], queryFn: api.getXpProgress, staleTime: 30_000 }),
+        qc.prefetchQuery({ queryKey: ["semms", "social", "invitations"], queryFn: api.getBattleInvitations, staleTime: fresh }),
+        qc.prefetchQuery({ queryKey: ["semms", "social", "setup", null], queryFn: () => api.getBattleSetup(null), staleTime: fresh }),
+        qc.prefetchQuery({ queryKey: ["semms", "social", "friends"], queryFn: api.getFriends, staleTime: fresh }),
         qc.prefetchInfiniteQuery({
           queryKey: qk.leaderboard(),
           queryFn: ({ pageParam }) => api.getLeaderboard({ cursor: pageParam, limit: 20 }),

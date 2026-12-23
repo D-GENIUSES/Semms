@@ -1,4 +1,4 @@
-import { COPY } from "@scholau/core";
+import { COPY } from "@semms/core";
 import { Alert } from "@/components/ui/alert";
 
 export function XpCapNotice({ className }: { className?: string }) {

@@ -4,15 +4,15 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
-import { isApiError, type Profile } from "@scholau/api";
-import { useOnboardingOptions, useSetAcademicProfile } from "@scholau/api/react";
+import { isApiError, type Profile } from "@semms/api";
+import { useOnboardingOptions, useSetAcademicProfile } from "@semms/api/react";
 import {
   type AcademicProfileInput,
   academicDescendants,
   academicProfileSchema,
   COPY,
   fieldErrorMessage,
-} from "@scholau/core";
+} from "@semms/core";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/dialog";

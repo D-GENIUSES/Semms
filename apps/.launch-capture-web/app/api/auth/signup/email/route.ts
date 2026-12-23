@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { emailSchema } from "@scholau/core";
+import { emailSchema } from "@semms/core";
 import { getPhotoWriter, readPhotoBody } from "@/lib/profile-photo-server";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { isSameOriginRequest } from "@/lib/supabase/request-auth";

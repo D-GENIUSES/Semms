@@ -36,7 +36,7 @@ export function CompleteRegistrationForm() {
     }
   }
   return <>
-    <AuthHeading title="Complete your registration" description="Confirm these details once to open your ScholAu account." />
+    <AuthHeading title="Complete your registration" description="Confirm these details once to open your Semms account." />
     <form onSubmit={event => void complete(event)} className="auth-form">
       {error ? <Alert tone="error" role="alert">{error}</Alert> : null}
       <RegistrationLegal legal={legal} pending />

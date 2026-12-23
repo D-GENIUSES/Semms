@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useController, useFormContext, useWatch } from "react-hook-form";
-import type { LecturerApplicationInput } from "@scholau/core";
+import type { LecturerApplicationInput } from "@semms/core";
 import { Field } from "@/components/ui/field";
 import { Input, NativeSelect, Textarea } from "@/components/ui/input";
 import { SearchSelect, type SearchOption } from "@/components/ui/search-select";

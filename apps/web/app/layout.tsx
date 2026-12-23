@@ -13,18 +13,18 @@ import { SITE_DESCRIPTION, SITE_URL } from "@/lib/seo";
 import { socialMetadata } from "@/lib/social-preview";
 
 export const metadata: Metadata = {
-  title: { default: "ScholAu", template: "%s · ScholAu" },
+  title: { default: "Semms", template: "%s · Semms" },
   description: SITE_DESCRIPTION,
-  applicationName: "ScholAu",
+  applicationName: "Semms",
   manifest: "/manifest.webmanifest",
   metadataBase: new URL(SITE_URL),
   verification: { google: "-pTEF3WmHVIBlSQ5aZ7fS2rEyPDtTjB1iO8KpiGIYjY" },
   other: adsensePublisher ? { "google-adsense-account": adsensePublisher } : undefined,
   robots: { index: false, follow: true },
-  ...socialMetadata("ScholAu", SITE_DESCRIPTION, "/"),
+  ...socialMetadata("Semms", SITE_DESCRIPTION, "/"),
   appleWebApp: {
     capable: true,
-    title: "ScholAu",
+    title: "Semms",
     statusBarStyle: "default",
     startupImage: startupImages.map(({ url, media }) => ({ url: `${url}?v=8`, media })),
   },
@@ -49,7 +49,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     // Browser extensions may add attributes to <html> before React hydrates.
     <html lang="en" suppressHydrationWarning style={{ backgroundColor: "#ffffff" }}>
       <head>
-        <style>{'[data-scholau-splash="blue-orbit"]{display:none}html[data-scholau-launch="cold"],html[data-scholau-launch="cold"] body{background:#0866e8!important}html[data-scholau-launch="cold"] [data-scholau-splash="blue-orbit"]{display:grid}'}</style>
+        <style>{'[data-semms-splash="blue-orbit"]{display:none}html[data-semms-launch="cold"],html[data-semms-launch="cold"] body{background:#0866e8!important}html[data-semms-launch="cold"] [data-semms-splash="blue-orbit"]{display:grid}'}</style>
         <script dangerouslySetInnerHTML={{ __html: LAUNCH_BOOTSTRAP }} />
       </head>
       <body>

@@ -7,8 +7,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/input";
-import type { BattleCurrentQuestion } from "@scholau/api";
-import { normalizeGapAnswer } from "@scholau/core";
+import type { BattleCurrentQuestion } from "@semms/api";
+import { normalizeGapAnswer } from "@semms/core";
 
 type SpeechRecognitionLike = {
   lang: string;

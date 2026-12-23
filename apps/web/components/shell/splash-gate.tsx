@@ -9,9 +9,9 @@ export function SplashGate({ children }: { children: ReactNode }) {
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    if (document.documentElement.dataset.scholauLaunch !== "cold") return;
+    if (document.documentElement.dataset.semmsLaunch !== "cold") return;
     const timer = window.setTimeout(() => {
-      if (document.documentElement.dataset.scholauLaunch === "cold") {
+      if (document.documentElement.dataset.semmsLaunch === "cold") {
         const player = video.current;
         if (!player) return finishLaunch();
         player.src = "/brand/splash-bounce-centered.mp4";
@@ -23,7 +23,7 @@ export function SplashGate({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <div data-scholau-splash="blue-orbit" data-playing={playing} className={styles.screen} aria-hidden="true">
+      <div data-semms-splash="blue-orbit" data-playing={playing} className={styles.screen} aria-hidden="true">
         <video
           ref={video}
           className={styles.video}
@@ -43,5 +43,5 @@ export function SplashGate({ children }: { children: ReactNode }) {
 }
 
 function finishLaunch() {
-  document.documentElement.dataset.scholauLaunch = "warm";
+  document.documentElement.dataset.semmsLaunch = "warm";
 }

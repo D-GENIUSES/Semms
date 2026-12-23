@@ -5,7 +5,7 @@ import { previewText } from "./social-preview";
 
 let logo: Promise<string> | undefined;
 export async function socialPreviewImage(question?: { topic: string; prompt: string }, cache = "public, max-age=3600, s-maxage=86400") {
-  logo ??= readFile(path.join(process.cwd(), "public/brand/scholau-logo-mark.svg"), "utf8")
+  logo ??= readFile(path.join(process.cwd(), "public/brand/semms-logo-mark.svg"), "utf8")
     .then(svg => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`);
   const prompt = question ? previewText(question.prompt) : "";
   const isQuestion = Boolean(prompt);
@@ -15,7 +15,7 @@ export async function socialPreviewImage(question?: { topic: string; prompt: str
         {/* ImageResponse renders an embedded official SVG without a network request. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={await logo} alt="" width={isQuestion ? 62 : 90} height={isQuestion ? 62 : 90} />
-        <span style={{ fontSize: isQuestion ? 38 : 58, fontWeight: 700, color: "#0866e8", letterSpacing: -2 }}>ScholAu</span>
+        <span style={{ fontSize: isQuestion ? 38 : 58, fontWeight: 700, color: "#0866e8", letterSpacing: -2 }}>Semms</span>
       </div>
       {isQuestion ? <div style={{ display: "flex", flexDirection: "column", marginTop: 30 }}>
         <div style={{ display: "flex", color: "#0866e8", fontSize: 23, marginBottom: 18 }}>{previewText(question!.topic, 64) || "Study challenge"}</div>

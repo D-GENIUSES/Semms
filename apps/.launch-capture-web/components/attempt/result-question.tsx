@@ -2,7 +2,7 @@ import { QuestionActions } from "@/components/question-actions";
 import { MathText } from "@/components/math/math-text";
 import Link from "next/link";
 import { SolutionWalkthrough } from "@/components/math/solution-walkthrough";
-import type { AttemptQuestion } from "@scholau/api";
+import type { AttemptQuestion } from "@semms/api";
 import { cn } from "@/lib/utils";
 import { CorrectnessBadge } from "./answer-feedback";
 

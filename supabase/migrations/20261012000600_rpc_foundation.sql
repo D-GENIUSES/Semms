@@ -1,4 +1,4 @@
--- ScholAu migration 6a: RPC foundation (error convention, auth helpers, rewards, outbox).
+-- Semms migration 6a: RPC foundation (error convention, auth helpers, rewards, outbox).
 --
 -- =============================================================================================
 -- ERROR CONVENTION (stable contract for web/native clients)
@@ -8,7 +8,7 @@
 --
 --   HTTP status : taken from the SQLSTATE "PTxxx" (e.g. PT403 -> 403)
 --   error.code    = 'PT403'                          (SQLSTATE; transport detail only)
---   error.message = 'FORBIDDEN'                      (machine-readable ScholAu code)
+--   error.message = 'FORBIDDEN'                      (machine-readable Semms code)
 --   error.details = '{"code":"FORBIDDEN","message":"...","retryable":false,"field_errors":{...}}'
 --   error.hint    = human-readable message (same as details.message)
 --
@@ -86,7 +86,7 @@ begin
     ('NOT_FOUND', '404', false, 'Not found.'),
     ('SLOT_BUSY', '409', false, 'You already have a live battle or queue entry.'),
     ('INVALID_STATE', '409', false, 'That action is not available right now.'),
-    ('MAINTENANCE', '503', true, 'ScholAu is under maintenance. Please try again soon.')
+    ('MAINTENANCE', '503', true, 'Semms is under maintenance. Please try again soon.')
   ) as t(code, status, retryable, msg)
   where t.code = p_code;
 
@@ -138,7 +138,7 @@ begin
   end if;
   select p.deactivated_at into v_deactivated from public.profiles p where p.id = v_uid;
   if not found then
-    perform private.raise_error('UNAUTHENTICATED', 'No ScholAu profile exists for this session.');
+    perform private.raise_error('UNAUTHENTICATED', 'No Semms profile exists for this session.');
   end if;
   if v_deactivated is not null then
     perform private.raise_error('FORBIDDEN', 'This account is deactivated.');

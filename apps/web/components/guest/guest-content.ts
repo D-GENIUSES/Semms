@@ -1,4 +1,4 @@
-import type { HomeSummary } from "@scholau/api";
+import type { HomeSummary } from "@semms/api";
 
 /** Real public course samples available to visitors without an account. */
 export const guestCourses = [

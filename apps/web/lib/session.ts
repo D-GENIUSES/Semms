@@ -1,8 +1,8 @@
 import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
-import { isApiError, type Profile } from "@scholau/api";
-import { readRegistrationAcademic } from "@scholau/core";
+import { isApiError, type Profile } from "@semms/api";
+import { readRegistrationAcademic } from "@semms/core";
 import { getServerApi, getServerSupabase } from "@/lib/supabase/server";
 
 export type SessionResult =

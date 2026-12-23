@@ -179,7 +179,7 @@ def readme(lessons, questions):
     lines = [
         "# 100 and 200 Level import",
         "",
-        "Chapters are ScholAu modules (`module_position`, `module_title`). Lessons sit in source order inside each chapter.",
+        "Chapters are Semms modules (`module_position`, `module_title`). Lessons sit in source order inside each chapter.",
         "Quiz questions use pool `learning` and usage `review` + `practice`. Mock questions use pool `learning` and usage `mock`. Battle questions use pool `battle`, usage `battle`, four options, and `answer_format` `standard`.",
         "Each question also carries `module_position`, `module_title`, `lesson_position`, and `lesson_title`. The current importer ignores those extra fields. It stores a lesson link only when `lesson_id` is a UUID created by the lesson import. Leave `lesson_id` empty on the first import. The chapter and lesson names are repeated in `source_reference`.",
         "",

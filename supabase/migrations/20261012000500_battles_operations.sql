@@ -1,4 +1,4 @@
--- ScholAu migration 5: 1v1 battles, queue, live slots, and operational tables
+-- Semms migration 5: 1v1 battles, queue, live slots, and operational tables
 -- (notifications, reports, app config, push tokens, audit, outbox, webhook receipts).
 --
 -- Battle state machine: waiting > ready > countdown > active > finished;

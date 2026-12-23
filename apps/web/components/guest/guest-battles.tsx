@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { Battle } from "@scholau/api";
+import type { Battle } from "@semms/api";
 import { BattleScoreboard } from "@/components/battle/arena";
 import { Button } from "@/components/ui/button";
 

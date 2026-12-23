@@ -4,9 +4,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.SCHOLAU_PLAYWRIGHT_MODULE || 'playwright');
-const base = process.env.SCHOLAU_PREVIEW_URL || 'http://127.0.0.1:3148';
-const output = process.env.SCHOLAU_FEEDBACK_OUTPUT || path.join(os.tmpdir(), 'scholau-learning-feedback');
+const { chromium } = require(process.env.SEMMS_PLAYWRIGHT_MODULE || 'playwright');
+const base = process.env.SEMMS_PREVIEW_URL || 'http://127.0.0.1:3148';
+const output = process.env.SEMMS_FEEDBACK_OUTPUT || path.join(os.tmpdir(), 'scholau-learning-feedback');
 fs.mkdirSync(output, { recursive: true });
 const browser = await chromium.launch({ headless: true, channel: 'msedge' });
 try {
@@ -21,7 +21,7 @@ try {
   });
   const open = async state => {
     await page.goto(`${base}/design-preview?state=${state}`, { waitUntil: 'domcontentloaded' });
-    await page.locator('[data-scholau-splash]').waitFor({ state: 'hidden' });
+    await page.locator('[data-semms-splash]').waitFor({ state: 'hidden' });
   };
   await open('learning-feedback');
   for (const width of [320, 390, 1440]) {

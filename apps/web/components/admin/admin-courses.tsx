@@ -9,7 +9,7 @@ import { AdminErrorState, AdminPageHeader } from "./shared";
 import { EditorialQueue } from "./editorial-queue";
 import { useEditorialContext } from "./editorial-data";
 import { DataTable, type Column } from "./data-table";
-import type { EditorialContext, EditorialType } from "@scholau/api";
+import type { EditorialContext, EditorialType } from "@semms/api";
 type Course = EditorialContext["courses"][number];
 const tabs = [
   "overview",

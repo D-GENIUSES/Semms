@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, type ReactNode, useContext } from "react";
-import { type AnalyticsAdapter, noopAnalytics } from "@scholau/core";
+import { type AnalyticsAdapter, noopAnalytics } from "@semms/core";
 
 /**
  * Analytics adapter context. Defaults to a no-op; swap in a PostHog (or equivalent) adapter that

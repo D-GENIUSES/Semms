@@ -4,9 +4,9 @@ import { ArrowLeft, BookOpen, ClipboardList, FileText, Layers, NotebookPen, Vide
 import Link from "next/link";
 import { useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { type CourseOverview, isApiError } from "@scholau/api";
-import { useCourseOverview, useEnrollCourse } from "@scholau/api/react";
-import { COPY } from "@scholau/core";
+import { type CourseOverview, isApiError } from "@semms/api";
+import { useCourseOverview, useEnrollCourse } from "@semms/api/react";
+import { COPY } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import { EmptyState, ErrorState, InlineError, LoadingState } from "@/components/ui/states";
 import pastPapers from "@/data/past-papers.json";

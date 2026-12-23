@@ -3,9 +3,9 @@
 import { ChevronRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
-import type { Notification } from "@scholau/api";
-import { useClearNotifications, useMarkNotificationRead, useNotifications } from "@scholau/api/react";
-import { formatDateTime, formatRelative } from "@scholau/core";
+import type { Notification } from "@semms/api";
+import { useClearNotifications, useMarkNotificationRead, useNotifications } from "@semms/api/react";
+import { formatDateTime, formatRelative } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import { EmptyState, ErrorState, InlineError, LoadingState } from "@/components/ui/states";
 import { cn } from "@/lib/utils";

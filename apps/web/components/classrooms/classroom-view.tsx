@@ -5,7 +5,7 @@ import { Archive, Copy, DoorOpen, Plus, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSyncExternalStore, useState } from "react";
-import { qk } from "@scholau/api";
+import { qk } from "@semms/api";
 import { Button } from "@/components/ui/button";
 import { Failure } from "@/components/challenges/course-challenges";
 import { classroomApi } from "@/lib/classroom-api";

@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { HomeSummary } from "@scholau/api";
-import { useCourseOverview } from "@scholau/api/react";
+import type { HomeSummary } from "@semms/api";
+import { useCourseOverview } from "@semms/api/react";
 import Link from "next/link";
 import { ChevronRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";

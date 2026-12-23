@@ -1,4 +1,4 @@
--- ScholAu migration 2: course content with stable logical identity and immutable published versions.
+-- Semms migration 2: course content with stable logical identity and immutable published versions.
 -- Published/retired versions are append-only: the only permitted change is published -> retired
 -- (plus retirement metadata). Draft -> published happens only inside approved publishing functions,
 -- which set the transaction-local GUC scholau.allow_publish = 'on'.

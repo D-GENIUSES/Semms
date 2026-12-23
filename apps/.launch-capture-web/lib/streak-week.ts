@@ -1,4 +1,4 @@
-import type { Streak } from "@scholau/api";
+import type { Streak } from "@semms/api";
 
 export type StreakSnapshot = Pick<Streak, "current" | "longest" | "active_today" | "local_date">;
 

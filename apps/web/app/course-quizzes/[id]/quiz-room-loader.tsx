@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense } from "react";
-import type { LecturerQuizDetail } from "@scholau/api";
+import type { LecturerQuizDetail } from "@semms/api";
 import { QuizRoom } from "@/components/lecturer-quizzes/quiz-room";
 
 export function QuizRoomLoader({ id, initialDetail }: { id: string; initialDetail?: LecturerQuizDetail }) {

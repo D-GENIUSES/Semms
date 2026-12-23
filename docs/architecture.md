@@ -4,7 +4,7 @@
 
 `apps/web` composes the user experience. `packages/api` owns Supabase access and data contracts. `packages/core` provides domain types, validation, and utilities. `packages/tokens` maintains shared visual foundations. PostgreSQL enforces persistent business and authorization rules through migrations, RPCs, and policies.
 
-Import shared packages through their `@scholau/*` exports. Avoid relative imports into another workspace's internals. Shared packages must not depend on routes or components in `apps/web`.
+Import shared packages through their `@semms/*` exports. Avoid relative imports into another workspace's internals. Shared packages must not depend on routes or components in `apps/web`.
 
 ## Where code belongs
 

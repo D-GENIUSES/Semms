@@ -1,4 +1,4 @@
-import { briefFlashcardBack, briefFlashcardLabel, splitFlashcardBack, type LessonBlock } from "@scholau/core";
+import { briefFlashcardBack, briefFlashcardLabel, splitFlashcardBack, type LessonBlock } from "@semms/core";
 
 export type ExamFlashcard = {
   id: string;

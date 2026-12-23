@@ -4,7 +4,7 @@ import { signupRequest } from "@/lib/signup-request";
 import { Fragment, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { lecturerSignUpSchema, type LecturerSignUpInput } from "@scholau/core";
+import { lecturerSignUpSchema, type LecturerSignUpInput } from "@semms/core";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";

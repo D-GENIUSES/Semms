@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { FriendAction, FriendPerson, ScholauApi } from "@scholau/api";
-import { ScholauApiProvider } from "@scholau/api/react";
+import type { FriendAction, FriendPerson, SemmsApi } from "@semms/api";
+import { SemmsApiProvider } from "@semms/api/react";
 import { ShellFrame } from "@/components/shell/shell-frame";
 import { PublicProfileView } from "./public-profile-view";
 
@@ -35,10 +35,10 @@ export function PublicProfilePreview({ minimal = false }: { minimal?: boolean })
         people = action === "request" ? [{ user_id: userId, display_name: "Amara Okafor", username: "amara", state: "pending", incoming: false }] : [];
         return { server_time: stamp, username: "learner", people: [...people] };
       },
-    } as unknown as ScholauApi;
+    } as unknown as SemmsApi;
   });
-  return <QueryClientProvider client={client}><ScholauApiProvider api={api}><ShellFrame pathname="/people" displayName="Learner">
+  return <QueryClientProvider client={client}><SemmsApiProvider api={api}><ShellFrame pathname="/people" displayName="Learner">
     <p className="mx-auto mb-4 max-w-3xl text-xs text-ink-muted">Design preview · sample profile · friend actions stay in this browser.</p>
     <PublicProfileView userId="sample-learner" />
-  </ShellFrame></ScholauApiProvider></QueryClientProvider>;
+  </ShellFrame></SemmsApiProvider></QueryClientProvider>;
 }

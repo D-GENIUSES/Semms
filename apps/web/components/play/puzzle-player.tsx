@@ -2,9 +2,9 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { newRequestKey, qk, ScholauApiError } from "@scholau/api";
-import { useScholauApi, usePuzzleLibrary } from "@scholau/api/react";
-import { puzzleReward, replayPuzzle, type PuzzleGame, type PuzzleLevel, type PuzzleRun } from "@scholau/core";
+import { newRequestKey, qk, SemmsApiError } from "@semms/api";
+import { useSemmsApi, usePuzzleLibrary } from "@semms/api/react";
+import { puzzleReward, replayPuzzle, type PuzzleGame, type PuzzleLevel, type PuzzleRun } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import "./play.css";
 import { celebrateActivity } from "@/lib/celebrate-activity";
@@ -149,7 +149,7 @@ function ArrowMazeBoard({ level, state, move }: { level: PuzzleLevel; state: Ret
 }
 
 function Game({ level, userId, cloud, hasNext, next }: { level: PuzzleLevel; userId: string; cloud?: PuzzleRun; hasNext: boolean; next: () => void }) {
-  const api = useScholauApi();
+  const api = useSemmsApi();
   const qc = useQueryClient();
   const [run, setRun] = useState<LocalRun | null>(null);
   const [status, setStatus] = useState("Loading saved game…");
@@ -177,11 +177,11 @@ function Game({ level, userId, cloud, hasNext, next }: { level: PuzzleLevel; use
         if (alive.current && latest.current?.id === saved.id && latest.current.moves.length === saved.moves.length) setStatus(saved.completed ? "Result verified and saved" : "Saved");
         void qc.invalidateQueries({ queryKey: qk.puzzles(userId) });
         if (saved.completed) {
-          void qc.invalidateQueries({ queryKey: ["scholau"] });
+          void qc.invalidateQueries({ queryKey: ["semms"] });
           void celebrateActivity(api, qc, `puzzle:${saved.id}`, userId).catch(() => {});
         }
       } catch (error) {
-        if (error instanceof ScholauApiError && ["STALE_REVISION", "FORBIDDEN", "VALIDATION_FAILED", "UNAUTHENTICATED"].includes(error.code)) {
+        if (error instanceof SemmsApiError && ["STALE_REVISION", "FORBIDDEN", "VALIDATION_FAILED", "UNAUTHENTICATED"].includes(error.code)) {
           stopped.current = true;
           if (alive.current) setStatus("Save conflict. Reload before continuing.");
         } else if (alive.current) setStatus("Saved on this device · Cloud sync pending");

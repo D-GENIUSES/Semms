@@ -68,7 +68,7 @@ insert into private.material_ingestion_jobs (
   '${jobId}', '${offering.id}', '${offering.course_id}', '${adminRow.user_id}', '${sha256}', '${filename}', '${objectKey}',
   ${bytes.length}, 'text/plain', 'new_module', 'Local E2E — Entrepreneurship basics', 98, 'pending', true
 );`;
-const sqlFile = join(tmpdir(), `scholau-ingestion-${jobId}.sql`);
+const sqlFile = join(tmpdir(), `semms-ingestion-${jobId}.sql`);
 writeFileSync(sqlFile, sql.trim());
 try {
   execSync(`npx supabase db query --linked -f "${sqlFile}"`, { cwd: root, stdio: "inherit" });

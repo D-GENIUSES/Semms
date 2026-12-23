@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { FriendAction, FriendPerson, ScholauApi } from "@scholau/api";
-import { ScholauApiProvider } from "@scholau/api/react";
+import type { FriendAction, FriendPerson, SemmsApi } from "@semms/api";
+import { SemmsApiProvider } from "@semms/api/react";
 import { ShellFrame } from "@/components/shell/shell-frame";
 import { BattleOpponentFriend } from "./opponent-friend";
 import BattlesPage from "@/app/(student)/battles/page";
@@ -41,9 +41,9 @@ export function BattleLobbyPreview({ showFriendActions = false }: { showFriendAc
         person.incoming = false;
         return { server_time: stamp, username: "learner", people: people.filter(person => person.state !== null).map(person => ({ ...person })) };
       },
-    } as unknown as ScholauApi;
+    } as unknown as SemmsApi;
   });
-  return <QueryClientProvider client={client}><ScholauApiProvider api={api}><ShellFrame pathname="/battles" displayName="Learner">
+  return <QueryClientProvider client={client}><SemmsApiProvider api={api}><ShellFrame pathname="/battles" displayName="Learner">
     <p className="mb-4 text-xs text-ink-muted">Design preview · sample data · no real invitations or matches.</p>{showFriendActions ? <div className="flex flex-col gap-4">{[{ id: "amara", name: "Amara Okafor" }, { id: "david", name: "David Chukwuemeka Nwankwo" }, { id: "ada", name: "Ada Obi" }].map(person => <BattleOpponentFriend key={person.id} opponent={{ user_id: person.id, display_name: person.name, avatar_path: null, seat: 2, is_me: false, ready: true, forfeited: false, correct_count: 3 }} />)}</div> : <BattlesPage />}
-  </ShellFrame></ScholauApiProvider></QueryClientProvider>;
+  </ShellFrame></SemmsApiProvider></QueryClientProvider>;
 }

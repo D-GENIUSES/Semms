@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { newRequestKey } from "@scholau/api";
+import { newRequestKey } from "@semms/api";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
 import { AdminPageHeader, AdminErrorState } from "@/components/admin/shared";
 import { Button } from "@/components/ui/button";

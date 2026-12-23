@@ -372,7 +372,7 @@ function ensureTeachingCompleteness(input: {
   return blocks;
 }
 
-/** Coerce common Gemini shape drift into the ScholAu ingestion schema. */
+/** Coerce common Gemini shape drift into the Semms ingestion schema. */
 export function normalizeGeminiConceptRaw(raw: unknown, options?: { courseCode?: string }): unknown {
   const root = asRecord(raw);
   if (!root) return raw;

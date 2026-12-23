@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useProfile } from "@scholau/api/react";
+import { useProfile } from "@semms/api/react";
 import { Avatar } from "@/components/ui/avatar";
 
 export function AccountPhotoLink({ showLabel = false }: { showLabel?: boolean }) {

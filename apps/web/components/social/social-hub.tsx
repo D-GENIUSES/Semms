@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { Search } from "lucide-react";
-import type { FriendAction, FriendPerson } from "@scholau/api";
-import { useFriendAction, useFriends, useSearchFriends } from "@scholau/api/react";
+import type { FriendAction, FriendPerson } from "@semms/api";
+import { useFriendAction, useFriends, useSearchFriends } from "@semms/api/react";
 import { OnlineAvatar } from "@/components/ui/online-avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";

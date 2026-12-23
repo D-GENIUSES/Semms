@@ -1,7 +1,7 @@
 "use client";
 
 import { Timer } from "lucide-react";
-import { formatCountdown } from "@scholau/core";
+import { formatCountdown } from "@semms/core";
 import { Progress } from "@/components/ui/misc";
 import { cn } from "@/lib/utils";
 

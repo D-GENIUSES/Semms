@@ -3,9 +3,9 @@ import { InlineSkeleton } from "@/components/ui/misc";
 
 import { Clock, WifiOff } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { type Battle, type BattleCurrentQuestion, isApiError } from "@scholau/api";
-import { normalizeGapAnswer } from "@scholau/core";
-import { useSubmitBattleAnswer } from "@scholau/api/react";
+import { type Battle, type BattleCurrentQuestion, isApiError } from "@semms/api";
+import { normalizeGapAnswer } from "@semms/core";
+import { useSubmitBattleAnswer } from "@semms/api/react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
@@ -146,7 +146,7 @@ function StatusLine({ status, revealed }: { status: AnswerStatus; revealed: bool
       return (
         <Alert tone="warning" title="Answer not sent yet">
           <span className="inline-flex items-center gap-1">
-            <WifiOff className="size-4" aria-hidden /> We couldn&apos;t reach ScholAu. Your choice is saved. Try again before the timer ends.
+            <WifiOff className="size-4" aria-hidden /> We couldn&apos;t reach Semms. Your choice is saved. Try again before the timer ends.
           </span>
         </Alert>
       );

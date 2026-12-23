@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useProfile, useUpdateProfile } from "@scholau/api/react";
+import { useProfile, useUpdateProfile } from "@semms/api/react";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
-import { usernameSchema } from "@scholau/core";
+import { usernameSchema } from "@semms/core";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,7 @@ export function AvatarWelcome({ owner, ready }: { owner: string; ready: boolean 
   const [nameError, setNameError] = useState("");
   const [editing, setEditing] = useState(false);
   const status = useQuery({
-    queryKey: ["scholau", "avatar-setup", owner],
+    queryKey: ["semms", "avatar-setup", owner],
     enabled: ready && profile.data?.id === owner,
     queryFn: async () => {
       const result = await getBrowserSupabase().rpc("get_avatar_setup_v1");
@@ -55,7 +55,7 @@ export function AvatarWelcome({ owner, ready }: { owner: string; ready: boolean 
       const result = await getBrowserSupabase().rpc("complete_avatar_setup_v1");
       if (result.error) throw result.error;
     },
-    onSuccess: () => { status.refetch(); void queryClient.invalidateQueries({ queryKey: ["scholau", "product-tour", owner] }); },
+    onSuccess: () => { status.refetch(); void queryClient.invalidateQueries({ queryKey: ["semms", "product-tour", owner] }); },
   });
   const open = ready && profile.data?.id === owner && status.data?.completed === false && !complete.isSuccess;
   function finish() { if (!editing && !complete.isPending) complete.mutate(); }

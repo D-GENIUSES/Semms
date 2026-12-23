@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { isApiError } from "@scholau/api";
+import { isApiError } from "@semms/api";
 import { getSessionApi } from "@/lib/session";
 import { LoadingState } from "@/components/ui/states";
 import { AssessmentsRoute } from "./assessments-route";

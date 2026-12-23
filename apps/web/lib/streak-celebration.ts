@@ -1,4 +1,4 @@
-import type { CompleteLessonResult } from "@scholau/api";
+import type { CompleteLessonResult } from "@semms/api";
 
 const STORAGE_PREFIX = "scholau.streak-celebration.v2:";
 const shown = new Set<string>();

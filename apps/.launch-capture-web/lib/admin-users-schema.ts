@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { displayNameSchema, emailSchema, passwordSchema } from "@scholau/core";
+import { displayNameSchema, emailSchema, passwordSchema } from "@semms/core";
 
 export const adminUserSchema = z.object({
   displayName: displayNameSchema,

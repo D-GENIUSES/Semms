@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import type { LecturerOffering } from "@scholau/core";
+import type { LecturerOffering } from "@semms/core";
 import { LecturerScanWorkspace } from "@/components/lecturer/scan-workspace";
 import { ServiceUnavailable } from "@/components/service-unavailable";
 import { lecturerApi } from "@/lib/lecturer-api";

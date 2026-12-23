@@ -10,7 +10,14 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  transpilePackages: ["@scholau/api", "@scholau/core", "@scholau/tokens"],
+  transpilePackages: ["@semms/api", "@semms/core", "@semms/tokens"],
+  async rewrites() {
+    // Keep links in delivered emails and cached app versions working.
+    return ["email", "brand", "icons", "sounds"].map(folder => ({
+      source: "/" + folder + "/scholau-:file",
+      destination: "/" + folder + "/semms-:file",
+    }));
+  },
   async redirects() {
     return [{ source: "/:path*", has: [{ type: "host", value: "scholau.vercel.app" }], destination: "https://scholau.com/:path*", permanent: true }];
   },

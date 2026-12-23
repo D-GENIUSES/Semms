@@ -84,7 +84,7 @@ async function putPdf(path) {
 }
 
 function runSql(sql, label) {
-  const sqlFile = join(tmpdir(), `scholau-phy101-${randomUUID()}.sql`);
+  const sqlFile = join(tmpdir(), `semms-phy101-${randomUUID()}.sql`);
   writeFileSync(sqlFile, sql.trim());
   try {
     console.log(label);

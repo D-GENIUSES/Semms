@@ -1,7 +1,7 @@
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import type { HomeSummary } from "@scholau/api";
-import { type ActivityKind, formatRelative, formatXpDelta, pluralize } from "@scholau/core";
+import type { HomeSummary } from "@semms/api";
+import { type ActivityKind, formatRelative, formatXpDelta, pluralize } from "@semms/core";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/misc";
 import { EmptyState } from "@/components/ui/states";
@@ -75,7 +75,7 @@ export function HowItWorks({ guest = false }: { guest?: boolean }) {
   ];
   return (
     <section aria-labelledby="how-title">
-      <h2 id="how-title" className="section-title">Using ScholAu</h2>
+      <h2 id="how-title" className="section-title">Using Semms</h2>
       <ul className="grid gap-3 sm:grid-cols-3">
         {items.map(({ title, body }) => <li key={title} className="how-card"><h3>{title}</h3><p>{body}</p></li>)}
       </ul>

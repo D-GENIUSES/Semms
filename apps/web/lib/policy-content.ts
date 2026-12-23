@@ -2,7 +2,7 @@ import type { PolicySection } from "@/components/legal/policy-layout";
 
 export const privacySections: PolicySection[] = [
   { id: "operator", title: "1. About this policy", paragraphs: [
-    "SCHOLAU is a university learning platform. This policy explains how we handle your information when you use our website and learning accounts. For questions or requests, email johnnwaokolo01@gmail.com.",
+    "SEMMS is a university learning platform. This policy explains how we handle your information when you use our website and learning accounts. For questions or requests, email johnnwaokolo01@gmail.com.",
     "University names and course titles describe learning content. They do not imply a partnership or endorsement. Other websites and university systems have their own privacy policies."
   ] },
   { id: "information", title: "2. Information we collect", paragraphs: [
@@ -13,7 +13,7 @@ export const privacySections: PolicySection[] = [
   { id: "google-sign-in", title: "3. Google sign-in", paragraphs: [
     "If you sign in with Google, we receive your Google account identifier, email, name and profile picture through Supabase Auth. We use them to sign you in, manage your account and show your profile. We do not receive your Google password or request access to Gmail, Drive, calendars or contacts. You can use email and password instead.",
     "We do not sell Google user data, use it for advertising or use it to train AI models. We share it only with providers needed to run and secure these features, or when required by law. Authorized administrators may access account details for support and security.",
-    "You can disconnect SCHOLAU through your Google Account’s third-party connections settings. This stops future authorization but does not delete your SCHOLAU account. Request deletion in Profile or by email. The retention and deletion rules below also apply to Google account information."
+    "You can disconnect SEMMS through your Google Account’s third-party connections settings. This stops future authorization but does not delete your SEMMS account. Request deletion in Profile or by email. The retention and deletion rules below also apply to Google account information."
   ] },
   { id: "purposes", title: "4. How we use information", paragraphs: [
     "We use your information to run your account, match courses, save progress, provide quizzes and battles, deliver notifications, answer support requests and prevent abuse.",
@@ -46,7 +46,7 @@ export const privacySections: PolicySection[] = [
   ] }
 ];
 
-export const termsIntro = "Welcome to ScholAU. These Terms of Use explain how you may use our website, learning accounts and related services, and how we handle information connected with your use. “ScholAU”, “we”, “us” and “our” refer to the ScholAU service, and “you” refers to its users.";
+export const termsIntro = "Welcome to Semms. These Terms of Use explain how you may use our website, learning accounts and related services, and how we handle information connected with your use. “Semms”, “we”, “us” and “our” refer to the Semms service, and “you” refers to its users.";
 export const termsEffectiveDate = "30 November 2026";
 export const termsContact = "info@scholau.com";
 
@@ -55,7 +55,7 @@ export const termsSections: PolicySection[] = [
     "id": "acceptance-of-these-terms",
     "title": "1. Acceptance of these terms",
     "paragraphs": [
-      "By creating an account or using ScholAU, you agree to these terms. If you do not agree, please stop using the service. Our Privacy Policy provides further information about personal data and your choices. Accepting these terms does not give consent for unrelated uses of your information."
+      "By creating an account or using Semms, you agree to these terms. If you do not agree, please stop using the service. Our Privacy Policy provides further information about personal data and your choices. Accepting these terms does not give consent for unrelated uses of your information."
     ]
   },
   {
@@ -67,11 +67,11 @@ export const termsSections: PolicySection[] = [
     ]
   },
   {
-    "id": "learning-on-scholau",
-    "title": "3. Learning on ScholAU",
+    "id": "learning-on-semms",
+    "title": "3. Learning on Semms",
     "paragraphs": [
-      "ScholAU provides curriculum-based resources, lessons, practice questions, assessments, progress tracking and competitive learning activities. Available content depends on your academic profile, access permissions and published course material.",
-      "ScholAU supports independent study. It does not replace official teaching, examinations or institutional advice. Materials may contain errors or differ from your current curriculum. Check important information against official course materials. We do not guarantee grades, admission or examination success. University names and course titles do not imply affiliation or endorsement."
+      "Semms provides curriculum-based resources, lessons, practice questions, assessments, progress tracking and competitive learning activities. Available content depends on your academic profile, access permissions and published course material.",
+      "Semms supports independent study. It does not replace official teaching, examinations or institutional advice. Materials may contain errors or differ from your current curriculum. Check important information against official course materials. We do not guarantee grades, admission or examination success. University names and course titles do not imply affiliation or endorsement."
     ]
   },
   {
@@ -111,14 +111,14 @@ export const termsSections: PolicySection[] = [
       "You can update available profile settings and manage notification and leaderboard preferences. You can also request access to, correction of, a copy of or deletion of your information, or raise concerns about its use, by emailing info@scholau.com. We may verify your identity before acting on a request.",
       "To request account deletion, use Profile > Settings > Security > Request account deletion, or email us. Deletion is support-assisted and is not immediate. We remove personal account and activity records and handle associated stored files. Shared teaching content and other users' records may remain without your personal attribution, subject to applicable rights and removal requests.",
       "We keep information for as long as needed to provide the service and handle security, disputes or other applicable obligations. Backup copies may remain temporarily until the provider's backup cycle expires. We use access controls and restricted administrative access, but no online service can guarantee complete security.",
-      "You can manage cookies and site storage in your browser. Blocking essential storage may prevent features from working. Disconnecting Google sign-in stops future authorisation but does not delete your ScholAU account. Sign out when using shared devices."
+      "You can manage cookies and site storage in your browser. Blocking essential storage may prevent features from working. Disconnecting Google sign-in stops future authorisation but does not delete your Semms account. Sign out when using shared devices."
     ]
   },
   {
     "id": "acceptable-use-and-fair-competition",
     "title": "8. Acceptable use and fair competition",
     "paragraphs": [
-      "Use ScholAU lawfully and respectfully. Do not harass others, share private information without permission, upload malicious software, distribute unlawful content or disrupt the platform.",
+      "Use Semms lawfully and respectfully. Do not harass others, share private information without permission, upload malicious software, distribute unlawful content or disrupt the platform.",
       "Do not cheat, automate answers, manipulate XP or rankings, exploit vulnerabilities or bypass access controls. Follow your institution's academic-integrity rules, including restrictions during examinations. Report suspected errors, security issues and abuse to info@scholau.com.",
       "XP, streaks, badges and rankings are learning indicators, not official academic qualifications or cash rewards. Do not sell or trade accounts or rewards. We may investigate suspicious activity and correct mistaken or unfair results. Connectivity problems and incomplete battles can affect outcomes."
     ]
@@ -127,8 +127,8 @@ export const termsSections: PolicySection[] = [
     "id": "content-and-intellectual-property",
     "title": "9. Content and intellectual property",
     "paragraphs": [
-      "ScholAU and its content providers retain their rights in the platform, branding and learning materials. You may use content for personal study or authorised teaching. Do not redistribute restricted materials, sell access or claim another person's work as your own. Applicable rights and permitted uses remain available.",
-      "You retain your rights in content you submit. You permit ScholAU to host, store, display and process that content as needed to provide, review and secure the service. Submit only material you have permission to share. This permission does not transfer ownership of your work to ScholAU.",
+      "Semms and its content providers retain their rights in the platform, branding and learning materials. You may use content for personal study or authorised teaching. Do not redistribute restricted materials, sell access or claim another person's work as your own. Applicable rights and permitted uses remain available.",
+      "You retain your rights in content you submit. You permit Semms to host, store, display and process that content as needed to provide, review and secure the service. Submit only material you have permission to share. This permission does not transfer ownership of your work to Semms.",
       "To report a copyright concern, email info@scholau.com with the content location, a description of your rights and your contact details."
     ]
   },
@@ -137,7 +137,7 @@ export const termsSections: PolicySection[] = [
     "title": "10. Restrictions and account closure",
     "paragraphs": [
       "We may remove content or restrict, suspend or close accounts to address violations of these terms, security threats or applicable obligations. Where appropriate, we will explain the reason and allow you to request a review through info@scholau.com. Urgent situations may require immediate action.",
-      "You may stop using ScholAU at any time. Closing or deleting an account does not remove obligations or rights that arose before closure."
+      "You may stop using Semms at any time. Closing or deleting an account does not remove obligations or rights that arose before closure."
     ]
   },
   {

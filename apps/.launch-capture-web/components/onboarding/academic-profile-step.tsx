@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useProfile } from "@scholau/api/react";
+import { useProfile } from "@semms/api/react";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/misc";
 import { ErrorState, LoadingState } from "@/components/ui/states";

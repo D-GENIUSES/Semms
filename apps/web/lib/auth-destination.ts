@@ -1,6 +1,6 @@
 import "server-only";
-import { createScholauApi, isApiError } from "@scholau/api";
-import { readRegistrationAcademic, ServerClock } from "@scholau/core";
+import { createSemmsApi, isApiError } from "@semms/api";
+import { readRegistrationAcademic, ServerClock } from "@semms/core";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { safeNext } from "@/lib/utils";
 import { lecturerApi } from "@/lib/lecturer-api";
@@ -10,7 +10,7 @@ import { chosenElectives, electiveGroups } from "@/lib/course-electives";
 export async function accountDestination(next?: string, client?: Awaited<ReturnType<typeof getServerSupabase>>): Promise<string> {
   try {
     const supabase = client ?? await getServerSupabase();
-    const api = createScholauApi(supabase, { clock: new ServerClock() });
+    const api = createSemmsApi(supabase, { clock: new ServerClock() });
     const requested = safeNext(next, "/home");
     // Auth pages cannot be a successful sign-in destination.
     const path = new URL(requested, "https://scholau.com").pathname;

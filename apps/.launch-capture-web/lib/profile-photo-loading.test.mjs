@@ -87,7 +87,7 @@ const { LeaderboardList } = load("../components/leaderboard/leaderboard-list.tsx
   "lucide-react": icons,
   "react/jsx-runtime": jsx,
   "next/link": { __esModule: true, default: ({children,...props}) => React.createElement("a",props,children) },
-  "@scholau/core": { formatNumber: String, formatXp: n => `${n} XP` },
+  "@semms/core": { formatNumber: String, formatXp: n => `${n} XP` },
   "@/components/ui/online-avatar": { OnlineAvatar }, "@/lib/utils": { cn: (...names) => names.filter(Boolean).join(" ") },
   "./podium-medal": medal,
 });

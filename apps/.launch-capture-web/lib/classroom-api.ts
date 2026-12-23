@@ -1,4 +1,4 @@
-import { parseRpcError, type AnySupabaseClient } from "@scholau/api";
+import { parseRpcError, type AnySupabaseClient } from "@semms/api";
 import type {
   ClassroomDetail,
   ClassroomInvite,
@@ -7,7 +7,7 @@ import type {
   ClassroomSummary,
   LecturerQuizQuestion,
   QuizAudienceOption,
-} from "@scholau/core";
+} from "@semms/core";
 
 export function classroomApi(client: AnySupabaseClient) {
   async function rpc<T>(name: string, args: Record<string, unknown>): Promise<T> {
@@ -40,11 +40,11 @@ export function classroomActivityApi(client: AnySupabaseClient) {
   }
   return {
     saveQuiz: (id: string, classroomId: string, revision: number, data: Record<string, unknown>) =>
-      rpc<{ quiz: import("@scholau/core").LecturerQuiz; questions: LecturerQuizQuestion[] }>("save_classroom_lecturer_quiz_v1", {
+      rpc<{ quiz: import("@semms/core").LecturerQuiz; questions: LecturerQuizQuestion[] }>("save_classroom_lecturer_quiz_v1", {
         p_id: id, p_classroom_id: classroomId, p_revision: revision, p_data: data,
       }),
     saveChallenge: (id: string, classroomId: string, revision: number, data: Record<string, unknown>) =>
-      rpc<{ challenge: import("@scholau/core").CourseChallenge; questions: import("@scholau/core").ChallengeQuestion[] }>("save_classroom_course_challenge_v1", {
+      rpc<{ challenge: import("@semms/core").CourseChallenge; questions: import("@semms/core").ChallengeQuestion[] }>("save_classroom_course_challenge_v1", {
         p_id: id, p_classroom_id: classroomId, p_revision: revision, p_data: data,
       }),
   };

@@ -1,4 +1,4 @@
--- ScholAu migration 4: XP rules, append-only ledger, transactional totals, learning daily counters
+-- Semms migration 4: XP rules, append-only ledger, transactional totals, learning daily counters
 -- and entitlements.
 --
 -- Learning rewards (lesson/review/practice/mock) share one per-user Africa/Lagos daily cap enforced

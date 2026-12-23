@@ -2,9 +2,9 @@
 
 import { ArrowLeft, ArrowRight, RefreshCw, Send } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { type Attempt, type AttemptAnswerValue, type AttemptQuestion, isApiError, newRequestKey } from "@scholau/api";
-import { useSaveAttemptAnswers } from "@scholau/api/react";
-import { COPY, pluralize } from "@scholau/core";
+import { type Attempt, type AttemptAnswerValue, type AttemptQuestion, isApiError, newRequestKey } from "@semms/api";
+import { useSaveAttemptAnswers } from "@semms/api/react";
+import { COPY, pluralize } from "@semms/core";
 import { QuestionActions } from "@/components/question-actions";
 import { ReportDialog } from "@/components/report-dialog";
 import { Alert } from "@/components/ui/alert";

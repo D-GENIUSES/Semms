@@ -11,10 +11,10 @@ export function NotificationSound() {
     installNotificationSoundUnlock();
     if (!("serviceWorker" in navigator)) return;
     const receive = (event: MessageEvent) => {
-      if (event.source !== navigator.serviceWorker.controller || event.data?.type !== "scholau-notification") return;
+      if (event.source !== navigator.serviceWorker.controller || event.data?.type !== "semms-notification") return;
       if (document.visibilityState !== "visible" || readPushDevice()?.key !== event.data.deviceKey) return;
-      void queries.invalidateQueries({ queryKey: ["scholau", "notifications"] });
-      void queries.invalidateQueries({ queryKey: ["scholau", "home"] });
+      void queries.invalidateQueries({ queryKey: ["semms", "notifications"] });
+      void queries.invalidateQueries({ queryKey: ["semms", "home"] });
       playNotificationChime();
     };
     navigator.serviceWorker.addEventListener("message", receive);

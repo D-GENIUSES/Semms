@@ -6,7 +6,7 @@ from pypdf import PdfReader
 from docx import Document
 from pptx import Presentation
 
-ROOT = Path(r"C:\Users\DELL\Desktop\scholau\SCHOLAU\imports\level-100-200")
+ROOT = Path(r"C:\Users\DELL\Desktop\semms\SEMMS\imports\level-100-200")
 RAW = ROOT / "raw"
 OUT = ROOT / "text"
 OUT.mkdir(parents=True, exist_ok=True)

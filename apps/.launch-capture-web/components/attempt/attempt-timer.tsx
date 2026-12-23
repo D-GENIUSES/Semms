@@ -1,5 +1,5 @@
 import { Timer } from "lucide-react";
-import { COPY, formatCountdown } from "@scholau/core";
+import { COPY, formatCountdown } from "@semms/core";
 import { LiveRegion } from "@/components/ui/misc";
 import { cn } from "@/lib/utils";
 

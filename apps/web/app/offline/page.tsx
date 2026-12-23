@@ -1,7 +1,7 @@
 import { WifiOff } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { COPY } from "@scholau/core";
+import { COPY } from "@semms/core";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 

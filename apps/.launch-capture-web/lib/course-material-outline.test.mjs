@@ -38,7 +38,7 @@ test("material rows open the lesson reader and expose completion, with no source
     "react/jsx-runtime": jsx, react: { use: value => value },
     "next/link": { __esModule: true, default: ({ children, ...props }) => jsx.jsx("a", { ...props, children }) },
     "lucide-react": { ArrowLeft: icon, BookOpen: icon, Check: icon, ChevronRight: icon },
-    "@scholau/api/react": { useCourseOverview: () => ({ data: {
+    "@semms/api/react": { useCourseOverview: () => ({ data: {
       offering_id: "course", course: { code: "COS 101" }, modules: [{ id: "topic", position: 1, title: "Computer systems", lessons: [
         { lesson_id: "lesson", position: 1, title: "Photo 2C — Computer components.pdf", state: "completed", estimated_minutes: 5 },
       ] }],

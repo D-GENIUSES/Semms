@@ -1,4 +1,4 @@
-import type { HomeSummary } from "@scholau/api";
+import type { HomeSummary } from "@semms/api";
 
 const STORAGE_KEY = "scholau.home.offering.v1";
 

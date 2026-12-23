@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@scholau/tokens/theme.css";
+@import "@semms/tokens/theme.css";
 @import "katex/dist/katex.min.css";
 
 /* Equations stay whole; prose wraps independently. Scroll is confined to the equation. */
@@ -1779,7 +1779,7 @@ button.inbox-row.is-unread:hover { background: #eaf2fc; }
 .battle-correction { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 14px; border: 1px solid #dce9fa; border-radius: 12px; background: #f5f9ff; }
 .battle-correction-label { margin-bottom: 4px; font-size: 11px; font-weight: 700; color: var(--color-brand-primary); }
 
-/* Method-first authentication: a focused, single-column ScholAu entry point. */
+/* Method-first authentication: a focused, single-column Semms entry point. */
 .auth-layout:has(.auth-method-page) { grid-template-columns: minmax(0, 1fr); background: #fff; }
 .auth-layout:has(.auth-method-page) .auth-story { display: none; }
 .auth-layout:has(.auth-method-page) .auth-content { justify-content: flex-start; padding: 88px 24px 28px; }

@@ -14,7 +14,7 @@ Results are hidden until the common deadline. Reading an expired attempt finaliz
 
 Two private, RLS-enabled, RPC-only tables store challenges (including question snapshots and keys) and attempts. Browser roles cannot read or mutate them directly. All ten public RPCs require an authenticated active user and validate teaching assignment, enrollment or historical participation as appropriate. Answer, submit, cancellation and publication use row locks; attempt revisions reject stale writes. Bank queries canonicalize selected version IDs and reject other-course, unpublished, nonstandard or duplicate questions. Correct answers are stripped from active student responses.
 
-RPCs: `list_course_challenges_v1`, `challenge_question_bank_v1`, `save_course_challenge_v1`, `publish_course_challenge_v1`, `cancel_course_challenge_v1`, `get_course_challenge_v1`, `join_course_challenge_v1`, `answer_course_challenge_v1`, `submit_course_challenge_v1`, `course_challenge_roster_v1`. Shared types live in `@scholau/core`; the web API uses the current user's Supabase session. Lists/bank/rosters are paginated in groups of 20. Management is available to currently assigned lecturers, including co-teachers.
+RPCs: `list_course_challenges_v1`, `challenge_question_bank_v1`, `save_course_challenge_v1`, `publish_course_challenge_v1`, `cancel_course_challenge_v1`, `get_course_challenge_v1`, `join_course_challenge_v1`, `answer_course_challenge_v1`, `submit_course_challenge_v1`, `course_challenge_roster_v1`. Shared types live in `@semms/core`; the web API uses the current user's Supabase session. Lists/bank/rosters are paginated in groups of 20. Management is available to currently assigned lecturers, including co-teachers.
 
 ## Verification and rollout
 

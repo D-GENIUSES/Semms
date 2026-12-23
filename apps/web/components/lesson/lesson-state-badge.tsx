@@ -1,5 +1,5 @@
 import { CheckCircle2, Circle, CircleDot } from "lucide-react";
-import type { LessonState } from "@scholau/core";
+import type { LessonState } from "@semms/core";
 import { Badge } from "@/components/ui/misc";
 
 const STATES: Record<LessonState, { label: string; tone: "neutral" | "brand" | "success"; icon: typeof Circle }> = {

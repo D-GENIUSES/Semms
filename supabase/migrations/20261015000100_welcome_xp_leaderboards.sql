@@ -43,7 +43,7 @@ begin
                                     cap_applied, local_date, reason)
   values (p_user_id, p_source_type, p_source_id, p_event_key, v_rule.id, v_requested, v_amount,
           false, v_date,
-          case when p_source_type='signup' then 'Welcome to ScholAu! Your one-time 10 XP signup reward.'
+          case when p_source_type='signup' then 'Welcome to Semms! Your one-time 10 XP signup reward.'
                when p_source_type='battle' and v_amount=0 and exists(select 1 from private.battle_xp_counts where user_id=p_user_id and local_date=v_date and completed>10)
                  then 'Daily battle XP limit reached.'
                when p_source_type='battle' and v_amount=0 and exists(select 1 from private.battle_opponent_counts where user_id=p_user_id and local_date=v_date and completed>2

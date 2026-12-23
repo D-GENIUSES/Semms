@@ -1,4 +1,4 @@
-import type { LecturerOffering } from "@scholau/core";
+import type { LecturerOffering } from "@semms/core";
 
 export type SharedCourseGroup = {
   key: string;

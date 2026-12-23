@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, ChevronLeft, Heart, Lightbulb, Pause, RotateCcw, Settings2, Volume2, VolumeX, X } from "lucide-react";
-import type { PuzzleLevel } from "@scholau/core";
+import type { PuzzleLevel } from "@semms/core";
 
 export function useArrowSound() {
   const [muted, setMuted] = useState(false);

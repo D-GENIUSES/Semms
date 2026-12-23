@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { BattleCurrentQuestion } from "@scholau/api";
+import type { BattleCurrentQuestion } from "@semms/api";
 import { BattleAnswerOptions } from "./answer-options";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";

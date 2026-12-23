@@ -2,9 +2,9 @@
 
 import { ArrowLeft, ArrowRight, CheckCheck, RefreshCw } from "lucide-react";
 import { useRef, useState } from "react";
-import { type Attempt, type AttemptQuestion, isApiError, newRequestKey, type ReviewCheckResult } from "@scholau/api";
-import { useCheckReviewAnswer } from "@scholau/api/react";
-import { COPY, errorMessage, pluralize } from "@scholau/core";
+import { type Attempt, type AttemptQuestion, isApiError, newRequestKey, type ReviewCheckResult } from "@semms/api";
+import { useCheckReviewAnswer } from "@semms/api/react";
+import { COPY, errorMessage, pluralize } from "@semms/core";
 import { QuestionActions } from "@/components/question-actions";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";

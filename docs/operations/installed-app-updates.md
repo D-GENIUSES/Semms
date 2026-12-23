@@ -1,6 +1,6 @@
 # Blue-only launch and installed-app updates
 
-Production baseline: `13c35a4a7bfbcc15691b60088d24f7d60d113d5c` on `staging`, project `scholau`, alias `scholau.vercel.app`. This change contains only launch branding and installed-app update delivery.
+Production baseline: `13c35a4a7bfbcc15691b60088d24f7d60d113d5c` on `staging`, project `semms`, alias `scholau.vercel.app`. This change contains only launch branding and installed-app update delivery.
 
 ## What changes
 

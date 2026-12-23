@@ -2,7 +2,7 @@
 import { InlineSkeleton } from "@/components/ui/misc";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { useNotificationSettings } from "@scholau/api/react";
+import { useNotificationSettings } from "@semms/api/react";
 import { Bell, BellOff } from "lucide-react";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 import { disableBrowserPush, enableBrowserPush, readPushDevice } from "@/lib/push-browser";
@@ -10,8 +10,8 @@ import { playNotificationChime } from "@/lib/notification-sound";
 
 function subscribeSound(callback: () => void) {
   window.addEventListener("storage", callback);
-  window.addEventListener("scholau-sound", callback);
-  return () => { window.removeEventListener("storage", callback); window.removeEventListener("scholau-sound", callback); };
+  window.addEventListener("semms-sound", callback);
+  return () => { window.removeEventListener("storage", callback); window.removeEventListener("semms-sound", callback); };
 }
 function soundEnabled() {
   try { return localStorage.getItem("scholau.notification-sound") !== "off"; } catch { return true; }
@@ -88,7 +88,7 @@ export function NotificationSettings({ owner }: { owner: string }) {
     </div>
     <div className="flex flex-wrap items-center gap-2 border-t border-blue-100 bg-blue-50 px-3 py-2 text-xs text-blue-900">
       <label className="flex items-center gap-2"><input type="checkbox" checked={sound} onChange={(event) => {
-        try { localStorage.setItem("scholau.notification-sound", event.target.checked ? "on" : "off"); window.dispatchEvent(new Event("scholau-sound")); }
+        try { localStorage.setItem("scholau.notification-sound", event.target.checked ? "on" : "off"); window.dispatchEvent(new Event("semms-sound")); }
         catch { setMessage("Your browser could not save sound preferences. Check site storage permissions."); }
       }} />In-app sound (notifications, lessons, battles)</label>
       <button type="button" className="rounded-md border border-blue-200 bg-white px-2 py-1 font-semibold" onClick={() => {

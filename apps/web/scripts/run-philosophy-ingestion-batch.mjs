@@ -110,7 +110,7 @@ insert into private.material_ingestion_jobs (
   '${jobId}', '${offering.id}', '${course.id}', '${adminRow.user_id}', '${sha256}', ${sqlQuote(filename)}, '${objectKey}',
   ${bytes.length}, 'application/pdf', 'new_module', ${sqlQuote(spec.moduleTitle)}, ${spec.position}, 'pending', true
 );`;
-  const sqlFile = join(tmpdir(), `scholau-phil-${jobId}.sql`);
+  const sqlFile = join(tmpdir(), `semms-phil-${jobId}.sql`);
   writeFileSync(sqlFile, sql.trim());
   try {
     execSync(`npx supabase db query --linked -f "${sqlFile}"`, { cwd: root, stdio: "inherit" });

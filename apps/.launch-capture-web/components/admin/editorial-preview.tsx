@@ -2,8 +2,8 @@
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { ScholauApi } from "@scholau/api";
-import { ScholauApiProvider } from "@scholau/api/react";
+import type { SemmsApi } from "@semms/api";
+import { SemmsApiProvider } from "@semms/api/react";
 import { AdminShell } from "./admin-shell";
 import { AdminCourses } from "./admin-courses";
 import { EditorialQueue } from "./editorial-queue";
@@ -44,11 +44,11 @@ export function EditorialPreview() {
         savedView: (args: unknown) => request("view", args),
         retire: (args: unknown) => request("retire", args),
       },
-    } as unknown as ScholauApi;
+    } as unknown as SemmsApi;
   });
   return (
     <QueryClientProvider client={client}>
-      <ScholauApiProvider api={api}>
+      <SemmsApiProvider api={api}>
         <AdminShell
           previewPathname={
             screen === "dashboard"
@@ -72,7 +72,7 @@ export function EditorialPreview() {
             </>
           )}
         </AdminShell>
-      </ScholauApiProvider>
+      </SemmsApiProvider>
     </QueryClientProvider>
   );
 }

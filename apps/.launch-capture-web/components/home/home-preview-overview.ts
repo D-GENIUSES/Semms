@@ -1,4 +1,4 @@
-import type { CourseOverview } from "@scholau/api";
+import type { CourseOverview } from "@semms/api";
 
 type PreviewCourse = { offering_id: string; course_id: string; code: string; title: string; lessons_total: number; lessons_completed: number };
 

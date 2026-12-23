@@ -8,7 +8,7 @@
 - `SUPABASE_SECRET_KEY` (or service role), R2 credentials, Supabase public keys
 
 After deploy, uploads from the browser wake the worker via `request.url` (same origin).
-The Supabase cron `scholau-ingestion-recovery` and `private.wake_ingestion_worker()` need Vault.
+The Supabase cron `semms-ingestion-recovery` and `private.wake_ingestion_worker()` need Vault.
 
 ## Supabase Vault (one-time)
 

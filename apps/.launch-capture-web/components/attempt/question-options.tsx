@@ -4,7 +4,7 @@ import { MathText } from "@/components/math/math-text";
 
 import { CheckCircle2, XCircle } from "lucide-react";
 import type { ReactNode } from "react";
-import type { AttemptOption } from "@scholau/api";
+import type { AttemptOption } from "@semms/api";
 import { cn } from "@/lib/utils";
 
 /**

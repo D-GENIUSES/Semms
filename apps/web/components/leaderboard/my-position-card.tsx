@@ -1,6 +1,6 @@
 import Link from "next/link";
-import type { LeaderboardPage } from "@scholau/api";
-import { formatNumber, formatXp } from "@scholau/core";
+import type { LeaderboardPage } from "@semms/api";
+import { formatNumber, formatXp } from "@semms/core";
 import { Card, CardContent } from "@/components/ui/card";
 
 export function MyPositionCard({
