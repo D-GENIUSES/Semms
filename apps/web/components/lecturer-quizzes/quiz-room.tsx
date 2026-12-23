@@ -407,7 +407,12 @@ export function QuizAttemptView({ detail, refresh }: { detail: LecturerQuizDetai
   const [attempt, setAttempt] = useState(detail.attempt!);
   const [index, setIndex] = useState(0);
   const [pending, setPending] = useState<{ question: number; option: number } | null>(null);
-  const [responseDraft, setResponseDraft] = useState("");
+  const [responseDraft, setResponseDraft] = useState(() => displayResponse(attempt, index));
+  const [draftSource, setDraftSource] = useState({ attempt, index });
+  if (draftSource.attempt !== attempt || draftSource.index !== index) {
+    setDraftSource({ attempt, index });
+    setResponseDraft(displayResponse(attempt, index));
+  }
   const [dictating, setDictating] = useState(false);
   const speechRecognition = useRef<SpeechRecognitionLike | null>(null);
   const [error, setError] = useState<unknown>(null);
@@ -426,7 +431,7 @@ export function QuizAttemptView({ detail, refresh }: { detail: LecturerQuizDetai
   }, []);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   useEffect(() => { if (!active.current) setAttempt(c => detail.attempt!.revision >= c.revision ? detail.attempt! : c); }, [detail.attempt]);
-  useEffect(() => { setResponseDraft(displayResponse(attempt, index)); }, [attempt, index]);
+
   useEffect(() => () => speechRecognition.current?.stop(), []);
   useEffect(() => { if (seconds === 0 && !seenEnd.current) { seenEnd.current = true; refresh(); } }, [seconds, refresh]);
   async function save(choice: { question: number; option: number }) {

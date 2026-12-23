@@ -9,7 +9,7 @@ try {
   // Bring the minimal fixture up to the battle correction contract without unrelated product migrations.
   await db.exec("alter table public.battle_questions add column if not exists option_order uuid[] not null default '{}'; alter table public.battle_answers add column if not exists text_answer text;");
   await db.exec(readFileSync('supabase/migrations/20261028001100_battle_question_corrections.sql','utf8'));
-  await db.exec(readFileSync('supabase/migrations/20261206000100_practice_option_corrections.sql','utf8'));
+  await db.exec(readFileSync('supabase/migrations/20261206000101_practice_option_corrections.sql','utf8'));
   await db.exec("insert into private.question_option_explanations select question_version_id,id,'Reviewed explanation for option '||body from public.question_options");
   await login(students[0]);
   const attempt=await rpc('start_topic_quiz_v1',[offering,[topics[0],topics[1]],4,id(7010)]);

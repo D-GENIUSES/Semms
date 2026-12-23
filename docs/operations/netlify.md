@@ -2,7 +2,7 @@
 
 ## Repository and build
 
-Import `D-GENIUSES/SCHOLAU` from GitHub. Select `staging` as the production
+Import `D-GENIUSES/Semms` from GitHub. Select `staging` as the production
 branch for the test site: this gives it the stable primary `*.netlify.app`
 address rather than an ephemeral branch URL. Set package directory to
 `apps/web` and leave base directory unset (repository root). The root

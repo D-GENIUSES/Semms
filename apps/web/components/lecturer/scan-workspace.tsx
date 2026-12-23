@@ -55,7 +55,16 @@ export function LecturerScanWorkspace({ courses }: { courses: LecturerOffering[]
   const currentCourse = courses.find(course => course.id === (session?.offering_id ?? offeringId));
   const departments = useMemo(() => grouped(session?.records ?? []), [session?.records]);
 
-  useEffect(() => { const restored = loadSession(); if (restored) { setSession(restored); setOfferingId(restored.offering_id); } setHydrated(true); }, []);
+  useEffect(() => {
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      const restored = loadSession();
+      if (restored) { setSession(restored); setOfferingId(restored.offering_id); }
+      setHydrated(true);
+    });
+    return () => { cancelled = true; };
+  }, []);
   useEffect(() => {
     if (!hydrated) return;
     if (!session) { localStorage.removeItem(STORAGE_KEY); return; }
@@ -177,7 +186,7 @@ export function LecturerScanWorkspace({ courses }: { courses: LecturerOffering[]
       const sheets: string[] = [];
       const used = new Set<string>();
       for (const [department, records] of departments) {
-        let base = department.replace(/[\\/?*:[\]]/g, " ").trim().slice(0, 31) || "Department";
+        const base = department.replace(/[\\/?*:[\]]/g, " ").trim().slice(0, 31) || "Department";
         let name = base; let index = 2; while (used.has(name.toLowerCase())) { const suffix = ` (${index++})`; name = `${base.slice(0, 31 - suffix.length)}${suffix}`; }
         used.add(name.toLowerCase());
         const rows = [[currentCourse?.code ?? "Course", currentCourse?.title ?? ""], ["Department", department], [], ["Student name", "Matriculation number", "Score"], ...records.map(record => [record.student_name, record.matric_number, record.score])];

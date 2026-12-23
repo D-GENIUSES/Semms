@@ -125,17 +125,22 @@ export function QuizEditor({ offering, initial, classroomId }: { offering: strin
 
   useEffect(() => {
     if (initial || restoredLocalRef.current) return;
-    restoredLocalRef.current = true;
-    const backup = readLocalQuizBackup(offering, id);
-    if (!backup) return;
-    setDraft(backup.draft);
-    if (backup.quizId) setId(backup.quizId);
-    if (backup.revision !== undefined) setRevision(backup.revision);
-    if (backup.step) setStep(backup.step);
-    if (backup.openQuestions) setOpenQuestions(backup.openQuestions);
-    setDirty(true);
-    setAutosaveStatus("local");
-    setMessage("Restored unsaved work from this browser.");
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      restoredLocalRef.current = true;
+      const backup = readLocalQuizBackup(offering, id);
+      if (!backup) return;
+      setDraft(backup.draft);
+      if (backup.quizId) setId(backup.quizId);
+      if (backup.revision !== undefined) setRevision(backup.revision);
+      if (backup.step) setStep(backup.step);
+      if (backup.openQuestions) setOpenQuestions(backup.openQuestions);
+      setDirty(true);
+      setAutosaveStatus("local");
+      setMessage("Restored unsaved work from this browser.");
+    });
+    return () => { cancelled = true; };
   // eslint-disable-next-line react-hooks/exhaustive-deps -- run once for new editor sessions
   }, [offering, initial]);
 

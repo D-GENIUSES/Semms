@@ -80,8 +80,8 @@ Use the pnpm version declared by the repository. If your installation includes C
 ### Installation
 
 ```bash
-git clone https://github.com/D-GENIUSES/SCHOLAU.git
-cd SEMMS
+git clone https://github.com/D-GENIUSES/Semms.git
+cd Semms
 pnpm install --frozen-lockfile
 ```
 

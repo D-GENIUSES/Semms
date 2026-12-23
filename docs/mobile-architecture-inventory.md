@@ -231,7 +231,7 @@ This is name-level coverage, not proof of signature agreement, grants, return sh
 | `ready_battle_v1` | `supabase/migrations/20261012000620_rpc_battles.sql` |
 | `record_past_paper_activity_v1` | `supabase/migrations/20261203000300_all_activity_streaks.sql` |
 | `report_content_v1` | `supabase/migrations/20261012000610_rpc_learning.sql` |
-| `resolve_practice_notes_v1` | `supabase/migrations/20261206000100_practice_option_corrections.sql` |
+| `resolve_practice_notes_v1` | `supabase/migrations/20261206000101_practice_option_corrections.sql` |
 | `review_lesson_video_v1` | `supabase/migrations/20261104000100_student_video_suggestions.sql` |
 | `save_attempt_answers_v1` | `supabase/migrations/20261012000610_rpc_learning.sql` |
 | `save_classroom_course_challenge_v1` | `supabase/migrations/20261118001712_lecturer_classrooms.sql` |

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { newRequestKey } from "@semms/api";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
 import { Button } from "@/components/ui/button";
@@ -12,8 +12,14 @@ type RequestRow = { id: string; code: string; title: string; status: string; cre
 export function CourseRequests() {
   const [search, setSearch] = useState(""); const [options, setOptions] = useState<Option[]>([]); const [requests, setRequests] = useState<RequestRow[]>([]);
   const [selected, setSelected] = useState<string[]>([]); const [busy, setBusy] = useState(false); const [message, setMessage] = useState<string | null>(null);
-  async function load() { const { data, error } = await getBrowserSupabase().rpc("get_student_course_request_options_v1", { p_search: search }); if (!error) { const x = data as { courses?: Option[]; requests?: RequestRow[] }; setOptions(x.courses ?? []); setRequests(x.requests ?? []); } }
-  useEffect(() => { void load(); }, [search]);
+  const load = useCallback(async (signal?: AbortSignal) => { const { data, error } = await getBrowserSupabase().rpc("get_student_course_request_options_v1", { p_search: search }).abortSignal(signal ?? new AbortController().signal); if (signal?.aborted) return; if (!error) { const x = data as { courses?: Option[]; requests?: RequestRow[] }; setOptions(x.courses ?? []); setRequests(x.requests ?? []); } }, [search]);
+  useEffect(() => {
+    const controller = new AbortController();
+    queueMicrotask(() => {
+      if (!controller.signal.aborted) void load(controller.signal);
+    });
+    return () => controller.abort();
+  }, [load]);
   async function submit() { if (!selected.length) return; setBusy(true); setMessage(null); const { error } = await getBrowserSupabase().rpc("create_student_course_requests_v1", { p_offering_ids: selected, p_request_key: newRequestKey() }); setBusy(false); if (error) setMessage(error.message); else { setSelected([]); setMessage("Course request sent for admin approval."); await load(); } }
   return <div className="space-y-4"><div><h2>Request additional courses</h2><p className="ps-muted">Choose up to three published courses offered in your department. An administrator must approve them.</p></div>
     <Input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by course code or title" aria-label="Search available courses" />
