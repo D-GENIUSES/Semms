@@ -178,6 +178,9 @@ begin
   for i in 1..cardinality(p_options) loop
     insert into public.question_options (question_version_id, label, body, position)
     values (v_v, chr(64 + i), p_options[i], i) returning id into v_opt;
+    insert into private.question_option_explanations (question_version_id, option_id, explanation)
+    values (v_v, v_opt, case when i = p_correct then p_explanation
+      else format('The correct choice is %s. %s', p_options[p_correct], p_explanation) end);
     if i = p_correct then
       v_correct := v_opt;
     end if;
