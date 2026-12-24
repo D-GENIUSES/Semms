@@ -73,6 +73,7 @@ begin
       if i=1 then answer:=opt; end if;
     end loop;
     insert into private.question_answer_keys values(v,answer,'Subtract 6, then divide by 2.');
+    insert into private.question_option_explanations select v,o.id,'Subtract 6 before dividing both sides by 2.' from public.question_options o where o.question_version_id=v;
     perform private.publish_question_version(v,'90000000-0000-4000-8000-000000000002');
   end loop;
 end;
@@ -167,6 +168,13 @@ select is(public.admin_get_question_v1(current_setting('t.version')::uuid)->>'an
 select is((public.admin_get_question_v1(current_setting('t.version')::uuid)->>'battle_seconds')::integer,15,'Review reads the author timing');
 select is(jsonb_array_length(public.admin_get_question_v1(current_setting('t.version')::uuid)#>'{options,0,steps}'),2,'Review reads imported calculation steps');
 reset role;
+-- Only draft fixture options need synthetic feedback. Keep publication validation active.
+insert into private.question_option_explanations(question_version_id,option_id,explanation)
+select o.question_version_id,o.id,k.explanation from public.question_options o
+join private.question_answer_keys k using(question_version_id)
+join public.question_versions qv on qv.id=o.question_version_id
+where qv.id=current_setting('t.version')::uuid and qv.status='draft' and nullif(btrim(k.explanation),'') is not null
+on conflict do nothing;
 select private.publish_question_version(current_setting('t.version')::uuid,current_setting('t.b')::uuid);
 select is(private.battle_question_seconds(current_setting('t.version')::uuid),15,'Scheduling respects reviewer time override');
 select ok(exists(select 1 from private.outbox where event='friends_changed' and topic='user:'||current_setting('t.a')),'Friend changes enqueue a private user signal');

@@ -73,6 +73,15 @@ select is((select status from public.question_versions where id = current_settin
 select is((public.admin_get_question_v1(current_setting('t.iv2')::uuid)) ->> 'correct_option_id',
           (select id::text from public.question_options where question_version_id = current_setting('t.iv2')::uuid and label = 'C'),
   'JSON variable options mapped to the right key');
+reset role;
+-- Only draft fixture options need synthetic feedback. Keep publication validation active.
+insert into private.question_option_explanations(question_version_id,option_id,explanation)
+select o.question_version_id,o.id,k.explanation from public.question_options o
+join private.question_answer_keys k using(question_version_id)
+join public.question_versions qv on qv.id=o.question_version_id
+where qv.id=current_setting('t.iv1')::uuid and qv.status='draft' and nullif(btrim(k.explanation),'') is not null
+on conflict do nothing;
+set local role authenticated;
 select is((public.admin_publish_v1('question_version', current_setting('t.iv1')::uuid, gen_random_uuid())) ->> 'status', 'published', 'draft published');
 select is((public.admin_publish_v1('question_version', current_setting('t.iv1')::uuid, gen_random_uuid())) ->> 'already_published', 'true',
   'publish is idempotent');
@@ -80,6 +89,15 @@ select is((public.admin_publish_v1('question_version', current_setting('t.iv1'):
 select set_config('t.imp2', (public.admin_import_questions_v1(jsonb_build_array(current_setting('t.rows')::jsonb -> 0 || '{"prompt":"Imported question one, revised?"}'),
   false, gen_random_uuid()))::text, true) is not null as setup;
 select is((current_setting('t.imp2')::jsonb -> 'created' -> 0 ->> 'version')::integer, 2, 're-import creates a new draft version');
+reset role;
+-- Only draft fixture options need synthetic feedback. Keep publication validation active.
+insert into private.question_option_explanations(question_version_id,option_id,explanation)
+select o.question_version_id,o.id,k.explanation from public.question_options o
+join private.question_answer_keys k using(question_version_id)
+join public.question_versions qv on qv.id=o.question_version_id
+where qv.id=(current_setting('t.imp2')::jsonb -> 'created' -> 0 ->> 'question_version_id')::uuid and qv.status='draft' and nullif(btrim(k.explanation),'') is not null
+on conflict do nothing;
+set local role authenticated;
 select is((public.admin_publish_v1('question_version', (current_setting('t.imp2')::jsonb -> 'created' -> 0 ->> 'question_version_id')::uuid,
   gen_random_uuid())) ->> 'status', 'published', 'v2 published');
 reset role;
@@ -163,7 +181,7 @@ reset role;
 
 -- ---------------------------------------------------------------- XP rankings restored
 select pg_temp.login(current_setting('t.s')::uuid);
-select is(public.get_leaderboard_v1('global',null,null,2)->>'scope','global','signed-in students can see XP rankings');
+select is(jsonb_typeof(public.get_league_leaderboard_v1(null,2)->'rows'),'array','signed-in students can see XP rankings');
 reset role;
 
 -- ---------------------------------------------------------------- client version gate

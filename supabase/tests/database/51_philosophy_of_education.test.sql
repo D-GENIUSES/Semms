@@ -5,6 +5,13 @@ select no_plan();
 -- Seeded reviewer exists only in this disposable, rollback-only fixture.
 -- The earlier clean-reset content import deliberately leaves these drafts unreviewed.
 select set_config('scholau.allow_publish','on',true);
+-- Only draft fixture options need synthetic feedback. Keep publication validation active.
+insert into private.question_option_explanations(question_version_id,option_id,explanation)
+select o.question_version_id,o.id,k.explanation from public.question_options o
+join private.question_answer_keys k using(question_version_id)
+join public.question_versions qv on qv.id=o.question_version_id
+where qv.question_id in (select q.id from public.questions q join public.courses c on c.id=q.course_id where c.code='AUE-GST 201') and qv.status='draft' and nullif(btrim(k.explanation),'') is not null
+on conflict do nothing;
 update public.question_versions v set status='published',reviewed_by='90000000-0000-4000-8000-000000000002',published_at=now()
 from public.questions q join public.courses c on c.id=q.course_id
 where v.question_id=q.id and c.code='AUE-GST 201' and v.status='draft';
@@ -207,6 +214,7 @@ begin
     end if;
     insert into private.question_answer_keys (question_version_id, correct_option_id, explanation)
     values (v_version, v_correct, btrim(v_row ->> 'explanation'));
+    insert into private.question_option_explanations select v_version,o.id,btrim(v_row ->> 'explanation') from public.question_options o where o.question_version_id=v_version;
     update public.question_versions
        set status = 'published', reviewed_by = v_reviewer, published_at = now()
      where id = v_version;
@@ -424,6 +432,7 @@ begin
     end if;
     insert into private.question_answer_keys (question_version_id, correct_option_id, explanation)
     values (v_version, v_correct, btrim(v_row ->> 'explanation'));
+    insert into private.question_option_explanations select v_version,o.id,btrim(v_row ->> 'explanation') from public.question_options o where o.question_version_id=v_version;
     update public.question_versions
        set status = 'published', reviewed_by = v_reviewer, published_at = now()
      where id = v_version;

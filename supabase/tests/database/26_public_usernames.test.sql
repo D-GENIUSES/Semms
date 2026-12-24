@@ -31,7 +31,7 @@ select is((select count(distinct value)::integer from jsonb_array_elements_text(
 select throws_ok($$select public.update_profile_v2(p_username=>'invalid handle')$$,'PT422',null,'Profile edit validates usernames');
 select throws_ok($$select public.update_profile_v2(p_username=>'should_rollback',p_display_name=>'X')$$,'PT422',null,'Profile and username changes are atomic');
 select is(public.get_my_profile_v1()->>'username','renamed_user','Failed profile edit rolls back username');
-select is((select r->>'display_name' from jsonb_array_elements(public.get_leaderboard_v1()->'rows') r where r->>'user_id'=current_setting('t.username_id')),'renamed_user','Rankings show username rather than private display name');
+select is((select r->>'display_name' from jsonb_array_elements(public.get_league_leaderboard_v1()->'rows') r where r->>'user_id'=current_setting('t.username_id')),'renamed_user','Rankings show username rather than private display name');
 reset role;
 select set_config('t.assigned_id',pg_temp.username_user(null)::text,true);
 select ok((select username ~ '^[a-z][a-z0-9_]{2,23}$' from public.friend_handles where user_id=current_setting('t.assigned_id')::uuid),'Accounts without a chosen username receive a valid editable name');

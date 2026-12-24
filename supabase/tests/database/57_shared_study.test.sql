@@ -52,9 +52,27 @@ end $$;
 
 select set_config('t.s', pg_temp.enrolled_student('Share Student')::text, true) is not null as setup;
 select set_config('t.o', pg_temp.new_user('Outsider')::text, true) is not null as setup;
+-- The seeded learning items also appear in a protected mock exam.
+-- Use distinct practice-only prompts so the active battle check is meaningful.
+do $fixture$
+declare q uuid; v uuid; answer uuid;
+begin
+  for i in 1..4 loop
+    insert into public.questions(course_id,lesson_id,pool,logical_key)
+    values ('20000000-0000-4000-8000-000000000001','22000000-0000-4000-8000-000000000001','learning','share-Q'||i) returning id into q;
+    insert into public.question_versions(question_id,version,prompt,difficulty,usage,source_reference)
+    values(q,1,format('What is %s plus one?',i),'beginner',array['practice'],'Share test') returning id into v;
+    insert into public.question_options(question_version_id,label,body,position)
+    select v,chr(64+n),(i+n)::text,n from generate_series(1,4) n;
+    select id into answer from public.question_options where question_version_id=v and position=1;
+    insert into private.question_answer_keys(question_version_id,correct_option_id,explanation) values(v,answer,'Count forward one.');
+    insert into private.question_option_explanations select v,id,'Count forward one.' from public.question_options where question_version_id=v;
+    perform private.publish_question_version(v,'90000000-0000-4000-8000-000000000002');
+  end loop;
+end $fixture$;
 select set_config('t.practice_qv', (select qv.id::text from public.question_versions qv
   join public.questions q on q.id = qv.question_id
-  where q.logical_key = 'L1-Q1' and qv.status = 'published' and qv.usage && array['practice','review']
+  where q.logical_key = 'share-Q1' and qv.status = 'published' and qv.usage && array['practice','review']
   limit 1), true) is not null as setup;
 select set_config('t.mock_qv', (select aq.question_version_id::text
   from public.assessment_questions aq
@@ -88,7 +106,7 @@ reset role;
 
 select set_config('t.practice_qv2', (select qv.id::text from public.question_versions qv
   join public.questions q on q.id = qv.question_id
-  where q.logical_key = 'L1-Q2' and qv.status = 'published' and qv.usage && array['practice','review']
+  where q.logical_key = 'share-Q2' and qv.status = 'published' and qv.usage && array['practice','review']
   limit 1), true) is not null as setup;
 
 select set_config('t.finished_battle', pg_temp.battle_with_question('finished', current_setting('t.practice_qv2')::uuid)::text, true) is not null as setup;
@@ -97,7 +115,7 @@ select is(public.can_share_bank_question_v1('bank', current_setting('t.practice_
 
 select set_config('t.practice_qv3', (select qv.id::text from public.question_versions qv
   join public.questions q on q.id = qv.question_id
-  where q.logical_key = 'L1-Q3' and qv.status = 'published' and qv.usage && array['practice','review']
+  where q.logical_key = 'share-Q3' and qv.status = 'published' and qv.usage && array['practice','review']
   limit 1), true) is not null as setup;
 select set_config('t.active_battle', pg_temp.battle_with_question('active', current_setting('t.practice_qv3')::uuid)::text, true) is not null as setup;
 select is(public.can_share_bank_question_v1('bank', current_setting('t.practice_qv3')::uuid, 0),
@@ -105,7 +123,7 @@ select is(public.can_share_bank_question_v1('bank', current_setting('t.practice_
 
 select set_config('t.practice_qv4', (select qv.id::text from public.question_versions qv
   join public.questions q on q.id = qv.question_id
-  where q.logical_key = 'L1-Q4' and qv.status = 'published' and qv.usage && array['practice','review']
+  where q.logical_key = 'share-Q4' and qv.status = 'published' and qv.usage && array['practice','review']
   limit 1), true) is not null as setup;
 select set_config('t.waiting_battle', pg_temp.battle_with_question('waiting', current_setting('t.practice_qv4')::uuid)::text, true) is not null as setup;
 select is(public.can_share_bank_question_v1('bank', current_setting('t.practice_qv4')::uuid, 0),

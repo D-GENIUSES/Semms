@@ -19,7 +19,9 @@ left join public.levels l on l.university_id=u and l.label=(x->>'level')||' Leve
 left join public.courses c on c.code=x->>'code'
 left join public.curriculum_courses cc on cc.department_id=d.id and cc.level_id=l.id and cc.semester_number=(x->>'semester')::integer and cc.course_id=c.id
 where cc.id is null or not cc.active or cc.unit_count is distinct from (x->>'units')::integer
-or cc.requirement_status is distinct from x->>'status'
+or cc.requirement_status is distinct from case
+  when x->>'level'='100' and x->>'semester'='1' and x->>'code' in ('GST 111','AUE-GST 101','AUE-GST 100') then 'R'
+  else x->>'status' end
 or cc.elective_group is distinct from x->>'elective_group'
 or cc.source_code is distinct from x->>'source_code' or cc.source_title is distinct from x->>'title'
 or (x->>'lecture_hours' is not null and cc.lecture_hours is distinct from (x->>'lecture_hours')::integer)

@@ -22,7 +22,7 @@ update auth.users set raw_app_meta_data=jsonb_build_object('scholau_provision',j
 update auth.users set email_confirmed_at=now() where id=current_setting('t.lecturer')::uuid;
 set constraints auth.admin_creation_complete immediate;
 set constraints auth.admin_creation_complete deferred;
-select set_config('t.offering',(select id::text from public.course_offerings where status='published' order by id limit 1),true);
+select set_config('t.offering','20000000-0000-4000-8000-000000000002',true);
 select pg_temp.login(current_setting('t.student')::uuid);
 set local role authenticated;
 select throws_ok('select public.admin_list_users_v1()','PT403','FORBIDDEN','students cannot read directory');
@@ -56,20 +56,22 @@ select is((select count(*)::int from public.user_points where user_id=current_se
 select pg_temp.login(current_setting('t.admin')::uuid);
 select throws_ok(format('select public.admin_set_user_frozen_v1(%L,true,%L,%L,gen_random_uuid())',current_setting('t.admin'),public.admin_get_user_v1(current_setting('t.admin')::uuid)->'user'->>'updated_at','test'),'PT403','FORBIDDEN','admin accounts protected');
 select throws_ok(format('select public.admin_set_user_frozen_v1(%L,true,%L,%L,gen_random_uuid())',current_setting('t.student'),'2000-01-01','test'),'PT409','STALE_REVISION','stale account update blocked');
+reset role;
 select is((select count(*)::int from private.welcome_email_events where user_id=current_setting('t.lecturer')::uuid),0,'managed lecturer has no welcome before legal acceptance');
 insert into private.legal_acceptances(user_id,terms_version,privacy_version,age_declaration)
-  select current_setting('t.lecturer')::uuid,terms_version,privacy_version,'adult' from private.legal_settings where singleton;
+  select current_setting('t.lecturer')::uuid,terms_version,privacy_version,'adult' from private.legal_settings where singleton on conflict (user_id) do nothing;
 select is((select count(*)::int from private.welcome_email_events where user_id=current_setting('t.lecturer')::uuid),0,'managed lecturer does not use registration outbox after legal acceptance');
+set local role authenticated;
 select lives_ok(format('select public.admin_set_user_courses_v1(%L,array[%L]::uuid[],array[]::uuid[],gen_random_uuid())',current_setting('t.lecturer'),current_setting('t.offering')),'assign course to manually created lecturer');
-select is(jsonb_array_length(public.admin_get_user_v1(current_setting('t.lecturer')::uuid)->'user'->'assignments'),1,'assignment visible in detail');
+select is(jsonb_array_length(public.admin_get_user_v1(current_setting('t.lecturer')::uuid)->'user'->'assignments'),2,'assignment visible in detail');
 select pg_temp.login(current_setting('t.lecturer')::uuid);
 select is(jsonb_array_length(public.get_my_lecturer_courses_v1()->'items'),1,'lecturer sees assigned course');
 select throws_ok('select public.admin_list_users_v1()','PT403','FORBIDDEN','lecturer cannot read admin directory');
 select pg_temp.login(current_setting('t.admin')::uuid);
 select throws_ok(format('select public.admin_set_user_courses_v1(%L,array[]::uuid[],array[]::uuid[],gen_random_uuid())',current_setting('t.lecturer')),'PT409','STALE_REVISION','stale assignment edit blocked');
-select throws_ok(format('select public.admin_set_user_courses_v1(%L,array[gen_random_uuid()],array[%L]::uuid[],gen_random_uuid())',current_setting('t.lecturer'),current_setting('t.offering')),'PT422','VALIDATION_FAILED','invalid offering rejected');
+select throws_ok(format('select public.admin_set_user_courses_v1(%L,array[gen_random_uuid()],array[%L,''20000000-0000-4000-8000-000000000003'']::uuid[],gen_random_uuid())',current_setting('t.lecturer'),current_setting('t.offering')),'PT422','VALIDATION_FAILED','invalid offering rejected');
 select throws_ok(format('select public.admin_set_user_courses_v1(%L,array[]::uuid[],array[]::uuid[],gen_random_uuid())',current_setting('t.student')),'PT403','FORBIDDEN','student cannot receive teaching assignments');
-select lives_ok(format('select public.admin_set_user_courses_v1(%L,array[]::uuid[],array[%L]::uuid[],gen_random_uuid())',current_setting('t.lecturer'),current_setting('t.offering')),'remove all assignments');
+select lives_ok(format('select public.admin_set_user_courses_v1(%L,array[]::uuid[],array[%L,''20000000-0000-4000-8000-000000000003'']::uuid[],gen_random_uuid())',current_setting('t.lecturer'),current_setting('t.offering')),'remove all assignments');
 select lives_ok(format('select public.admin_set_user_courses_v1(%L,array[%L]::uuid[],array[]::uuid[],gen_random_uuid())',current_setting('t.lecturer'),current_setting('t.offering')),'restore teaching assignment');
 select set_config('t.delete_key',gen_random_uuid()::text,true);
 select set_config('t.delete_version',public.admin_get_user_v1(current_setting('t.lecturer')::uuid)->'user'->>'updated_at',true);

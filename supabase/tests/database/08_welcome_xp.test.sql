@@ -31,25 +31,25 @@ select is((public.get_home_summary_v1()->>'welcome_xp_awarded')::boolean,true,'d
 select is((public.get_home_summary_v1()->>'learning_xp_today')::integer,0,'welcome XP does not inflate daily learning XP');
 select is(public.get_xp_progress_v1()->'progress'->>'level','1','welcome learner starts partway through level 1');
 select is((public.get_xp_progress_v1()->'progress'->>'xp_into_level')::integer,10,'level progress includes welcome XP');
-select is(public.get_leaderboard_v1()->>'scope','global','default leaderboard includes all faculties');
-select ok((public.get_leaderboard_v1()->'me'->>'rank')::integer>=1,'new student gets a leaderboard rank without completing lessons');
-select is((public.get_leaderboard_v1()->'me'->>'xp_total')::integer,10,'leaderboard includes welcome XP');
-select ok(position('email' in public.get_leaderboard_v1()::text)=0,'leaderboard does not expose email addresses');
-select ok(position('history' in public.get_leaderboard_v1()::text)=0,'leaderboard does not expose private XP history');
+select is(public.get_league_leaderboard_v1()->>'league_id',(public.get_league_leaderboard_v1()->'leagues'->0->>'id'),'default leaderboard uses the welcome XP league');
+select ok((public.get_league_leaderboard_v1()->'me'->>'rank')::integer>=1,'new student gets a leaderboard rank without completing lessons');
+select is((public.get_league_leaderboard_v1()->'me'->>'xp_total')::integer,10,'leaderboard includes welcome XP');
+select ok(position('email' in public.get_league_leaderboard_v1()::text)=0,'leaderboard does not expose email addresses');
+select ok(position('history' in public.get_league_leaderboard_v1()::text)=0,'leaderboard does not expose private XP history');
 select throws_ok($$select private.award_points(auth.uid(),'signup_welcome','signup',auth.uid(),'signup:another',10)$$,'42501',null,'client cannot claim another signup award');
 select is((public.get_xp_progress_v1()->>'xp_total')::integer,10,'repeated signed-in reads do not grant XP');
 reset role;
 
 -- Equal totals have distinct positions, ordered by registration date and user ID.
 select pg_temp.login(current_setting('t.b')::uuid);
-select set_config('t.rank_b',public.get_leaderboard_v1()->'me'->>'rank',true) is not null as setup;
+select set_config('t.rank_b',public.get_league_leaderboard_v1()->'me'->>'rank',true) is not null as setup;
 reset role;
 select pg_temp.login(current_setting('t.a')::uuid);
-select ok(public.get_leaderboard_v1()->'me'->>'rank'<>current_setting('t.rank_b'),'equal welcome XP has distinct deterministic positions');
+select ok(public.get_league_leaderboard_v1()->'me'->>'rank'<>current_setting('t.rank_b'),'equal welcome XP has distinct deterministic positions');
 reset role;
 update public.profiles set leaderboard_visible=false where id=current_setting('t.b')::uuid;
 select pg_temp.login(current_setting('t.b')::uuid);
-select is(public.get_leaderboard_v1()->'me','null'::jsonb,'hidden student has no public ranking');
+select is(public.get_league_leaderboard_v1()->'me','null'::jsonb,'hidden student has no public ranking');
 select is((public.get_xp_progress_v1()->>'xp_total')::integer,10,'hiding rank preserves personal XP');
 reset role;
 
@@ -77,7 +77,7 @@ select set_config('t.failed',pg_temp.failed_signup()::text,true) is not null as 
 select is((select count(*)::integer from public.profiles where id=current_setting('t.failed')::uuid),0,'failed signup leaves no profile');
 select is((select count(*)::integer from public.points_ledger where user_id=current_setting('t.failed')::uuid),0,'failed signup leaves no welcome award');
 set local role anon;
-select throws_ok($$select public.get_leaderboard_v1()$$,'42501',null,'guest cannot read authenticated leaderboard');
+select throws_ok($$select public.get_league_leaderboard_v1()$$,'42501',null,'guest cannot read authenticated leaderboard');
 reset role;
 select * from finish();
 rollback;

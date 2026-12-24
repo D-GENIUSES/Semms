@@ -73,7 +73,7 @@ set constraints auth.admin_creation_complete deferred;
 
 insert into private.legal_acceptances(user_id, terms_version, privacy_version, age_declaration)
 select current_setting('t.lecturer')::uuid, terms_version, privacy_version, 'adult'
-from private.legal_settings where singleton;
+from private.legal_settings where singleton on conflict (user_id) do nothing;
 
 select pg_temp.login(current_setting('t.admin')::uuid);
 set local role authenticated;
@@ -87,6 +87,7 @@ select lives_ok(
   'assigning one COS 201 offering succeeds'
 );
 
+reset role;
 select ok(
   (select count(*)::int from public.lecturer_course_assignments
    where user_id = current_setting('t.lecturer')::uuid
@@ -98,6 +99,7 @@ select ok(
   'assignment expands to CS Cyber and SE siblings'
 );
 
+set local role authenticated;
 select ok(
   (public.admin_get_lecturer_offerings_v1()->'items'->0) ? 'faculty_id'
   and (public.admin_get_lecturer_offerings_v1()->'items'->0) ? 'course_id',
@@ -128,7 +130,7 @@ select is(
 -- Announcement recipients include sibling-programme enrollments.
 reset role;
 select set_config('t.se_student', pg_temp.new_person()::text, true);
-insert into public.user_roles(user_id, role) values (current_setting('t.se_student')::uuid, 'student');
+insert into public.user_roles(user_id, role) values (current_setting('t.se_student')::uuid, 'student') on conflict do nothing;
 select private.apply_academic_profile(
   current_setting('t.se_student')::uuid,
   current_setting('t.se_student')::uuid,
@@ -143,7 +145,7 @@ select private.apply_academic_profile(
   null
 );
 insert into public.enrollments(user_id, offering_id)
-values (current_setting('t.se_student')::uuid, current_setting('t.se_cos')::uuid);
+values (current_setting('t.se_student')::uuid, current_setting('t.se_cos')::uuid) on conflict do nothing;
 
 select ok(
   exists (

@@ -22,7 +22,7 @@ set local role authenticated;
 select throws_ok($$select public.get_course_topic_mastery_v1(current_setting('r.offering')::uuid)$$,
   'PT403','NOT_ENROLLED','unenrolled student cannot read course mastery');
 select throws_ok($$select public.can_submit_student_material_v1(current_setting('r.offering')::uuid)$$,
-  'PT403','NOT_ENROLLED','unenrolled student cannot submit material');
+  'PT403','FORBIDDEN','unenrolled student cannot submit material');
 select throws_ok($$select public.submit_lesson_video_v1(current_setting('r.lesson')::uuid,'abcdefghijk','Suggested clip',0,null)$$,
   'PT403','FORBIDDEN','unenrolled student cannot suggest a video');
 reset role;
@@ -31,19 +31,27 @@ select pg_temp.login(current_setting('r.student')::uuid);
 set local role authenticated;
 select lives_ok($$select public.get_course_topic_mastery_v1(current_setting('r.offering')::uuid)$$,
   'enrolled student can read course mastery');
-select is((public.can_submit_student_material_v1(current_setting('r.offering')::uuid)->>'allowed')::boolean,
-  true,'enrolled student can submit a source');
+select throws_ok($$select public.can_submit_student_material_v1(current_setting('r.offering')::uuid)$$,
+  'PT403','FORBIDDEN','enrollment alone does not grant staff upload access');
 select throws_ok($$select public.get_lecturer_topic_heatmap_v1(current_setting('r.offering')::uuid)$$,
   'PT403','FORBIDDEN','student cannot inspect class outcomes');
 select throws_ok($$select public.create_light_assignment_v1(current_setting('r.offering')::uuid,'Unauthorized',
   current_setting('r.lesson')::uuid,null,now()+interval '1 day')$$,
   'PT403','FORBIDDEN','student cannot create assignments');
+select throws_ok($$select public.submit_lesson_video_v1(current_setting('r.lesson')::uuid,'abcdefghijk','Suggested clip',0,null)$$,
+  'PT403','FORBIDDEN','student cannot submit staff-only videos');
+reset role;
+select pg_temp.login(current_setting('r.admin')::uuid);
+set local role authenticated;
 select set_config('r.video',(public.submit_lesson_video_v1(current_setting('r.lesson')::uuid,
   'abcdefghijk','Suggested clip',0,null)->>'id'),true);
+reset role;
+select pg_temp.login(current_setting('r.student')::uuid);
+set local role authenticated;
 select is(jsonb_array_length(public.get_lesson_v1(current_setting('r.lesson')::uuid)->'videos'),0,
   'pending video stays out of the student player');
 select throws_ok($$select public.review_lesson_video_v1(current_setting('r.video')::uuid,'approved')$$,
-  'PT403','FORBIDDEN','student cannot approve own video');
+  'PT403','FORBIDDEN','student cannot approve videos');
 reset role;
 
 select pg_temp.login(current_setting('r.admin')::uuid);
@@ -77,11 +85,11 @@ select is(jsonb_array_length(public.list_light_assignments_v1(current_setting('r
 reset role;
 
 -- Rejection history must not exhaust the 1..12 video position constraint.
+select pg_temp.login(current_setting('r.admin')::uuid);
 update public.lesson_videos set status='rejected' where lesson_id=current_setting('r.lesson')::uuid;
 insert into public.lesson_videos(lesson_id,youtube_id,title,position,status,submitted_by)
 select current_setting('r.lesson')::uuid,'history'||lpad(i::text,4,'0'),'Rejected fixture',i,'rejected',
-  current_setting('r.student')::uuid from generate_series(2,12) i;
-select pg_temp.login(current_setting('r.student')::uuid);
+  current_setting('r.admin')::uuid from generate_series(2,12) i;
 set local role authenticated;
 select lives_ok($$select public.submit_lesson_video_v1(current_setting('r.lesson')::uuid,
   'newvideo123','New suggestion after rejections',0,null)$$,
@@ -176,12 +184,12 @@ select throws_ok($$select public.get_practice_hint_v1(current_setting('r.attempt
   current_setting('r.question')::uuid,1)$$,'PT403','FORBIDDEN','finished practice cannot reveal hints');
 reset role;
 
--- Private object access requires proof that this student uploaded the bytes.
+-- Both old submission signatures are retired, even with a server receipt.
 select pg_temp.login(current_setting('r.student')::uuid);
 set local role authenticated;
-select throws_ok($$select public.submit_student_material_v1(current_setting('r.offering')::uuid,
- 'source.pdf',repeat('a',64),'course-materials/'||repeat('a',64)||'.pdf','application/pdf',100,'')$$,
- 'PT403','FORBIDDEN','student cannot claim a private object by supplying its hash');
+select ok(not has_function_privilege(current_user,
+ 'public.submit_student_material_v1(uuid,text,text,text,text,bigint,text)','execute'),
+ 'student cannot invoke the retired upload endpoint');
 select throws_ok($$select public.register_student_material_upload_v1(current_setting('r.student')::uuid,
  current_setting('r.offering')::uuid,repeat('a',64),'course-materials/'||repeat('a',64)||'.pdf','application/pdf',100)$$,
  '42501',null,'student cannot issue an upload receipt');
@@ -191,14 +199,17 @@ select lives_ok($$select public.register_student_material_upload_v1(current_sett
  current_setting('r.offering')::uuid,repeat('a',64),'course-materials/'||repeat('a',64)||'.pdf','application/pdf',100)$$,
  'trusted upload server issues a receipt');
 reset role;
+-- Historical submissions still need owner-only downloads and staff review.
+select set_config('r.material',gen_random_uuid()::text,true);
+insert into private.student_material_submissions(id,offering_id,student_id,filename,sha256,object_key,mime_type,bytes)
+values(current_setting('r.material')::uuid,current_setting('r.offering')::uuid,current_setting('r.student')::uuid,
+ 'source.pdf',repeat('a',64),'course-materials/'||repeat('a',64)||'.pdf','application/pdf',100);
 set local role authenticated;
-select set_config('r.material',(public.submit_student_material_v1(current_setting('r.offering')::uuid,
- 'source.pdf',repeat('a',64),'course-materials/'||repeat('a',64)||'.pdf','application/pdf',100,'')->>'id'),true);
+select ok(not has_function_privilege(current_user,
+ 'public.submit_student_material_v1(uuid,text,text,text,text,bigint,text,uuid,uuid,text)','execute'),
+ 'even a receipt does not restore the scoped submission endpoint');
 select is(public.get_student_material_source_v1(current_setting('r.material')::uuid)->>'filename',
- 'source.pdf','uploader can retrieve the registered source');
-select throws_ok($$select public.submit_student_material_v1(current_setting('r.offering')::uuid,
- 'source.pdf',repeat('a',64),'course-materials/'||repeat('a',64)||'.pdf','application/pdf',100,'')$$,
- 'PT403','FORBIDDEN','upload receipt is consumed once');
+ 'source.pdf','uploader can retrieve a historical source');
 select throws_ok($$select public.review_student_material_v1(current_setting('r.material')::uuid,'approved','')$$,
  'PT403','FORBIDDEN','student cannot approve own material');
 reset role;

@@ -38,15 +38,17 @@ select set_config('t.lecturer',pg_temp.signup_person(true)::text,true);
 insert into public.user_roles(user_id,role) values(current_setting('t.admin')::uuid,'admin') on conflict do nothing;
 
 insert into private.legal_acceptances(user_id,terms_version,privacy_version,age_declaration)
-  select current_setting('t.student')::uuid,terms_version,privacy_version,'adult' from private.legal_settings where singleton;
+  select current_setting('t.student')::uuid,terms_version,privacy_version,'adult' from private.legal_settings where singleton on conflict (user_id) do nothing;
 insert into private.legal_acceptances(user_id,terms_version,privacy_version,age_declaration)
-  select current_setting('t.lecturer')::uuid,terms_version,privacy_version,'adult' from private.legal_settings where singleton;
+  select current_setting('t.lecturer')::uuid,terms_version,privacy_version,'adult' from private.legal_settings where singleton on conflict (user_id) do nothing;
 
 select pg_temp.login(current_setting('t.admin')::uuid);
+select set_config('t.application',(select id::text from public.lecturer_applications
+  where user_id=current_setting('t.lecturer')::uuid),true);
 set local role authenticated;
 select lives_ok(format(
   $$select public.admin_review_lecturer_application_v1(%L,'approved','','','{}',1,gen_random_uuid())$$,
-  (select id from public.lecturer_applications where user_id=current_setting('t.lecturer')::uuid)
+  current_setting('t.application')
 ),'approve lecturer for welcome audience');
 reset role;
 
@@ -66,8 +68,11 @@ select is((select display_name from welcome_claim where id=current_setting('t.le
 select is((select attempt from welcome_claim where id=current_setting('t.student')::uuid),1,'claim increments attempt');
 
 select lives_ok(format($$select public.finish_registration_welcome_email_v1(%L,1,'sent')$$,current_setting('t.student')),'finish marks student welcome sent');
+reset role;
 select is((select state from private.welcome_email_events where user_id=current_setting('t.student')::uuid),'sent','student welcome state is sent');
+set local role service_role;
 select lives_ok(format($$select public.finish_registration_welcome_email_v1(%L,1,'retry')$$,current_setting('t.lecturer')),'finish retry keeps lecturer welcome pending');
+reset role;
 select is((select state from private.welcome_email_events where user_id=current_setting('t.lecturer')::uuid),'pending','lecturer welcome remains pending after retry');
 
 reset role;
