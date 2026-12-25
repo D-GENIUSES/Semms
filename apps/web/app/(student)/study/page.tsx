@@ -1,6 +1,6 @@
 "use client";
 
-import { AlarmClock, BookOpenCheck, Calculator, CalendarDays, ChevronRight, ClipboardCheck, ClipboardList, RotateCcw, UsersRound } from "lucide-react";
+import { AlarmClock, BookOpenCheck, Calculator, CalendarDays, ChevronRight, ClipboardCheck, ClipboardList, FileText, RotateCcw, UsersRound } from "lucide-react";
 import Link from "next/link";
 import { useHomeSummary, useMyMistakes, useProfile } from "@semms/api/react";
 import { Button } from "@/components/ui/button";
@@ -10,13 +10,14 @@ import { ErrorState, LoadingState } from "@/components/ui/states";
 
 const tools = [
   { href: "/study/tests", label: "Tests", icon: ClipboardList, tone: "blue" },
+  { href: "/study/past-questions", label: "Past questions", icon: FileText, tone: "green" },
   { href: "/study/mistakes", label: "My mistakes", icon: RotateCcw, tone: "pink" },
   { href: "/study/shared-quizzes", label: "Shared quizzes", icon: UsersRound, tone: "teal" },
   { href: "/study/panic", label: "Panic mode", icon: AlarmClock, tone: "amber" },
   { href: "/timetable", label: "Timetable", icon: CalendarDays, tone: "teal" },
   { href: "/study/assignments", label: "Assignments", icon: ClipboardCheck, tone: "amber" },
   { href: "/classrooms", label: "Classrooms", icon: BookOpenCheck, tone: "blue" },
-  { href: "/study/cgpa", label: "CGPA", icon: Calculator, tone: "green" },
+  { href: "/study/cgpa", label: "CGPA calculator", icon: Calculator, tone: "green" },
 ] as const;
 
 /** Study tools, then the course list. What to do today lives on Home. */
