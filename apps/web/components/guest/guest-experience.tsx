@@ -1,19 +1,19 @@
 "use client";
 
+import { BookOpen, ClipboardList, type LucideIcon, Trophy, UserRound, UsersRound } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { type ReactNode } from "react";
 import { StudentFeed } from "@/components/home/student-feed";
-import { StreakFlame } from "@/components/icons/streak-flame";
-import { LeaderboardChrome } from "@/components/leaderboard/leaderboard-chrome";
 import { ShellFrame } from "@/components/shell/shell-frame";
 import { Button } from "@/components/ui/button";
+import { CenterStage, FooterBar, Screen } from "@/components/ui/list";
 import { GuestBattles } from "./guest-battles";
 
 const accountViews = {
-  social: { title: "Social", description: "Sign in to find classmates and manage your friends." },
-  profile: { title: "Profile", description: "Sign in to open your profile." },
-  mock: { title: "Mock exams", description: "Sign in to try timed assessments and track your results." },
+  social: { icon: UsersRound, title: "Find your classmates", description: "Sign in to find classmates and manage your friends." },
+  profile: { icon: UserRound, title: "Your profile", description: "Sign in to open your profile." },
+  mock: { icon: ClipboardList, title: "Mock exams", description: "Sign in to try timed assessments and track your results." },
 };
 
 export function GuestExperience() {
@@ -25,11 +25,11 @@ export function GuestExperience() {
   switch (view) {
     case "study":
       pathname = "/study";
-      content = <section className="account-prompt"><h1>Study</h1><p>Sign in to access your courses and start studying.</p><AccountLinks next={pathname} /></section>;
+      content = <AccountPrompt icon={BookOpen} title="Your courses live here" description="Sign in to access your courses and start studying." next={pathname} />;
       break;
     case "classrooms":
       pathname = "/classrooms";
-      content = <section className="account-prompt"><h1>Classes</h1><p>Sign in to join your classroom.</p><AccountLinks next={pathname} /></section>;
+      content = <AccountPrompt icon={UsersRound} title="Join your class" description="Sign in to join your classroom." next={pathname} />;
       break;
     case "battles":
       pathname = "/battles";
@@ -43,49 +43,36 @@ export function GuestExperience() {
     case "profile":
     case "mock": {
       pathname = view === "mock" ? "/home" : `/${view}`;
-      const { title, description } = accountViews[view];
-      content = <section className="account-prompt"><h1>{title}</h1><p>{description}</p><AccountLinks next={pathname} /></section>;
+      content = <AccountPrompt {...accountViews[view]} next={pathname} />;
       break;
     }
     default:
-      content = <div className="mx-auto grid w-full max-w-3xl gap-6"><StudentFeed /></div>;
+      content = <StudentFeed />;
   }
 
   return <ShellFrame guest pathname={pathname} guestControls={<GuestControls next={pathname} />}>{content}</ShellFrame>;
 }
 
 function GuestLeaderboard() {
-  return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
-      <LeaderboardChrome />
-      <section className="rounded-card border border-line bg-white p-4 sm:p-6">
-        <h2 className="text-lg font-semibold">Current student standings</h2>
-        <p className="mt-2 text-sm text-ink-muted">The leaderboard uses students’ earned XP. Guest mode does not display live student standings or sample names.</p>
-        <p className="mt-2 text-sm text-ink-muted">Create an account to take part.</p>
-      </section>
-      <AccountLinks next="/leaderboard" />
-    </div>
-  );
+  return <AccountPrompt icon={Trophy} title="Climb the leaderboard" description="Students earn XP from lessons, quizzes and battles, and move up through the leagues. Create an account to take part." next="/leaderboard" />;
 }
 
-function AccountLinks({ next }: { next: string }) {
+function AccountPrompt({ icon: Icon, title, description, next }: { icon: LucideIcon; title: string; description: string; next: string }) {
   const destination = encodeURIComponent(next);
-  return (
-    <div className="flex flex-wrap justify-center gap-3">
-      <Button asChild><Link href={`/sign-up?next=${destination}`}>Create account</Link></Button>
+  return <Screen narrow>
+    <CenterStage>
+      <span className="stage-icon"><Icon size={38} strokeWidth={1.8} aria-hidden /></span>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </CenterStage>
+    <FooterBar>
       <Button asChild variant="outline"><Link href={`/sign-in?next=${destination}`}>Sign in</Link></Button>
-    </div>
-  );
+      <Button asChild><Link href={`/sign-up?next=${destination}`}>Create account</Link></Button>
+    </FooterBar>
+  </Screen>;
 }
 
 function GuestControls({ next }: { next: string }) {
   const destination = encodeURIComponent(next);
-  return (
-    <>
-      <span className="grid size-9 shrink-0 place-items-center" aria-hidden><StreakFlame active size={23} /></span>
-      <Button asChild size="sm">
-        <Link href={`/sign-in?next=${destination}`}>Sign in</Link>
-      </Button>
-    </>
-  );
+  return <Button asChild size="sm" variant="outline"><Link href={`/sign-in?next=${destination}`}>Sign in</Link></Button>;
 }

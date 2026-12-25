@@ -87,7 +87,7 @@ function PermissionReminder({ owner, onClose }: { owner: string; onClose: () => 
   }
   return <aside role="region" aria-label="Notification permission reminder" className="fixed inset-x-4 bottom-24 z-50 mx-auto max-w-md rounded-card border border-line bg-surface-card p-5 shadow-lg sm:inset-x-auto sm:right-6 sm:bottom-6">
     <h2 className="text-lg font-bold">Allow notifications?</h2>
-    <p className="my-3 text-sm text-ink-muted">Get grouped course updates with blue Semms branding. Alerts are spaced out and respect your quiet hours.</p>
+    <p className="my-3 text-sm text-ink-muted">Get grouped course updates with blue Senns branding. Alerts are spaced out and respect your quiet hours.</p>
     <div className="flex flex-wrap gap-3">
       <Button loading={busy} onClick={() => void enable()}>Enable notifications</Button>
       <Button variant="ghost" disabled={busy} onClick={() => { postponePushPermission(owner); onClose(); }}>Later</Button>

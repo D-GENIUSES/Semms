@@ -139,10 +139,10 @@ export function AdminCourses() {
                 >
                   Import lessons or questions
                 </Link>
-                <Link href={`/admin/content-sync?course=${course.id}`}>
+                <Link href={`/admin/import?course=${course.id}&method=bundle`}>
                   Advanced course bundles
                 </Link>
-                <Link href={`/admin/reteach?course=${course.id}`}>
+                <Link href={`/admin/import?course=${course.id}&method=again`}>
                   Regenerate past uploads
                 </Link>
               </div>

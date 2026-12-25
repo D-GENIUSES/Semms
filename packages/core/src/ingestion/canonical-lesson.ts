@@ -1,7 +1,7 @@
 import type { LessonBlock } from "../domain";
 import type { IngestionFlashcard } from "./types";
 
-/** Semms teaching template (matches build-course-material-bundles.py). */
+/** Senns teaching template (matches build-course-material-bundles.py). */
 export function buildCanonicalBlocks(input: {
   explanation: string;
   example: string;

@@ -41,8 +41,8 @@ export function studyShareErrorMessage(code: StudyShareErrorCode) {
 
 export function studyInvitation(topic: string) {
   return topic
-    ? `Stuck on ${topic}? Try this question on Semms. Think your friend can beat you?`
-    : "Try this question on Semms. Think your friend can beat you?";
+    ? `Stuck on ${topic}? Try this question on Senns. Think your friend can beat you?`
+    : "Try this question on Senns. Think your friend can beat you?";
 }
 
 export function studyShareText(topic: string, url: string) {

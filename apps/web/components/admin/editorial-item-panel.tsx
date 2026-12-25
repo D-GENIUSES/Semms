@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/dialog";
 import { LoadingState } from "@/components/ui/states";
 import { BlockPreview } from "./block-preview";
+import { NoteLinkPicker, PublishedTeachingEditor } from "./question-teaching";
 import {
   AdminErrorState,
   MutationError,
@@ -669,6 +670,11 @@ function DraftEditor({
                 }
               />
             </label>
+            <NoteLinkPicker
+              courseId={detail.item.course_id}
+              references={doc.note_references ?? []}
+              onChange={(references) => update({ note_references: references })}
+            />
           </>
         ) : null}
         {type !== "assessment_version" ? (
@@ -1025,6 +1031,9 @@ export function EditorialItemPanel({
                       <p>{detail.document.question_count} questions</p>
                     )}
                   </section>
+                  {type === "question_version" && detail.item.status === "published" ? (
+                    <PublishedTeachingEditor key={id} detail={detail} />
+                  ) : null}
                   <Button
                     variant="outline"
                     disabled={mutation.isPending}

@@ -2,9 +2,8 @@
 
 import { MathText } from "@/components/math/math-text";
 import { PracticeCorrection } from "@/components/attempt/practice-correction";
-import { XpProgressCard } from "@/components/xp/xp-progress";
 
-import { BookOpen, CheckCircle2, ChevronUp, MinusCircle, XCircle, Trophy, Swords } from "lucide-react";
+import { CheckCircle2, MinusCircle, Trophy, XCircle, Zap } from "lucide-react";
 import Link from "next/link";
 import { useId, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -14,16 +13,16 @@ import { formatXp, formatXpDelta } from "@semms/core";
 import { ReportDialog } from "@/components/report-dialog";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Stat } from "@/components/ui/misc";
+import { Avatar } from "@/components/ui/avatar";
+import { CenterStage, CourseTile, FooterBar, Group, Row, RowValue, Screen } from "@/components/ui/list";
 import { BattleOpponentFriend } from "./opponent-friend";
-import { cancelReasonCopy } from "./outcome";
+import { cancelReasonCopy, playerName } from "./outcome";
 import { BattleResultCelebration } from "./result-celebration";
 
 const HEADLINE = {
-  win: { text: "You won" },
+  win: { text: "You won!" },
   loss: { text: "You lost" },
-  draw: { text: "Draw" },
+  draw: { text: "It’s a draw" },
 } as const;
 
 /** Finished / voided results; corrections reveal only the viewer's own answer. */
@@ -38,89 +37,58 @@ export function ResultPanel({ battle, celebrate = false }: { battle: Battle; cel
   const [missedOnly, setMissedOnly] = useState(false);
   const missedCount = battle.rounds?.filter(round => !round.my_is_correct).length ?? 0;
   const visibleRounds = missedOnly ? battle.rounds?.filter(round => !round.my_is_correct) : battle.rounds;
+  const courseLine = battle.courses?.length ? battle.courses.map((c) => c.code).join(", ") : battle.course ? `${battle.course.code} ${battle.course.title}` : null;
+  const title = voided ? "Result voided" : result === "loss" && opponent ? `${playerName(opponent)} won this one` : headline?.text ?? "Battle complete";
   return (
-    <div className="battle-results flex min-w-0 flex-col gap-5">
+    <Screen narrow className="focus-screen">
       {celebrate && !voided && (result === "win" || result === "loss") ? <BattleResultCelebration key={battle.battle_id} result={result} /> : null}
-      <Card className="overflow-hidden rounded-2xl border-brand-primary/20 shadow-none">
-        <CardHeader className="items-center gap-3 bg-surface-tint pb-5 text-center sm:pb-5">
-          <span className="flex size-10 items-center justify-center rounded-2xl bg-surface-card text-brand-primary">{result === "win" ? <Trophy className="size-5" aria-hidden /> : <Swords className="size-5" aria-hidden />}</span>
-          <CardTitle as="h2" className="text-xl">
-            {headline?.text ?? "Battle complete"}
-          </CardTitle>
-          {battle.courses?.length ? <p className="text-ink-muted">{battle.courses.map((c) => c.code).join(" + ")}</p> : battle.course ? <p className="text-ink-muted">{battle.course.code}: {battle.course.title}</p> : null}
-        </CardHeader>
-        <CardContent className="flex flex-col gap-4 pt-5 sm:pt-5">
-          {!voided && battle.result_kind === "forfeit" ? <p className="text-center font-medium text-ink-muted">{me?.forfeited ? "You forfeited. Your opponent wins." : "Your opponent forfeited. You win."}</p> : null}
-          {voided ? (
-            <Alert tone="warning" title="Voided by an administrator">
-              This result was voided by an administrator; XP was reversed.
-            </Alert>
-          ) : null}
-          <div className="grid grid-cols-2 items-center gap-3 text-center" role="group" aria-label="Final score">
-            <ScoreBox label="You" value={me?.correct_count} total={battle.round_count} />
-            <ScoreBox label={opponent?.display_name ?? "Opponent"} value={opponent?.correct_count} total={battle.round_count} />
-          </div>
-          <div className="grid gap-3 rounded-xl bg-surface-tint p-4 sm:grid-cols-2">
-            <Stat label="XP earned" value={formatXpDelta(battle.outcome?.xp_awarded ?? 0)} />
-            <Stat
-              label="Your XP balance"
-              value={profile.data ? formatXp(profile.data.xp_total) : profile.isError ? "Unavailable" : "Updating…"}
-            />
-          </div>
-        </CardContent>
-        <CardFooter className="battle-result-actions">
-          <Button asChild className="min-h-11 flex-1">
-            <Link href={`/battles?offering=${encodeURIComponent(battle.offering_id)}`}>Play again</Link>
-          </Button>
-          <Button asChild variant="outline" className="min-h-11 flex-1">
-            {battle.rounds?.length ? <a href="#rounds-heading">Review answers</a> : <Link href="/battles">Back to battles</Link>}
-          </Button>
-          <ReportDialog targetType="battle" targetId={battle.battle_id} triggerLabel="Report battle" title="Report this battle" />
-        </CardFooter>
-      </Card>
+      <CenterStage className="battle-result">
+        <span className="stage-icon" data-tone={result === "win" ? "amber" : "grey"}>{result === "win" ? <Trophy size={42} strokeWidth={1.8} aria-hidden /> : <Zap size={42} strokeWidth={1.8} aria-hidden />}</span>
+        <h2>{title}</h2>
+        <p className="battle-score" role="group" aria-label={`Final score: you ${me?.correct_count ?? 0}, opponent ${opponent?.correct_count ?? 0}`}><strong>{me?.correct_count ?? "–"}</strong><span>to</span><strong>{opponent?.correct_count ?? "–"}</strong></p>
+        <div className="battle-pair">
+          <span><Avatar name={me?.display_name ?? "You"} path={me?.avatar_path} size={56} />You</span>
+          <span><Avatar name={playerName(opponent, "Opponent")} path={opponent?.avatar_path} size={56} />{playerName(opponent, "Opponent")}</span>
+        </div>
+        {courseLine ? <p>{courseLine}</p> : null}
+        {!voided && battle.result_kind === "forfeit" ? <p>{me?.forfeited ? "You forfeited. Your opponent wins." : "Your opponent forfeited. You win."}</p> : null}
+        {voided ? (
+          <Alert tone="warning" title="Voided by an administrator">
+            This result was voided by an administrator; XP was reversed.
+          </Alert>
+        ) : null}
+        <dl className="stat-strip stat-box">
+          <div><dt>XP</dt><dd>{formatXpDelta(battle.outcome?.xp_awarded ?? 0).replace(/ ?XP$/i, "")}</dd></div>
+          <div><dt>correct</dt><dd>{me?.correct_count ?? 0} of {battle.round_count}</dd></div>
+          <div><dt>your XP</dt><dd>{profile.data ? formatXp(profile.data.xp_total).replace(/ ?XP$/i, "") : "…"}</dd></div>
+        </dl>
+        {battle.outcome?.xp_awarded === 0 ? <p className="text-sm">{battle.result_kind === "forfeit" ? "No XP is awarded for forfeited battles." : "No XP this time. Your first 10 finished battles a day count, and the first 2 with the same person."}</p> : null}
+      </CenterStage>
 
+      {opponent?.user_id ? <BattleOpponentFriend opponent={opponent} /> : null}
       {battle.courses && battle.courses.length > 1 && battle.rounds ? (
-        <section aria-label="Results by course" className="grid gap-3 sm:grid-cols-3">
+        <Group title="By course">
           {battle.courses.map((course) => {
             const rounds = battle.rounds!.filter((r) => r.course_code === course.code);
-            return <div key={course.id} className="rounded-xl border border-line bg-surface-card p-4">
-              <p className="font-bold">{course.code}</p>
-              <p className="text-sm">You: {rounds.filter((r) => r.my_is_correct).length}/{rounds.length}</p>
-              <p className="text-sm text-ink-muted">Opponent: {rounds.filter((r) => r.opponent_is_correct).length}/{rounds.length}</p>
-            </div>;
+            return <Row key={course.id} lead={<CourseTile code={course.code} />} title={course.title} sub={`Opponent ${rounds.filter((r) => r.opponent_is_correct).length} of ${rounds.length}`} trail={<RowValue strong>{rounds.filter((r) => r.my_is_correct).length} of {rounds.length}</RowValue>} />;
           })}
-        </section>
+        </Group>
       ) : null}
-      {battle.outcome?.xp_awarded === 0 ? <p className="text-sm text-ink-muted">{battle.result_kind === "forfeit" ? "No XP is awarded for forfeited battles." : "No XP earned: battle limits may have been reached, or no answers were correct. Your first 10 completed matches daily and first 2 per opponent qualify."}</p> : null}
       {battle.rounds && battle.rounds.length > 0 ? (
-        <section aria-labelledby="rounds-heading" className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 id="rounds-heading" className="text-xl font-bold">{missedOnly ? "Missed questions" : "Round by round"}</h2>
-            {missedCount > 0 ? <Button variant="outline" size="sm" aria-pressed={missedOnly} onClick={() => setMissedOnly(value => !value)}>{missedOnly ? "Show all questions" : `Review missed (${missedCount})`}</Button> : null}
+        <section className="group-box" aria-labelledby="rounds-heading">
+          <div className="group-head">
+            <h2 id="rounds-heading">{missedOnly ? "Missed questions" : "Questions"}</h2>
+            {missedCount > 0 ? <button type="button" aria-pressed={missedOnly} onClick={() => setMissedOnly(value => !value)}>{missedOnly ? "Show all" : `Missed only (${missedCount})`}</button> : null}
           </div>
-          <ol className="flex flex-col gap-2">
-            {visibleRounds?.map((r) => (
-              <RoundRow key={r.position} round={r} battleId={battle.battle_id} />
-            ))}
-          </ol>
+          <ol>{visibleRounds?.map((r) => <RoundRow key={r.position} round={r} battleId={battle.battle_id} />)}</ol>
         </section>
       ) : null}
-      {opponent?.user_id ? <BattleOpponentFriend opponent={opponent} /> : null}
-      <XpProgressCard compact />
-    </div>
-  );
-}
-
-function ScoreBox({ label, value, total }: { label: string; value: number | null | undefined; total: number }) {
-  return (
-    <div className="flex flex-col gap-1 rounded-control border border-line p-4">
-      <span className="truncate text-sm font-semibold text-ink-muted">{label}</span>
-      <span className="text-3xl font-extrabold tabular-nums">
-        {value ?? "–"}
-        <span className="text-base font-semibold text-ink-muted">/{total}</span>
-      </span>
-      <span className="sr-only">correct answers</span>
-    </div>
+      <div className="flex justify-center"><ReportDialog targetType="battle" targetId={battle.battle_id} triggerLabel="Report battle" title="Report this battle" /></div>
+      <FooterBar>
+        <Button asChild variant="outline"><Link href={`/battles?offering=${encodeURIComponent(battle.offering_id)}`}>Play again</Link></Button>
+        <Button asChild><Link href="/battles">Done</Link></Button>
+      </FooterBar>
+    </Screen>
   );
 }
 
@@ -135,28 +103,29 @@ export function RoundRow({ round, battleId }: { round: BattleRound; battleId: st
     staleTime: Infinity,
     retry: 1,
   });
+  const letterOf = (optionId: string | null | undefined) => {
+    const index = correction.data?.options?.findIndex(option => option.id === optionId) ?? -1;
+    return index < 0 ? "" : `${String.fromCharCode(65 + index)}. `;
+  };
   const mine = round.my_is_correct ? "correct" : round.my_option_id !== null || round.my_text_answer ? "incorrect" : "none";
   return (
-    <li className="flex flex-col gap-2 rounded-card border border-line bg-surface-card p-4">
-      <p className="text-sm font-semibold text-ink-muted">Question {round.position}{round.course_code ? ` · ${round.course_code}` : ""}</p>
-      <p><MathText text={round.prompt} /></p>
-      <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
-        <span>
-          You: <Mark kind={mine} />
-        </span>
-        <span>
-          Opponent: <Mark kind={round.opponent_is_correct ? "correct" : "incorrect"} />
-        </span>
+    <li className="result-question">
+      <div className="result-question-head">
+        <h3>Question {round.position}{round.course_code ? `, ${round.course_code}` : ""}</h3>
+        <Mark kind={mine} />
       </div>
-      <Button type="button" variant="ghost" size="sm" className="min-h-11 self-start px-0 text-brand-primary" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(value => !value)}>
-        {expanded ? <ChevronUp className="size-4" aria-hidden /> : <BookOpen className="size-4" aria-hidden />}
-        {expanded ? "Hide answer" : "View answer"}
-      </Button>
-      {expanded ? <div id={id} className="battle-correction">
-        {correction.isPending ? <p role="status" className="text-sm text-ink-muted">Loading answer…</p> : correction.isError ? <div><p role="alert" className="text-sm text-ink-muted">Couldn’t load this answer.</p><Button type="button" variant="link" size="sm" onClick={() => void correction.refetch()}>Try again</Button></div> : <>
-          <div><p className="battle-correction-label">Your answer</p><p className="whitespace-pre-wrap break-words text-sm"><MathText text={correction.data.my_answer ?? "No answer submitted"} /></p></div>
-          <div><p className="battle-correction-label">Correct answer</p><p className="whitespace-pre-wrap break-words text-sm font-semibold"><MathText text={correction.data.correct_answer ?? "Answer unavailable"} /></p></div>
-          <PracticeCorrection correction={correction.data} options={correction.data.options} correctOptionId={correction.data.correct_option_id} selectedOptionId={round.my_option_id} />
+      <p className="font-semibold"><MathText text={round.prompt} /></p>
+      <div className="flex items-center justify-between gap-3 text-sm text-ink-muted">
+        <span>Opponent: {round.opponent_is_correct ? "correct" : "wrong"}</span>
+        <button type="button" className="text-action" aria-expanded={expanded} aria-controls={id} onClick={() => setExpanded(value => !value)}>{expanded ? "Hide answer" : "View answer"}</button>
+      </div>
+      {expanded ? <div id={id} className="flex flex-col gap-3">
+        {correction.isPending ? <p role="status" className="text-ink-muted">Loading answer…</p> : correction.isError ? <div><p role="alert" className="text-ink-muted">Couldn’t load this answer.</p><button type="button" className="text-action" onClick={() => void correction.refetch()}>Try again</button></div> : <>
+          <dl>
+            {mine !== "correct" ? <div className="answer" data-state={mine === "none" ? undefined : "wrong"}><dt className="sr-only">Your answer</dt><dd className="answer-text">{letterOf(round.my_option_id)}<MathText text={correction.data.my_answer ?? "You did not answer"} /></dd></div> : null}
+            <div className="answer" data-state="right"><dt className="sr-only">Correct answer</dt><dd className="answer-text">{letterOf(correction.data.correct_option_id)}<MathText text={correction.data.correct_answer ?? "Answer unavailable"} /></dd></div>
+          </dl>
+          <div className="why-box"><PracticeCorrection correction={correction.data} options={correction.data.options} correctOptionId={correction.data.correct_option_id} selectedOptionId={round.my_option_id} report={{ targetType: "battle", targetId: battleId, reference: `battle question ${round.position}` }} /></div>
         </>}
       </div> : null}
     </li>
@@ -174,7 +143,7 @@ function Mark({ kind }: { kind: "correct" | "incorrect" | "none" }) {
   if (kind === "incorrect") {
     return (
       <span className="inline-flex items-center gap-1 font-semibold text-danger">
-        <XCircle className="size-4" aria-hidden /> Incorrect
+        <XCircle className="size-4" aria-hidden /> Wrong
       </span>
     );
   }
@@ -186,25 +155,15 @@ function Mark({ kind }: { kind: "correct" | "incorrect" | "none" }) {
 }
 
 export function CancelledPanel({ battle }: { battle: Battle }) {
-  return (
-    <Card>
-      <CardHeader className="items-center text-center">
-        <CardTitle as="h2" className="text-xl">
-          Battle cancelled
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col items-center gap-2 text-center">
-        <p>{cancelReasonCopy(battle.cancel_reason)}</p>
-        <p className="font-semibold">No XP was awarded.</p>
-      </CardContent>
-      <CardFooter className="justify-center">
-        <Button asChild>
-          <Link href={`/battles?offering=${encodeURIComponent(battle.offering_id)}`}>Try again</Link>
-        </Button>
-        <Button asChild variant="outline">
-          {battle.rounds?.length ? <a href="#rounds-heading">Review answers</a> : <Link href="/battles">Back to battles</Link>}
-        </Button>
-      </CardFooter>
-    </Card>
-  );
+  return <>
+    <CenterStage>
+      <span className="stage-icon" data-tone="grey"><Zap size={42} strokeWidth={1.8} aria-hidden /></span>
+      <h2>Battle cancelled</h2>
+      <p>{cancelReasonCopy(battle.cancel_reason)} No XP was awarded.</p>
+    </CenterStage>
+    <FooterBar>
+      <Button asChild variant="outline"><Link href="/battles">Back to Play</Link></Button>
+      <Button asChild><Link href={`/battles?offering=${encodeURIComponent(battle.offering_id)}`}>Try again</Link></Button>
+    </FooterBar>
+  </>;
 }

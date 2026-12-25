@@ -2,9 +2,10 @@
 
 import { MathText } from "@/components/math/math-text";
 import { briefFlashcardBack } from "@semms/core";
-import { ArrowLeft, SkipForward } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/misc";
 import { lessonCardText, type ExamFlashcard } from "@/lib/lesson-exam-cards";
 import { cn } from "@/lib/utils";
 
@@ -107,15 +108,11 @@ export function FlashcardDeck({ cards, onLastCardReached }: FlashcardDeckProps) 
     <div ref={rootRef} className="flashcard-deck" tabIndex={0}>
       <div className="flashcard-deck-meta">
         <p className="flashcard-deck-count" aria-live="polite">
-          {index + 1} / {total}
+          {index + 1} of {total}
         </p>
-        <ul className="flashcard-deck-dots" aria-hidden>
-          {cards.map((c, i) => (
-            <li key={c.id} className={cn("flashcard-dot", i === index && "is-current", visited.has(i) && "is-seen")} />
-          ))}
-        </ul>
-        {deckDone ? <p className="flashcard-deck-done">You&apos;ve seen them all</p> : <span className="flashcard-deck-done-spacer" aria-hidden />}
+        {deckDone ? <p className="flashcard-deck-done">You&apos;ve seen them all</p> : null}
       </div>
+      <Progress label="Cards seen" value={(visited.size / total) * 100} />
 
       <div className={cn("flashcard-stage", slideDir === "next" && "is-slide-next", slideDir === "prev" && "is-slide-prev")}>
         <article
@@ -135,11 +132,11 @@ export function FlashcardDeck({ cards, onLastCardReached }: FlashcardDeckProps) 
       </div>
 
       <nav className="flashcard-nav flashcard-nav-compact" aria-label="Note navigation">
-        <Button type="button" variant="outline" size="sm" onClick={() => goTo(index - 1)} disabled={index === 0}>
-          <ArrowLeft className="size-4" aria-hidden /> Back
+        <Button type="button" variant="outline" onClick={() => goTo(index - 1)} disabled={index === 0}>
+          <ArrowLeft aria-hidden /> Back
         </Button>
-        <Button type="button" variant="outline" size="sm" onClick={() => goTo(index + 1)} disabled={index >= total - 1}>
-          Skip <SkipForward className="size-4" aria-hidden />
+        <Button type="button" onClick={() => goTo(index + 1)} disabled={index >= total - 1}>
+          Next <ArrowRight aria-hidden />
         </Button>
       </nav>
     </div>

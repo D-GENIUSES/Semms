@@ -4,27 +4,27 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "ui-button inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent font-semibold leading-5 tracking-[-0.01em] transition-[background-color,border-color,color,box-shadow,transform,scale,filter] duration-150 disabled:pointer-events-none disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary active:translate-y-px motion-reduce:active:translate-y-0 [&_svg]:size-4 [&_svg]:shrink-0",
+  "ui-button inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-control border border-transparent font-semibold leading-5 transition-[background-color,border-color,color,opacity] duration-150 disabled:pointer-events-none disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary [&_svg]:size-[18px] [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "bg-brand-primary text-ink-inverse font-[650] antialiased shadow-[0_1px_2px_#11243c14] [text-shadow:0_1px_0_rgba(17,36,60,0.12)] hover:bg-brand-primary-hover active:bg-[#004fa8]",
-        secondary: "bg-surface-tint text-brand-primary hover:bg-[#dceafa] active:bg-[#cfe1f5]",
-        outline: "border border-line bg-surface-card text-ink hover:border-line-strong hover:bg-surface-page",
+        primary: "bg-brand-primary text-ink-inverse hover:bg-brand-primary-hover active:bg-brand-primary-hover",
+        secondary: "bg-surface-tint text-brand-primary-hover hover:bg-surface-tint-hover active:bg-surface-tint-hover",
+        outline: "border-line-control bg-surface-card text-ink hover:border-line-strong hover:bg-surface-hover",
         ghost: "text-ink-muted hover:bg-surface-page hover:text-ink",
-        danger: "bg-danger text-ink-inverse hover:bg-[#9a1d14]",
+        danger: "bg-danger text-ink-inverse hover:bg-danger-fill-hover",
         "danger-outline": "border border-danger bg-surface-card text-danger hover:bg-danger-bg",
         link: "h-auto min-h-0 px-0 text-brand-primary underline-offset-4 hover:underline",
       },
       size: {
-        md: "min-h-11 px-5 py-2.5 text-sm",
-        sm: "min-h-10 px-4 py-2 text-[13px]",
-        lg: "min-h-12 px-6 py-3 text-sm",
+        md: "min-h-12 px-5 py-2.5 text-base",
+        sm: "min-h-11 px-3.5 py-2 text-sm",
+        lg: "min-h-13 px-6 py-3 text-base",
         icon: "size-11 p-0",
       },
       block: { true: "w-full" },
     },
-    compoundVariants: [{ variant: "link", className: "min-h-0 rounded-none border-0 px-0 py-1 shadow-none active:translate-y-0" }],
+    compoundVariants: [{ variant: "link", className: "min-h-0 rounded-none border-0 px-0 py-1 shadow-none" }],
     defaultVariants: { variant: "primary", size: "md" },
   },
 );

@@ -1,9 +1,11 @@
 "use client";
 
+import { Play } from "lucide-react";
 import { useState } from "react";
 import type { Lesson, LessonVideo } from "@semms/api";
 import { useReviewLessonVideo } from "@semms/api/react";
 import { Button } from "@/components/ui/button";
+import { Row } from "@/components/ui/list";
 import { InlineError } from "@/components/ui/states";
 import { curatedVideosForLesson } from "./curated-video-library";
 
@@ -12,12 +14,36 @@ function clipSrc(video: LessonVideo) {
   return `https://www.youtube-nocookie.com/embed/${video.youtube_id}?rel=0&start=${video.start_seconds}${end}&autoplay=1`;
 }
 
+/** The videos of a lesson. YouTube loads only after a press. */
+export function ClipList({ videos }: { videos: LessonVideo[] }) {
+  const [openId, setOpenId] = useState<string | null>(null);
+  return (
+    <ul>
+      {videos.map((video) => (
+        <li key={video.id}>
+          {openId === video.id ? (
+            <div className="clip-player"><iframe
+              className="aspect-video w-full rounded-control"
+              title={video.title}
+              src={clipSrc(video)}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            /></div>
+          ) : (
+            <Row onClick={() => setOpenId(video.id)} lead={<span className="clip-thumb" aria-hidden><Play size={18} fill="currentColor" /></span>} title={video.title} sub="YouTube" label={`Watch video: ${video.title}`} />
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function LessonClips({ lesson, embedded = false }: { lesson: Lesson; embedded?: boolean }) {
   const approved = lesson.videos ?? [];
   const curated = curatedVideosForLesson(lesson.title);
   const videos = [...approved, ...curated.filter((v) => !approved.some((existing) => existing.youtube_id === v.youtube_id))];
   const pending = lesson.pending_videos ?? [];
-  const [openId, setOpenId] = useState<string | null>(null);
 
   return (
     <section className={embedded ? undefined : "mb-8"} aria-labelledby={embedded ? undefined : "lesson-clips-heading"}>
@@ -28,28 +54,9 @@ export function LessonClips({ lesson, embedded = false }: { lesson: Lesson; embe
         </>
       )}
       {videos.length ? (
-        <ul className={embedded ? "flex flex-col gap-3" : "mt-3 flex flex-col gap-3"}>
-          {videos.map((video) => (
-            <li key={video.id} className="rounded-control border border-line bg-surface-card p-3">
-              {openId === video.id ? (
-                <iframe
-                  className="aspect-video w-full rounded-control"
-                  title={video.title}
-                  src={clipSrc(video)}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
-              ) : (
-                <Button type="button" variant="outline" onClick={() => setOpenId(video.id)}>
-                  Watch video: {video.title}
-                </Button>
-              )}
-            </li>
-          ))}
-        </ul>
+        <ClipList videos={videos} />
       ) : (
-        <p className={embedded ? "text-sm text-ink-muted" : "mt-3 text-sm text-ink-muted"}>No reviewed video available yet. You can continue with the written lesson and worked examples.</p>
+        <p className={embedded ? "group-note" : "mt-3 text-ink-muted"}>No reviewed video yet. You can continue with the written lesson and worked examples.</p>
       )}
       {lesson.can_manage_videos ? <ClipManager lessonId={lesson.lesson_id} pending={pending} /> : null}
     </section>

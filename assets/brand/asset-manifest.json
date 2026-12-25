@@ -4,14 +4,14 @@
     "format": "svg",
     "transparent": true,
     "wordmark_outlined": true,
-    "bytes": 6830
+    "bytes": 28832
   },
   {
     "file": "semms-logo-mark.svg",
     "format": "svg",
     "transparent": true,
     "wordmark_outlined": true,
-    "bytes": 1501
+    "bytes": 17250
   },
   {
     "file": "semms-logo-white.svg",
@@ -25,7 +25,7 @@
     "format": "svg",
     "transparent": true,
     "wordmark_outlined": true,
-    "bytes": 1365
+    "bytes": 17250
   },
   {
     "file": "favicon-32.png",
@@ -33,7 +33,7 @@
     "width": 32,
     "height": 32,
     "transparent": true,
-    "bytes": 864
+    "bytes": 1697
   },
   {
     "file": "pwa-icon-192.png",
@@ -41,7 +41,7 @@
     "width": 192,
     "height": 192,
     "transparent": false,
-    "bytes": 6414
+    "bytes": 8962
   },
   {
     "file": "pwa-icon-512.png",
@@ -49,7 +49,7 @@
     "width": 512,
     "height": 512,
     "transparent": false,
-    "bytes": 18354
+    "bytes": 26982
   },
   {
     "file": "pwa-maskable-512.png",
@@ -57,8 +57,8 @@
     "width": 512,
     "height": 512,
     "transparent": false,
-    "bytes": 16106,
-    "maximum_logo_radius_px": 161.38928093278065,
+    "bytes": 23862,
+    "maximum_logo_radius_px": 230,
     "safe_circle_radius_px": 204.8
   },
   {
@@ -67,7 +67,7 @@
     "width": 180,
     "height": 180,
     "transparent": false,
-    "bytes": 5997
+    "bytes": 8634
   },
   {
     "file": "social-share-1200x630.png",
@@ -75,6 +75,6 @@
     "width": 1200,
     "height": 630,
     "transparent": false,
-    "bytes": 1007544
+    "bytes": 49209
   }
 ]

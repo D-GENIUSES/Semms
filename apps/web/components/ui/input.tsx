@@ -5,10 +5,10 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const fieldBase =
-  "w-full rounded-control border border-line bg-surface-card px-3.5 text-base sm:text-sm text-ink placeholder:text-ink-muted/70 transition-[border-color,box-shadow] duration-150 hover:border-line-strong focus-visible:border-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:bg-surface-page disabled:opacity-60 aria-[invalid=true]:border-danger";
+  "w-full rounded-control border border-line-strong bg-surface-card px-3.5 text-base text-ink placeholder:text-ink-muted/70 transition-[border-color,box-shadow] duration-150 hover:border-ink-faint focus-visible:border-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:bg-surface-page disabled:opacity-60 aria-[invalid=true]:border-danger";
 
 export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
-  ({ className, ...props }, ref) => <input ref={ref} className={cn(fieldBase, "min-h-11", className)} {...props} />,
+  ({ className, ...props }, ref) => <input ref={ref} className={cn(fieldBase, "min-h-12", className)} {...props} />,
 );
 Input.displayName = "Input";
 
@@ -23,7 +23,7 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, React.SelectHTML
       ref={ref}
       className={cn(
         fieldBase,
-        "min-h-11 appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2350647B%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:16px] bg-[right_12px_center] bg-no-repeat pr-10",
+        "native-select min-h-12 appearance-none pr-10",
         className,
       )}
       {...props}

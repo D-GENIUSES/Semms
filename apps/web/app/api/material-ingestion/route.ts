@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getRequestSupabase, allowRequestWrite } from "@/lib/supabase/request";
 import { putCourseMaterial } from "@/lib/r2-storage";
+import { UUID_PATTERN } from "@/lib/lesson-asset-path";
 
 export const runtime = "nodejs";
 const headers = { "Cache-Control": "private, no-store", Vary: "Cookie, Authorization" };
@@ -41,6 +42,15 @@ export async function POST(request: NextRequest) {
     const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
     const mime = EXT_MIME[ext];
     if (!mime) return reply("Unsupported file type.", 400);
+
+    // Permission first: nothing reaches storage for someone who cannot manage this course.
+    if (!UUID_PATTERN.test(offeringId)) return reply("Choose a course offering and a file.", 400);
+    const access = await client.rpc("get_lecturer_course_curriculum_v1", { p_offering_id: offeringId });
+    if (access.error) {
+      return ["FORBIDDEN", "NOT_FOUND"].includes(access.error.message)
+        ? reply("You can only upload materials for courses you manage.", 403)
+        : reply("Your access could not be checked. Please try again.", 503);
+    }
 
     const bytes = Buffer.from(await file.arrayBuffer());
     const sha256 = createHash("sha256").update(bytes).digest("hex");

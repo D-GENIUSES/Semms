@@ -1,27 +1,29 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, Clock, Layers, RefreshCw, Target } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Layers, ListChecks, NotebookPen, RefreshCw, Volume2 } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { type CompleteLessonResult, isApiError, type Lesson } from "@semms/api";
 import { useCompleteLesson, useCourseOverview, useHomeSummary, useLesson, useProfile, useStartLesson } from "@semms/api/react";
-import { briefFlashcardBack, COPY, formatDate, formatXpDelta, pluralize } from "@semms/core";
+import { briefFlashcardBack, COPY, formatDate, formatXpDelta } from "@semms/core";
 import { FIRST_LESSON_CELEBRATION_MS } from "@/components/lesson/first-lesson-celebration";
 import { LessonStepper } from "@/components/lesson/lesson-stepper";
+import { ListenBar, useLessonVoice } from "@/components/lesson/listen";
 import { LessonClips } from "@/components/lesson/lesson-clips";
 import { XpCapNotice } from "@/components/lesson/xp-cap-notice";
 import { ReportDialog } from "@/components/report-dialog";
+import { ScreenActions, ScreenBar } from "@/components/shell/screen-bar";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/misc";
+import { DoneTick } from "@/components/ui/done-tick";
+import { CenterStage, FooterBar, Group, IconLead, Row, Screen } from "@/components/ui/list";
 import { EmptyState, ErrorState, InlineError, LoadingState } from "@/components/ui/states";
 import { useAnalytics } from "@/lib/analytics";
 import { buildExamFlashcards, lessonCardText } from "@/lib/lesson-exam-cards";
 import { playLessonCompleteSound } from "@/lib/feedback-sounds";
 import { emitStreakCelebrationForActivity } from "@/lib/emit-streak-celebration";
 import { shouldCelebrateStreak } from "@/lib/streak-celebration";
-import { cn } from "@/lib/utils";
 
 export default function LessonPage() {
   const { lessonId } = useParams<{ lessonId: string }>();
@@ -70,6 +72,7 @@ function LessonReader({ lesson }: { lesson: Lesson }) {
   const start = useStartLesson();
   const home = useHomeSummary();
   const profile = useProfile();
+  const [rereading, setRereading] = useState(false);
   const complete = useCompleteLesson({ firstLessonCelebrationMs: FIRST_LESSON_CELEBRATION_MS });
   const examCards = useMemo(() => {
     if (lesson.flashcards?.length) {
@@ -84,6 +87,8 @@ function LessonReader({ lesson }: { lesson: Lesson }) {
     }
     return buildExamFlashcards(lesson);
   }, [lesson]);
+
+  const voice = useLessonVoice(lesson);
 
   const { mutate: startMutate } = start;
   const startedFor = useRef<string | null>(null);
@@ -111,7 +116,6 @@ function LessonReader({ lesson }: { lesson: Lesson }) {
     }).catch(() => undefined);
   };
 
-  const courseTitle = course.data?.course.title ?? "Course";
   const completedAt = complete.data?.completed_at ?? lesson.progress?.completed_at ?? null;
   const isCompleted = Boolean(complete.data) || alreadyCompleted;
   const reviewHref = lesson.review
@@ -121,131 +125,100 @@ function LessonReader({ lesson }: { lesson: Lesson }) {
   const hasStructuredMaths = lesson.blocks.some(block => block.type === "worked_example" || block.type === "equation");
   const canMarkComplete = isCompleted || alreadyCompleted || hasStructuredMaths || hasBlockContent;
 
+  const lessonNumber = course.data?.modules.flatMap((module) => module.lessons).findIndex((item) => item.lesson_id === lesson.lesson_id) ?? -1;
+  const lessonTotal = course.data?.progress.lessons_total ?? 0;
+  const back = `/study/courses/${lesson.offering_id}`;
+  const about = [lessonNumber >= 0 && lessonTotal ? `Lesson ${lessonNumber + 1} of ${lessonTotal}` : null, `${lesson.estimated_minutes} min`, isCompleted ? "Done" : null].filter(Boolean).join(", ");
+
+  if (complete.data && !complete.data.already_completed && !rereading) {
+    return <LessonDone
+      title={lesson.title}
+      result={complete.data}
+      done={course.data ? `${course.data.progress.lessons_completed} of ${lessonTotal}` : null}
+      reviewHref={reviewHref}
+      nextHref={lesson.next_lesson_id ? `/study/lessons/${lesson.next_lesson_id}` : null}
+      courseHref={back}
+      onReadAgain={() => setRereading(true)}
+    />;
+  }
+
   return (
-    <article className="lesson-study mx-auto flex max-w-reading flex-col pb-28 sm:pb-8">
-      <header className="document-toolbar"><Link aria-label="Back to materials" href={`/study/courses/${lesson.offering_id}/materials`}><ArrowLeft size={18}/></Link><h1 title={lesson.title}>{lesson.title}</h1>{examCards.length > 0 && <Link aria-label="Flashcards" href={`/study/courses/${lesson.offering_id}/flashcards`}><Layers size={18}/></Link>}<details><summary aria-label="Material details">...</summary><div><strong>{courseTitle}</strong><p>{lesson.objective}</p><small>{lesson.estimated_minutes} min</small></div></details></header>
+    <Screen narrow className="lesson-study">
+      <ScreenBar title={course.data?.course.code ?? "Lesson"} back={back} />
+      <ScreenActions>
+        {examCards.length > 0 ? <Link className="notification-button" aria-label="Flashcards" href={`${back}/flashcards`}><Layers size={22} strokeWidth={1.9} aria-hidden /></Link> : null}
+        <Link className="notification-button" aria-label="Notes" href={`${back}/notes`}><NotebookPen size={22} strokeWidth={1.9} aria-hidden /></Link>
+      </ScreenActions>
+      <article className="screen-column">
+        <header className="group-box lesson-head">
+          <h2>{lesson.title}</h2>
+          <p>{about}</p>
+          {lesson.objective ? <p className="lesson-objective">{lesson.objective}</p> : null}
+          {hasBlockContent && voice.supported && !voice.open ? <Button variant="outline" size="sm" className="mt-3" onClick={voice.start}><Volume2 aria-hidden /> Listen to this lesson</Button> : null}
+        </header>
 
-      {hasBlockContent ? (
-        <>
-          <section aria-label="Document pages"><LessonStepper key={lesson.lesson_version_id} blocks={lesson.blocks} lessonId={lesson.lesson_id} version={lesson.lesson_version_id} />
-          </section>
+        {hasBlockContent ? (
+          <>
+            <section aria-label="Document pages"><LessonStepper key={lesson.lesson_version_id} blocks={lesson.blocks} lessonId={lesson.lesson_id} version={lesson.lesson_version_id} /></section>
+            <Group title="Videos"><LessonClips lesson={lesson} embedded /></Group>
+          </>
+        ) : (
+          <EmptyState title="This lesson has no content yet" description={COPY.empty.contentRemoved} />
+        )}
 
-          <details className="lesson-study-videos">
-            <summary>Videos</summary>
-            <div className="lesson-study-videos-body">
-              <LessonClips lesson={lesson} embedded />
-            </div>
-          </details>
+        <nav aria-label="Lesson navigation" className="group-box">
+          {reviewHref ? <Row href={reviewHref} lead={<IconLead icon={ListChecks} tone="green" />} title="Quiz me on this lesson" sub="Check what you remember" /> : null}
+          {lesson.previous_lesson_id ? <Row href={`/study/lessons/${lesson.previous_lesson_id}`} lead={<IconLead icon={ArrowLeft} />} title="Previous lesson" /> : null}
+          {lesson.next_lesson_id ? <Row href={`/study/lessons/${lesson.next_lesson_id}`} lead={<IconLead icon={ArrowRight} />} title="Next lesson" /> : null}
+          <div className="lesson-report"><ReportDialog targetType="lesson" targetId={lesson.lesson_id} triggerLabel="Report a problem" /></div>
+        </nav>
 
-        </>
-      ) : (
-        <EmptyState title="This lesson has no content yet" description={COPY.empty.contentRemoved} />
-      )}
-
-      <section className="lesson-study-phase mt-8" aria-labelledby="lesson-done-heading">
-        <p id="lesson-done-heading" className="lesson-phase-label">
-          Done
-        </p>
-        <div role="status" aria-live="polite" className="mb-3 flex flex-col gap-3">
-          {complete.data ? <CompletionFeedback result={complete.data} /> : null}
-        </div>
         {complete.isError ? (
-          <div className="mb-3 flex flex-col gap-2">
+          <Group padded>
             <InlineError error={complete.error} />
-            <div>
-              <Button variant="outline" onClick={() => markComplete(true)}>
-                <RefreshCw className="size-4" aria-hidden /> Try again
-              </Button>
-            </div>
-          </div>
+            <Button variant="outline" onClick={() => markComplete(true)} loading={complete.isPending}><RefreshCw aria-hidden /> Try again</Button>
+          </Group>
         ) : null}
-      </section>
-
-      <div
-        className={cn(
-          "lesson-complete-bar",
-          canMarkComplete && !isCompleted && "is-ready",
-          isCompleted && "is-done",
-        )}
-      >
-        <div className="lesson-complete-bar-inner">
-          {isCompleted ? (
-            reviewHref ? (
-              <Button asChild>
-                <Link href={reviewHref}>Review this lesson</Link>
-              </Button>
-            ) : lesson.next_lesson_id ? (
-              <Button asChild>
-                <Link href={`/study/lessons/${lesson.next_lesson_id}`}>
-                  Next lesson <ArrowRight className="size-4" aria-hidden />
-                </Link>
-              </Button>
-            ) : (
-              <Button asChild variant="outline">
-                <Link href={`/study/courses/${lesson.offering_id}`}>Back to course</Link>
-              </Button>
-            )
-          ) : (
-            <Button
-              onClick={() => markComplete()}
-              loading={complete.isPending}
-              disabled={complete.isError || !canMarkComplete}
-            >
-              <CheckCircle2 className="size-4" aria-hidden /> Mark as complete
-            </Button>
-          )}
-          {isCompleted && reviewHref && lesson.next_lesson_id ? (
-            <Button asChild variant="outline">
-              <Link href={`/study/lessons/${lesson.next_lesson_id}`}>
-                Next lesson <ArrowRight className="size-4" aria-hidden />
-              </Link>
-            </Button>
-          ) : null}
-          {!isCompleted && reviewHref ? (
-            <Button asChild variant="outline">
-              <Link href={reviewHref}>Review</Link>
-            </Button>
-          ) : null}
-          <ReportDialog targetType="lesson" targetId={lesson.lesson_id} triggerLabel="Report" />
+        <div role="status" aria-live="polite">
+          {complete.data?.already_completed ? <Alert tone="info" title="You've already completed this lesson">No additional XP is awarded for repeat completions.</Alert> : null}
         </div>
-      </div>
-
-      <nav aria-label="Lesson navigation" className="mt-6 flex flex-wrap justify-between gap-2 text-sm">
-        {lesson.previous_lesson_id ? (
-          <Button asChild variant="ghost" size="sm">
-            <Link href={`/study/lessons/${lesson.previous_lesson_id}`}>
-              <ArrowLeft className="size-4" aria-hidden /> Previous lesson
-            </Link>
-          </Button>
-        ) : (
-          <span />
-        )}
-        {lesson.next_lesson_id ? (
-          <Button asChild variant="ghost" size="sm">
-            <Link href={`/study/lessons/${lesson.next_lesson_id}`}>
-              Next lesson <ArrowRight className="size-4" aria-hidden />
-            </Link>
-          </Button>
-        ) : (
-          <Button asChild variant="ghost" size="sm">
-            <Link href={`/study/courses/${lesson.offering_id}`}>Back to course</Link>
-          </Button>
-        )}
-      </nav>
-    </article>
+      </article>
+      <FooterBar className={voice.open ? "with-listen" : undefined}>
+        {voice.open ? <ListenBar voice={voice} /> : null}
+        {isCompleted ? <>
+          {reviewHref ? <Button asChild variant="outline"><Link href={reviewHref}>Quiz me</Link></Button> : null}
+          {lesson.next_lesson_id
+            ? <Button asChild><Link href={`/study/lessons/${lesson.next_lesson_id}`}>Next lesson</Link></Button>
+            : <Button asChild><Link href={back}>Back to course</Link></Button>}
+        </> : <Button onClick={() => markComplete()} loading={complete.isPending} disabled={complete.isError || !canMarkComplete}><CheckCircle2 aria-hidden /> Mark as done</Button>}
+      </FooterBar>
+      {completedAt ? <p className="sr-only">Completed {formatDate(completedAt)}</p> : null}
+    </Screen>
   );
 }
 
-function CompletionFeedback({ result }: { result: CompleteLessonResult }) {
-  if (result.already_completed) {
-    return <Alert tone="info" title="You've already completed this lesson">No additional XP is awarded for repeat completions.</Alert>;
-  }
+/** A tick that draws itself, what was earned, and what to do next. */
+function LessonDone({ title, result, done, reviewHref, nextHref, courseHref, onReadAgain }: { title: string; result: CompleteLessonResult; done: string | null; reviewHref: string | null; nextHref: string | null; courseHref: string; onReadAgain: () => void }) {
   return (
-    <>
-      <Alert tone="success" title="Lesson complete">
-        {result.xp_awarded > 0 ? `You earned ${formatXpDelta(result.xp_awarded)}.` : "Complete the lesson knowledge check to earn up to 20 XP."}
-      </Alert>
-      {result.xp_capped ? <XpCapNotice /> : null}
-    </>
+    <Screen narrow className="lesson-done">
+      <ScreenBar title="Lesson done" back={courseHref} />
+      <CenterStage>
+        <DoneTick />
+        <h2>Lesson done</h2>
+        <p>{title}</p>
+        <dl className="stat-strip stat-box">
+          <div><dt>XP</dt><dd>{result.xp_awarded > 0 ? formatXpDelta(result.xp_awarded).replace(/ ?XP$/i, "") : "0"}</dd></div>
+          <div><dt>day streak</dt><dd>{result.streak.current}</dd></div>
+          {done ? <div><dt>lessons</dt><dd>{done}</dd></div> : null}
+        </dl>
+        {result.xp_awarded === 0 && reviewHref ? <p>Take the quiz on this lesson to earn up to 20 XP.</p> : null}
+        {result.xp_capped ? <XpCapNotice /> : null}
+        <button type="button" className="text-action" onClick={onReadAgain}>Read it again</button>
+      </CenterStage>
+      <FooterBar>
+        {reviewHref ? <Button asChild variant="outline"><Link href={reviewHref}>Quiz me on this</Link></Button> : null}
+        <Button asChild><Link href={nextHref ?? courseHref}>{nextHref ? "Next lesson" : "Back to course"}</Link></Button>
+      </FooterBar>
+    </Screen>
   );
 }

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Logo } from "@/components/logo";
+import { Button } from "@/components/ui/button";
 import { SharedStudyPlayer } from "@/components/shared-study-player";
 import { SITE_URL } from "@/lib/seo";
 import { BRAND_PREVIEW, socialMetadata } from "@/lib/social-preview";
@@ -15,11 +17,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { token } = await params;
   const question = await getSharedStudyQuestion(token);
   const robots = { index: false, follow: false };
-  if (!question) return { title: "Question unavailable", robots, ...socialMetadata("Semms", "Study. Compete. Rise.", `/q/${encodeURIComponent(token)}`) };
+  if (!question) return { title: "Question unavailable", robots, ...socialMetadata("Senns", "Study. Compete. Rise.", `/q/${encodeURIComponent(token)}`) };
   const title = question.topic ? `Can you solve this? · ${question.topic}` : "Can you solve this?";
   const description = studyInvitation(question.topic);
   const url = `${SITE_URL}/q/${token}`;
-  const image = { ...BRAND_PREVIEW, url: `${url}/preview?v=2`, alt: "A study question on Semms - Can you solve this?" };
+  const image = { ...BRAND_PREVIEW, url: `${url}/preview?v=2`, alt: "A study question on Senns - Can you solve this?" };
   return {
     title,
     description,
@@ -39,13 +41,13 @@ export default async function SharedStudyPage({ params, searchParams }: Props) {
   const signInHref = data?.claims.sub ? undefined : `/sign-in?next=${encodeURIComponent(`/q/${token}?report=1`)}`;
 
   return (
-    <main id="main" className="min-h-dvh bg-surface-page px-4 py-8 sm:py-14">
-      <div className="mx-auto flex max-w-xl flex-col gap-5">
-        <Link href="/home" className="self-start text-lg font-bold text-brand-primary">Semms</Link>
-        <header>
-          <h1 className="text-3xl font-bold tracking-tight">Think you can get this one right?</h1>
-          <p className="mt-2 text-sm text-ink-muted">Try one question and see the explanation after you answer.</p>
-        </header>
+    <div className="standalone-screen shared-question">
+      <header className="app-header"><div className="standalone-inner">
+        <Link href="/home" aria-label="Senns home"><Logo className="h-9" /></Link>
+        <div className="header-account">{signInHref ? <Button asChild size="sm" variant="outline"><Link href="/sign-in">Sign in</Link></Button> : null}</div>
+      </div></header>
+      <main id="main" className="app-main">
+        <h1 className="sr-only">Can you solve this?</h1>
         <SharedStudyPlayer
           key={token}
           question={question}
@@ -54,7 +56,7 @@ export default async function SharedStudyPage({ params, searchParams }: Props) {
           signInHref={signInHref}
           startReport={query.report === "1" && !signInHref}
         />
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }

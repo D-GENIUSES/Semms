@@ -82,14 +82,12 @@ const { Avatar } = load("../components/ui/avatar.tsx", {
   "@/lib/avatar-presets": { avatarPresetIndex, fallbackAvatarIndex },
 });
 const { OnlineAvatar } = load("../components/ui/online-avatar.tsx", { "react/jsx-runtime": jsx, "@/components/ui/avatar": { Avatar } });
-const medal = load("../components/leaderboard/podium-medal.tsx", { react: React, "react/jsx-runtime": jsx });
 const { LeaderboardList } = load("../components/leaderboard/leaderboard-list.tsx", {
   "lucide-react": icons,
   "react/jsx-runtime": jsx,
   "next/link": { __esModule: true, default: ({children,...props}) => React.createElement("a",props,children) },
   "@semms/core": { formatNumber: String, formatXp: n => `${n} XP` },
   "@/components/ui/online-avatar": { OnlineAvatar }, "@/lib/utils": { cn: (...names) => names.filter(Boolean).join(" ") },
-  "./podium-medal": medal,
 });
 test("the 88px profile portrait requests the supported 192px photo rendition", () => {
   const html = renderToStaticMarkup(React.createElement(Avatar, { name: "Profile owner", path, size: 88, eager: true }));

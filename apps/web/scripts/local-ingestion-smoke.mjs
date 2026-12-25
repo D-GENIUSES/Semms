@@ -89,7 +89,7 @@ async function testWorker() {
   fail(`Worker not reachable — ${lastErr}`);
 }
 
-console.log("Semms material ingestion — local smoke test\n");
+console.log("Senns material ingestion — local smoke test\n");
 await testGemini();
 await testSupabaseRpcs();
 await testWorker();

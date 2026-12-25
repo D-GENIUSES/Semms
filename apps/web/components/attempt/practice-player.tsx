@@ -1,15 +1,16 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, RefreshCw, Send } from "lucide-react";
+import { LayoutGrid, RefreshCw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { type Attempt, type AttemptAnswerValue, type AttemptQuestion, isApiError, newRequestKey } from "@semms/api";
 import { useSaveAttemptAnswers } from "@semms/api/react";
 import { COPY, pluralize } from "@semms/core";
 import { QuestionActions } from "@/components/question-actions";
 import { ReportDialog } from "@/components/report-dialog";
+import { StageProgress } from "@/components/shell/focus-shell";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { FooterBar } from "@/components/ui/list";
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { LiveRegion } from "@/components/ui/misc";
@@ -59,6 +60,7 @@ export function PracticePlayer({ attempt, onRefetch }: { attempt: Attempt; onRef
   }, [local]);
 
   const [index, setIndex] = useState(0);
+  const [overview, setOverview] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -156,6 +158,7 @@ export function PracticePlayer({ attempt, onRefetch }: { attempt: Attempt; onRef
   });
 
   const goTo = (i: number) => {
+    setOverview(false);
     setIndex(i);
     requestAnimationFrame(() => headingRef.current?.focus());
   };
@@ -187,56 +190,52 @@ export function PracticePlayer({ attempt, onRefetch }: { attempt: Attempt; onRef
     );
   };
 
+  const answered = questions.length - unanswered;
+  const last = safeIndex >= questions.length - 1;
+  const status = statuses[safeIndex] ?? "not_answered";
+
   return (
     <>
       <AttemptHeader attempt={attempt}>
         {attempt.expires_at ? <AttemptTimer remainingMs={remaining} /> : null}
+        {attempt.kind === "practice" && !overview ? <QuestionActions
+          key={current.question_version_id}
+          source={{ kind: "bank", version: current.question_version_id }}
+          report={{ targetType: "question", targetId: current.question_version_id }}
+        /> : null}
+        <button type="button" className="screen-back" aria-label="All questions" aria-pressed={overview} onClick={() => setOverview(!overview)}><LayoutGrid size={22} strokeWidth={1.9} aria-hidden /></button>
       </AttemptHeader>
+      <StageProgress value={answered} max={questions.length} label="Questions answered" />
 
-      {expired ? <ExpiredNotice error={submit.error} onRetry={submit.retryLast} /> : null}
-      {!online ? (
-        <Alert tone="warning" className="mb-4">
-          {COPY.empty.offline} Answers you choose now show “{COPY.learning.unsaved}” until they reach the server.
-        </Alert>
-      ) : null}
+      <div className="stage">
+        {expired ? <ExpiredNotice error={submit.error} onRetry={submit.retryLast} /> : null}
+        {!online ? (
+          <Alert tone="warning">
+            {COPY.empty.offline} Answers you choose now show “{COPY.learning.unsaved}” until they reach the server.
+          </Alert>
+        ) : null}
 
-      <p className="mb-4 text-sm text-ink-muted">
-        Your answers are saved to the server as you go. Results and explanations appear after you submit.
-      </p>
-
-      <div className="mb-6">
-        <QuestionNavigator statuses={statuses} current={safeIndex} onSelect={goTo} />
-      </div>
-
-      <Card>
-        <CardContent className="flex flex-col gap-4 pt-4 sm:pt-6">
-          {attempt.kind === "practice" ? (
-            <div className="flex justify-end">
-              <QuestionActions
-                key={current.question_version_id}
-                source={{ kind: "bank", version: current.question_version_id }}
-                report={{ targetType: "question", targetId: current.question_version_id }}
-              />
-            </div>
-          ) : null}
+        {overview ? <div className="stage-middle">
+          <div className="stage-count"><h2>{answered} of {questions.length} answered</h2><span>{unanswered ? `${unanswered} left` : "All done"}</span></div>
+          <QuestionNavigator statuses={statuses} current={safeIndex} onSelect={goTo} />
+          <p className="text-sm text-ink-muted">Your score and the explanations show after you submit.</p>
+        </div> : <div className="stage-middle">
           {current.answer_format === "fill_in_gap" ? (
-            <div className="space-y-3">
+            <div className="answers">
               <QuestionLegend ref={headingRef} position={safeIndex + 1} total={questions.length} prompt={current.prompt} />
-              <label htmlFor="written-answer" className="block text-sm font-semibold">Fill in the blank</label>
-              <div className="flex flex-wrap items-center gap-2">
-                <Input id="written-answer" maxLength={240} className="min-w-0 flex-1"
-                  value={writtenDrafts[current.question_version_id] ?? local[current.question_version_id]?.value.text_answer ?? current.saved?.text_answer ?? ""}
-                  onChange={event => {
-                    const value = event.target.value;
-                    setWrittenDrafts(previous => ({ ...previous, [current.question_version_id]: value }));
-                  }}
-                  disabled={expired || submit.isPending} />
-                <Button type="button" variant="outline" size="sm" disabled={expired || submit.isPending || !unsavedWriting(current)}
-                  onClick={() => {
-                    const text = unsavedWriting(current);
-                    if (text) choose(current, { text_answer: text });
-                  }}>Save answer</Button>
-              </div>
+              <label htmlFor="written-answer" className="mt-4 font-semibold">Fill in the blank</label>
+              <Input id="written-answer" maxLength={240}
+                value={writtenDrafts[current.question_version_id] ?? local[current.question_version_id]?.value.text_answer ?? current.saved?.text_answer ?? ""}
+                onChange={event => {
+                  const value = event.target.value;
+                  setWrittenDrafts(previous => ({ ...previous, [current.question_version_id]: value }));
+                }}
+                disabled={expired || submit.isPending} />
+              <Button type="button" variant="outline" disabled={expired || submit.isPending || !unsavedWriting(current)}
+                onClick={() => {
+                  const text = unsavedWriting(current);
+                  if (text) choose(current, { text_answer: text });
+                }}>Save answer</Button>
             </div>
           ) : (
             <QuestionOptions
@@ -248,37 +247,28 @@ export function PracticePlayer({ attempt, onRefetch }: { attempt: Attempt; onRef
               disabled={expired || submit.isPending}
             />
           )}
-          {attempt.kind === "practice" ? <PracticeHints key={current.question_version_id} attemptId={attemptId} questionVersionId={current.question_version_id} /> : null}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <AnswerStatusLabel
-                status={statuses[safeIndex] ?? "not_answered"}
-                saving={local[current.question_version_id]?.status === "saving"}
-              />
-              {statuses[safeIndex] === "unsaved" && !expired && !unsavedWriting(current) ? (
-                <Button variant="outline" size="sm" onClick={() => retry(current)}>
-                  <RefreshCw className="size-4" aria-hidden /> Retry save
-                </Button>
-              ) : null}
-            </div>
+          <div className="stage-tools">
+            {status !== "not_answered" ? <AnswerStatusLabel status={status} saving={local[current.question_version_id]?.status === "saving"} /> : null}
+            {status === "unsaved" && !expired && !unsavedWriting(current) ? (
+              <Button variant="outline" size="sm" onClick={() => retry(current)}>
+                <RefreshCw aria-hidden /> Retry save
+              </Button>
+            ) : null}
             {attempt.kind !== "practice" ? <ReportDialog targetType="question" targetId={current.question_version_id} triggerLabel="Report this question" /> : null}
           </div>
-        </CardContent>
-      </Card>
-
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={() => goTo(safeIndex - 1)} disabled={safeIndex === 0}>
-            <ArrowLeft className="size-4" aria-hidden /> Previous
-          </Button>
-          <Button variant="outline" onClick={() => goTo(safeIndex + 1)} disabled={safeIndex >= questions.length - 1}>
-            Next <ArrowRight className="size-4" aria-hidden />
-          </Button>
-        </div>
-        <Button onClick={() => setConfirmOpen(true)} disabled={expired}>
-          <Send className="size-4" aria-hidden /> Submit
-        </Button>
+          {attempt.kind === "practice" ? <PracticeHints key={current.question_version_id} attemptId={attemptId} questionVersionId={current.question_version_id} /> : null}
+        </div>}
       </div>
+
+      <FooterBar>
+        {overview ? <>
+          <Button variant="outline" onClick={() => goTo(safeIndex)}>Keep going</Button>
+          <Button onClick={() => setConfirmOpen(true)} disabled={expired}>Submit</Button>
+        </> : <>
+          <Button variant="outline" onClick={() => goTo(safeIndex - 1)} disabled={safeIndex === 0}>Previous</Button>
+          {last ? <Button onClick={() => setOverview(true)}>Finish</Button> : <Button onClick={() => goTo(safeIndex + 1)}>Next</Button>}
+        </>}
+      </FooterBar>
 
       <LiveRegion>{announcement}</LiveRegion>
 

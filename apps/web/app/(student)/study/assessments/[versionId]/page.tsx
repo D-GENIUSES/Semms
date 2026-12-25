@@ -1,19 +1,18 @@
 "use client";
 
-import { ArrowLeft, Play } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { type ReactNode, Suspense, useState } from "react";
+import { Suspense, useState } from "react";
 import { type CourseAssessment, isApiError } from "@semms/api";
 import { useCourseOverview, useStartAttempt } from "@semms/api/react";
 import { ASSESSMENT_KIND_LABEL, ASSESSMENT_XP_COPY, COPY, formatDuration, pluralize } from "@semms/core";
+import { ScreenBar } from "@/components/shell/screen-bar";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { PageHeader } from "@/components/ui/misc";
+import { FooterBar, Group, Screen } from "@/components/ui/list";
 import { EmptyState, ErrorState, InlineError, LoadingState } from "@/components/ui/states";
 import { useAnalytics } from "@/lib/analytics";
 
@@ -44,19 +43,12 @@ function AssessmentIntro() {
     );
   }
 
-  const backLink = (
-    <Link
-      href={`/study/courses/${offering}`}
-      className="mb-4 inline-flex min-h-11 items-center gap-1 font-semibold text-brand-primary hover:underline"
-    >
-      <ArrowLeft className="size-4" aria-hidden /> Back to course
-    </Link>
-  );
+  const back = <ScreenBar back={`/study/courses/${offering}`} />;
 
   if (overview.isPending) {
     return (
       <>
-        {backLink}
+        {back}
         <LoadingState variant="assessment" label="Loading assessment…" />
       </>
     );
@@ -65,7 +57,7 @@ function AssessmentIntro() {
     const removed = isApiError(overview.error, "CONTENT_UNAVAILABLE");
     return (
       <>
-        {backLink}
+        {back}
         {removed ? (
           <EmptyState
             title={COPY.empty.contentRemoved}
@@ -86,7 +78,7 @@ function AssessmentIntro() {
   if (!assessment) {
     return (
       <>
-        {backLink}
+        {back}
         <EmptyState
           title="This assessment has been updated"
           description="It may have a newer version or be under review. Choose it again from the course page."
@@ -102,20 +94,9 @@ function AssessmentIntro() {
 
   return (
     <>
-      {backLink}
+      {back}
       <Intro key={assessment.assessment_version_id} assessment={assessment} courseTitle={overview.data.course.title} />
     </>
-  );
-}
-
-function Rule({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <li className="flex gap-3">
-      <div className="flex min-w-0 flex-col gap-0.5">
-        <p className="font-semibold">{title}</p>
-        <div className="text-ink-muted">{children}</div>
-      </div>
-    </li>
   );
 }
 
@@ -157,48 +138,35 @@ function Intro({ assessment: a, courseTitle }: { assessment: CourseAssessment; c
 
   return (
     <>
-      <PageHeader eyebrow={`${ASSESSMENT_KIND_LABEL[a.kind]} · ${courseTitle}`} title={a.title} />
-
-      <Card>
-        <CardContent className="pt-4 sm:pt-6">
-          {configuring ? <fieldset disabled={start.isPending} className="mb-5 rounded-control border border-line bg-surface-tint p-4">
-            <legend className="px-1 font-semibold">Choose your session</legend>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Field id="attempt-count" label="Number of questions" hint={`Choose 1–${a.question_count}. Questions are randomly selected from this assessment.`} error={validCount ? undefined : `Enter a whole number from 1 to ${a.question_count}.`}>
-                <Input type="number" inputMode="numeric" min={1} max={a.question_count} step={1} value={questionCount} onChange={event => setQuestionCount(event.target.value)} />
-              </Field>
-              <Field id="attempt-minutes" label="Time limit (minutes)" hint={untimed ? "No countdown for this practice session." : "Choose 1–240 minutes. The timer continues if you leave."} error={!untimed && !validTime ? "Enter a whole number from 1 to 240." : undefined}>
-                <Input type="number" inputMode="numeric" min={1} max={240} step={1} disabled={untimed} value={minutes} onChange={event => setMinutes(event.target.value)} />
-              </Field>
-            </div>
-            {a.kind === "practice" ? <label className="mt-3 flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={untimed} onChange={event => setUntimed(event.target.checked)} className="size-4 accent-brand-primary" />Practice without a timer</label> : null}
-          </fieldset> : null}
-          <ul className="flex flex-col gap-4">
-            <Rule title={a.active_attempt_id ? "Saved session" : validCount ? pluralize(count, "question") : "Choose your question count"}>
-              {a.active_attempt_id ? "Resume with the question count and time limit saved when you started." : "Single-choice questions."}
-            </Rule>
-            {!a.active_attempt_id ? <Rule title={timed ? validTime ? formatDuration(duration) : "Choose your time limit" : "Untimed"}>
-              {timed ? COPY.learning.timerRule : "Take as long as you need."}
-            </Rule> : null}
-            <Rule title="Feedback">
-              {a.feedback_mode === "immediate"
-                ? "Immediate feedback after each answer. Your first checked answer is locked."
-                : "Results and explanations appear after you submit."}
-            </Rule>
-            <Rule title="XP">
-              <p>{xpRule(a)}</p>
-              <p>{COPY.learning.capReset}</p>
-            </Rule>
-            {a.lesson_id ? <Rule title="Harder questions">
-              <p>Advanced questions unlock after you master this lesson. Until then a quiz uses the questions already open, so it can be shorter than the full bank.</p>
-            </Rule> : null}
-            <Rule title="Saving">
-              Your answers are saved to the server as you go. Answers that haven&apos;t reached the server are marked “
-              {COPY.learning.unsaved}”.
-            </Rule>
+      <Screen narrow>
+        <section className="group-box">
+          <div className="lesson-head"><h2>{a.title}</h2><p>{ASSESSMENT_KIND_LABEL[a.kind]}, {courseTitle}</p></div>
+          <dl className="stat-strip">
+            <div><dt>questions</dt><dd>{validCount ? count : "?"}</dd></div>
+            <div><dt>time limit</dt><dd>{timed ? validTime ? formatDuration(duration) : "?" : "None"}</dd></div>
+          </dl>
+        </section>
+        {configuring ? <Group title="Choose your session" padded>
+          <fieldset disabled={start.isPending} className="flex flex-col gap-4">
+            <legend className="sr-only">Choose your session</legend>
+            <Field id="attempt-count" label="Number of questions" hint={`Choose 1 to ${a.question_count}. They are picked at random.`} error={validCount ? undefined : `Enter a whole number from 1 to ${a.question_count}.`}>
+              <Input type="number" inputMode="numeric" min={1} max={a.question_count} step={1} value={questionCount} onChange={event => setQuestionCount(event.target.value)} />
+            </Field>
+            {!untimed ? <Field id="attempt-minutes" label="Time limit (minutes)" hint="Choose 1 to 240 minutes. The timer keeps running if you leave." error={!validTime ? "Enter a whole number from 1 to 240." : undefined}>
+              <Input type="number" inputMode="numeric" min={1} max={240} step={1} value={minutes} onChange={event => setMinutes(event.target.value)} />
+            </Field> : null}
+            {a.kind === "practice" ? <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3 font-semibold">No time limit<input type="checkbox" className="check-box" checked={untimed} onChange={event => setUntimed(event.target.checked)} /></label> : null}
+          </fieldset>
+        </Group> : null}
+        <Group title="Good to know" padded>
+          <ul className="plain-points">
+            {a.active_attempt_id ? <li>You already started. You will go back to the same questions and time.</li> : null}
+            {timed && !a.active_attempt_id ? <li>{COPY.learning.timerRule}</li> : null}
+            <li>{a.feedback_mode === "immediate" ? "You see if you are right after each answer. Your first checked answer counts." : "You see your score and the explanations after you submit."}</li>
+            <li>{xpRule(a)} {COPY.learning.capReset}</li>
+            {a.lesson_id ? <li>Harder questions open after you master this lesson, so a quiz can be shorter until then.</li> : null}
+            <li>Your answers save as you go.</li>
           </ul>
-        </CardContent>
-        <CardFooter className="flex-col items-stretch gap-3">
           {activeFromError ? (
             <Alert
               tone="info"
@@ -212,19 +180,15 @@ function Intro({ assessment: a, courseTitle }: { assessment: CourseAssessment; c
           ) : (
             <InlineError error={start.error} />
           )}
+        </Group>
+        <FooterBar>
           {a.active_attempt_id ? (
-            <Button asChild block>
-              <Link href={`/attempts/${a.active_attempt_id}`}>
-                <Play className="size-4" aria-hidden /> Resume attempt
-              </Link>
-            </Button>
+            <Button asChild><Link href={`/attempts/${a.active_attempt_id}`}>Resume</Link></Button>
           ) : (
-            <Button block disabled={!valid} loading={start.isPending && !confirmOpen} onClick={() => (timed ? setConfirmOpen(true) : begin())}>
-              <Play className="size-4" aria-hidden /> Start {ASSESSMENT_KIND_LABEL[a.kind].toLowerCase()}
-            </Button>
+            <Button disabled={!valid} loading={start.isPending && !confirmOpen} onClick={() => (timed ? setConfirmOpen(true) : begin())}>Start</Button>
           )}
-        </CardFooter>
-      </Card>
+        </FooterBar>
+      </Screen>
 
       <ConfirmDialog
         open={confirmOpen}

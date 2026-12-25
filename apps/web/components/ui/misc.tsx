@@ -2,11 +2,11 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const badgeTones = {
-  neutral: "bg-surface-page text-ink-muted border-line",
-  brand: "bg-surface-tint text-brand-primary border-[#cfe3fb]",
-  success: "bg-success-bg text-success border-[#b8e0cc]",
-  warning: "bg-warning-bg text-warning border-[#f0d9a8]",
-  danger: "bg-danger-bg text-danger border-[#f3c4bf]",
+  neutral: "bg-tone-grey text-tone-grey-ink",
+  brand: "bg-surface-tint text-brand-primary",
+  success: "bg-success-bg text-success",
+  warning: "bg-warning-bg text-warning",
+  danger: "bg-danger-bg text-danger",
 } as const;
 
 export function Badge({
@@ -17,7 +17,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-pill border px-2.5 py-1 text-xs font-medium whitespace-nowrap",
+        "inline-flex items-center gap-1 rounded-[4px] px-2 py-0.5 text-xs font-semibold whitespace-nowrap",
         badgeTones[tone],
         className,
       )}
@@ -45,7 +45,7 @@ export function Progress({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={v}
-      className={cn("h-1.5 min-w-0 w-full overflow-hidden rounded-pill bg-surface-tint", className)}
+      className={cn("h-1.5 min-w-0 w-full overflow-hidden rounded-pill bg-track", className)}
     >
       <div
         className={cn(
@@ -61,35 +61,14 @@ export function Progress({
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div aria-hidden className={cn("loading-shape rounded-control bg-[#e3ecf6]", className)} />;
+  return <div aria-hidden className={cn("loading-shape rounded-control bg-line", className)} />;
 }
 
 export function InlineSkeleton({ className }: { className?: string }) {
- return <span aria-hidden className={cn("loading-shape inline-block h-2 w-8 shrink-0 rounded-full bg-[#e3ecf6]", className)} />;
+ return <span aria-hidden className={cn("loading-shape inline-block h-2 w-8 shrink-0 rounded-full bg-line", className)} />;
 }
 
-export function PageHeader({
-  title,
-  description,
-  actions,
-  eyebrow,
-}: {
-  title: React.ReactNode;
-  description?: React.ReactNode;
-  actions?: React.ReactNode;
-  eyebrow?: React.ReactNode;
-}) {
-  return (
-    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div className="flex min-w-0 flex-col gap-1">
-        {eyebrow ? <div className="text-sm font-semibold text-brand-primary">{eyebrow}</div> : null}
-        <h1 className="text-2xl font-bold tracking-[-0.035em] lg:text-[28px]">{title}</h1>
-        {description ? <p className="text-sm leading-relaxed text-ink-muted">{description}</p> : null}
-      </div>
-      {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
-    </div>
-  );
-}
+export { PageHeader } from "./page-header";
 
 export function Stat({ label, value, icon }: { label: string; value: React.ReactNode; icon?: React.ReactNode }) {
   return (

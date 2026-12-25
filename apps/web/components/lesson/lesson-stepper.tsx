@@ -34,9 +34,12 @@ export function LessonStepper({ blocks, lessonId, version }: { blocks: LessonBlo
     return () => document.removeEventListener("scroll",track,true);
   }, [steps,lessonId,version]);
   return <div className="document-reader">
-    <select aria-label="Go to page" value={index} onChange={e => document.getElementById(`reader-page-${e.target.value}`)?.scrollIntoView()}>
-      {steps.map((_,i) => <option key={i} value={i}>Page {i+1} of {steps.length}</option>)}
-    </select>
+    {steps.length > 1 ? <div className="reader-bar">
+      <span className="reader-progress" aria-hidden="true"><span style={{ width: `${((index + 1) / steps.length) * 100}%` }} /></span>
+      <select aria-label="Go to page" value={index} onChange={e => document.getElementById(`reader-page-${e.target.value}`)?.scrollIntoView()}>
+        {steps.map((_,i) => <option key={i} value={i}>Page {i+1} of {steps.length}</option>)}
+      </select>
+    </div> : null}
     {steps.map((step,i) => <section key={i} className="document-sheet" data-reader-page id={`reader-page-${i}`} aria-label={`Page ${i+1}`}>
       <LessonBlocks blocks={step.blocks} source={source} allCheckpoints={allCheckpoints}/>
     </section>)}

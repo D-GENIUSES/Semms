@@ -1,32 +1,27 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { useHomeSummary, useMyLiveBattle } from "@semms/api/react";
-import { InvitationsPanel } from "@/components/battle/invitations-panel";
-import { BattleHistory } from "@/components/battle/battle-history";
+import { COPY } from "@semms/core";
 import { LiveResumeCard } from "@/components/battle/live-resume-card";
-import { BattleRulesCard } from "@/components/battle/rules-card";
+import { BattleRulesList } from "@/components/battle/rules-card";
 import { BattleStartPanel } from "@/components/battle/start-panel";
+import { ScreenBar } from "@/components/shell/screen-bar";
 import { Button } from "@/components/ui/button";
-import { ChevronRight } from "lucide-react";
-import "@/components/battle/battle-lobby.css";
+import { Screen } from "@/components/ui/list";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
 
 export default function BattleLobby() {
   return (
-    <div className="battle-lobby flex flex-col gap-4">
-      <header className="battle-hero">
-        <div className="battle-hero-copy">
-          <Link href="/battles" className="text-sm text-brand-primary">Back to Play</Link><h1>Battle setup</h1>
-          <p>Choose a subject and find your opponent.</p>
-        </div>
-      </header>
+    <Screen narrow>
+      <ScreenBar title="New battle" back="/battles" />
       <Suspense fallback={<LoadingState variant="lobby" label="Loading battles…" />}>
         <Lobby />
       </Suspense>
-    </div>
+    </Screen>
   );
 }
 
@@ -34,48 +29,41 @@ function Lobby() {
   const params = useSearchParams();
   const home = useHomeSummary();
   const live = useMyLiveBattle();
-
-  return (
-    <div className="battle-lobby-content flex flex-col gap-4">
-      {live.data ? <LiveResumeCard live={live.data} /> : null}
-      <div className="battle-setup-grid">
-        <div className="battle-setup-main flex flex-col gap-6">
-          {home.isPending ? (
-            <LoadingState variant="lobby" label="Loading your courses…" lines={2} />
-          ) : home.isError ? (
-            <ErrorState error={home.error} onRetry={() => void home.refetch()} />
-          ) : home.data.enrolled_courses.length === 0 ? (
-            <EmptyState
-              title="Enroll in a course to battle"
-              description="Battles use questions from your enrolled courses."
-              action={
-                <Button asChild>
-                  <Link href="/home">Browse courses</Link>
-                </Button>
-              }
-            />
-          ) : (
-            <BattleStartPanel
-              courses={home.data.enrolled_courses}
-              initialOfferingId={params.get("offering")}
-              initialFriendId={params.get("friend")}
-            />
-          )}
-        </div>
-
-      </div>
-      <section aria-label="Challenges and recent battles" className="battle-community flex min-w-0 flex-col gap-4">
-        <InvitationsPanel />
-        <BattleRulesCard expandOnDesktop={false} />
-        <details className="battle-history-disclosure">
-          <summary>Recent battles <ChevronRight size={16} aria-hidden /></summary>
-          <BattleHistory />
-        </details>
-        <nav aria-label="More battle links" className="battle-secondary-links">
-          <Link href="/leaderboard" className="battle-friends-link">Leaderboard <ChevronRight size={14} aria-hidden /></Link>
-          <Link href="/social" className="battle-friends-link">Manage friends <ChevronRight size={14} aria-hidden /></Link>
-        </nav>
-      </section>
-    </div>
+  const rules = (
+    <section className="group-box">
+      <details className="topic-group">
+        <summary>
+          <span className="row-copy"><span className="row-title">How battles work</span><span className="row-sub">Rules, timing and XP</span></span>
+          <ChevronDown className="topic-chevron" size={20} aria-hidden />
+        </summary>
+        <div className="group-body"><p className="text-ink-muted">{COPY.battle.rewards}</p><BattleRulesList /></div>
+      </details>
+    </section>
   );
+
+  return <>
+    {live.data ? <LiveResumeCard live={live.data} /> : null}
+    {home.isPending ? (
+      <LoadingState variant="lobby" label="Loading your courses…" lines={2} />
+    ) : home.isError ? (
+      <ErrorState error={home.error} onRetry={() => void home.refetch()} />
+    ) : home.data.enrolled_courses.length === 0 ? (
+      <EmptyState
+        title="Enroll in a course to battle"
+        description="Battles use questions from your enrolled courses."
+        action={
+          <Button asChild>
+            <Link href="/home">Browse courses</Link>
+          </Button>
+        }
+      />
+    ) : (
+      <BattleStartPanel
+        courses={home.data.enrolled_courses}
+        initialOfferingId={params.get("offering")}
+        initialFriendId={params.get("friend")}
+        rules={rules}
+      />
+    )}
+  </>;
 }

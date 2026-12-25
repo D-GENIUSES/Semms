@@ -13,7 +13,13 @@
     ],
     "correct": 3,
     "explanation": "Midpoints approximate the unknown positions of observations within each class. Original question on source concepts",
-    "sourceReference": "Statistics study edition practice item Q033; Source: T18-21"
+    "sourceReference": "Statistics study edition practice item Q033; Source: T18-21",
+    "option_explanations": {
+      "0": "The width only tells how wide the class is.",
+      "1": "This is used for medians and ogives.",
+      "2": "The upper limit would make the mean too high.",
+      "3": "Midpoints approximate the unknown positions of observations within each class."
+    }
   },
   {
     "id": "sta111-q034-practice",
@@ -29,7 +35,13 @@
     ],
     "correct": 0,
     "explanation": "Total distance divided by total time leads to a harmonic mean for equal-distance speeds. Original question on source concepts",
-    "sourceReference": "Statistics study edition practice item Q034; Source: T18-21"
+    "sourceReference": "Statistics study edition practice item Q034; Source: T18-21",
+    "option_explanations": {
+      "0": "Total distance divided by total time leads to a harmonic mean for equal-distance speeds.",
+      "1": "The mode is only the most frequent value.",
+      "2": "The arithmetic mean suits speeds over equal times.",
+      "3": "The midrange uses only the two extreme values."
+    }
   },
   {
     "id": "sta111-q035-practice",
@@ -45,7 +57,13 @@
     ],
     "correct": 0,
     "explanation": "The standard ordering holds for positive values, with equality when all are equal. Original question on source concepts",
-    "sourceReference": "Statistics study edition practice item Q035; Source: T18-21"
+    "sourceReference": "Statistics study edition practice item Q035; Source: T18-21",
+    "option_explanations": {
+      "0": "The standard ordering holds for positive values, with equality when all are equal.",
+      "1": "They are not equal in general.",
+      "2": "The arithmetic mean is the largest of the three.",
+      "3": "The harmonic mean is never above the arithmetic mean."
+    }
   },
   {
     "id": "sta111-q036-practice",
@@ -61,7 +79,13 @@
     ],
     "correct": 2,
     "explanation": "A location shift adds the same constant to the mean. Original question on source concepts",
-    "sourceReference": "Statistics study edition practice item Q036; Source: T18-21"
+    "sourceReference": "Statistics study edition practice item Q036; Source: T18-21",
+    "option_explanations": {
+      "0": "Every value is larger, so the mean must change.",
+      "1": "25 comes from 5 × 5, but the mean moves by the constant itself.",
+      "2": "A location shift adds the same constant to the mean.",
+      "3": "Adding a constant does not multiply the mean."
+    }
   },
   {
     "id": "sta111-q037-practice",
@@ -77,7 +101,13 @@
     ],
     "correct": 0,
     "explanation": "Sum=37, count=6; mean=37/6=6.166667. Original numerical application of source method",
-    "sourceReference": "Statistics study edition practice item Q037; Source: T18-19"
+    "sourceReference": "Statistics study edition practice item Q037; Source: T18-19",
+    "option_explanations": {
+      "0": "Sum=37, count=6; mean=37/6=6.166667.",
+      "1": "37 is the sum before dividing by 6.",
+      "2": "This is one less than the correct mean.",
+      "3": "This is one more than the correct mean."
+    }
   },
   {
     "id": "sta111-q038-practice",
@@ -93,7 +123,13 @@
     ],
     "correct": 1,
     "explanation": "Sum=40, count=5; mean=40/5=8.000000. Original numerical application of source method",
-    "sourceReference": "Statistics study edition practice item Q038; Source: T18-19"
+    "sourceReference": "Statistics study edition practice item Q038; Source: T18-19",
+    "option_explanations": {
+      "0": "40 is the sum before dividing by 5.",
+      "1": "Sum=40, count=5; mean=40/5=8.000000.",
+      "2": "This is one more than the correct mean.",
+      "3": "This is one less than the correct mean."
+    }
   },
   {
     "id": "sta111-q039-practice",
@@ -109,7 +145,13 @@
     ],
     "correct": 1,
     "explanation": "Sum=40, count=4; mean=40/4=10.000000. Original numerical application of source method",
-    "sourceReference": "Statistics study edition practice item Q039; Source: T18-19"
+    "sourceReference": "Statistics study edition practice item Q039; Source: T18-19",
+    "option_explanations": {
+      "0": "This is one less than the correct mean.",
+      "1": "Sum=40, count=4; mean=40/4=10.000000.",
+      "2": "40 is the sum before dividing by 4.",
+      "3": "This is one more than the correct mean."
+    }
   },
   {
     "id": "sta111-q040-practice",
@@ -125,7 +167,13 @@
     ],
     "correct": 1,
     "explanation": "Products sum to 83 and frequencies to 24. Mean=83/24=3.458333; the printed numerator 166 is incorrect. Adapted source calculation, independently recomputed",
-    "sourceReference": "Statistics study edition practice item Q040; Source: T18-19"
+    "sourceReference": "Statistics study edition practice item Q040; Source: T18-19",
+    "option_explanations": {
+      "0": "This is twice the mean. It comes from using 166 instead of 83.",
+      "1": "Products sum to 83 and frequencies to 24. Mean=83/24=3.458333; the printed numerator 166 is incorrect.",
+      "2": "This is 24 ÷ 83, the division upside down.",
+      "3": "This is 83 ÷ 9, but you must divide by the 24 observations."
+    }
   },
   {
     "id": "sta111-q041-practice",
@@ -141,7 +189,13 @@
     ],
     "correct": 2,
     "explanation": "Total-distance/total-time gives H=2/(1/30+1/60)=40.000000. Original numerical application of source method",
-    "sourceReference": "Statistics study edition practice item Q041; Source: T20"
+    "sourceReference": "Statistics study edition practice item Q041; Source: T20",
+    "option_explanations": {
+      "0": "90 is the sum of the two speeds.",
+      "1": "45 is the arithmetic mean. More time is spent at the slower speed.",
+      "2": "Total-distance/total-time gives H=2/(1/30+1/60)=40.000000.",
+      "3": "42.4264 is the geometric mean."
+    }
   },
   {
     "id": "sta111-q042-practice",
@@ -157,7 +211,13 @@
     ],
     "correct": 2,
     "explanation": "Total-distance/total-time gives H=2/(1/40+1/80)=53.333333. Original numerical application of source method",
-    "sourceReference": "Statistics study edition practice item Q042; Source: T20"
+    "sourceReference": "Statistics study edition practice item Q042; Source: T20",
+    "option_explanations": {
+      "0": "60 is the arithmetic mean. More time is spent at the slower speed.",
+      "1": "120 is the sum of the two speeds.",
+      "2": "Total-distance/total-time gives H=2/(1/40+1/80)=53.333333.",
+      "3": "56.5685 is the geometric mean."
+    }
   },
   {
     "id": "bio101-ch1-7-20261101-001-learning",
@@ -173,7 +233,13 @@
     ],
     "correct": 1,
     "explanation": "The notes define biology as the scientific study of life, from cells to ecosystems.",
-    "sourceReference": "BIO CH.1-7.pdf, book pp. 1–2"
+    "sourceReference": "BIO CH.1-7.pdf, book pp. 1–2",
+    "option_explanations": {
+      "0": "Rocks and minerals are studied in geology.",
+      "1": "The notes define biology as the scientific study of life, from cells to ecosystems.",
+      "2": "Disease is only one part of biology.",
+      "3": "Weather is studied in meteorology."
+    }
   },
   {
     "id": "bio101-ch1-7-20261101-002-learning",
@@ -189,7 +255,13 @@
     ],
     "correct": 2,
     "explanation": "Aristotle made an early classification of animals from what he could observe.",
-    "sourceReference": "BIO CH.1-7.pdf, book pp. 1"
+    "sourceReference": "BIO CH.1-7.pdf, book pp. 1",
+    "option_explanations": {
+      "0": "Linnaeus worked in Sweden in the 1700s.",
+      "1": "Darwin worked in England in the 1800s.",
+      "2": "Aristotle made an early classification of animals from what he could observe.",
+      "3": "Harvey studied blood in the 1600s."
+    }
   },
   {
     "id": "bio101-ch1-7-20261101-003-learning",
@@ -205,7 +277,13 @@
     ],
     "correct": 1,
     "explanation": "Harvey showed that blood circulates through the body.",
-    "sourceReference": "BIO CH.1-7.pdf, book pp. 1"
+    "sourceReference": "BIO CH.1-7.pdf, book pp. 1",
+    "option_explanations": {
+      "0": "Robert Hooke named cells.",
+      "1": "Harvey showed that blood circulates through the body.",
+      "2": "Watson and Crick described the structure of DNA.",
+      "3": "Darwin explained natural selection."
+    }
   },
   {
     "id": "bio101-ch1-7-20261101-004-learning",
@@ -221,7 +299,13 @@
     ],
     "correct": 1,
     "explanation": "Linnaeus built the naming method used in modern classification.",
-    "sourceReference": "BIO CH.1-7.pdf, book pp. 1"
+    "sourceReference": "BIO CH.1-7.pdf, book pp. 1",
+    "option_explanations": {
+      "0": "Aristotle grouped animals but did not make this naming system.",
+      "1": "Linnaeus built the naming method used in modern classification.",
+      "2": "Ibn Sina is known for medicine.",
+      "3": "Vesalius is known for human anatomy."
+    }
   },
   {
     "id": "bio101-ch1-7-20261101-005-learning",
@@ -237,7 +321,13 @@
     ],
     "correct": 1,
     "explanation": "Darwin explained how species change by natural selection.",
-    "sourceReference": "BIO CH.1-7.pdf, book pp. 1"
+    "sourceReference": "BIO CH.1-7.pdf, book pp. 1",
+    "option_explanations": {
+      "0": "The microscope was made long before Darwin.",
+      "1": "Darwin explained how species change by natural selection.",
+      "2": "The cell wall was described by people who used early microscopes.",
+      "3": "Darwin did not study anaerobic respiration."
+    }
   },
   {
     "id": "bio101-ch1-7-20261101-006-learning",
@@ -253,7 +343,13 @@
     ],
     "correct": 1,
     "explanation": "They described the structure of DNA, a 20th-century landmark.",
-    "sourceReference": "BIO CH.1-7.pdf, book pp. 1"
+    "sourceReference": "BIO CH.1-7.pdf, book pp. 1",
+    "option_explanations": {
+      "0": "William Harvey described the circulation of blood.",
+      "1": "Watson and Crick described the double helix structure of DNA in 1953.",
+      "2": "Plant meristems are growing regions, not linked to Watson and Crick.",
+      "3": "Fungi were made a separate kingdom by Whittaker."
+    }
   },
   {
     "id": "bio101-ch1-7-20261101-007-learning",
@@ -269,7 +365,13 @@
     ],
     "correct": 2,
     "explanation": "Botany is the plant branch of biology; zoology is animals.",
-    "sourceReference": "BIO CH.1-7.pdf, book pp. 2"
+    "sourceReference": "BIO CH.1-7.pdf, book pp. 2",
+    "option_explanations": {
+      "0": "Animals are studied in zoology.",
+      "1": "Fossils are studied in palaeontology.",
+      "2": "Botany is the plant branch of biology; zoology is animals.",
+      "3": "The immune system is studied in immunology."
+    }
   },
   {
     "id": "bio101-ch1-7-20261101-008-learning",
@@ -285,7 +387,13 @@
     ],
     "correct": 1,
     "explanation": "Zoology covers the animal kingdom.",
-    "sourceReference": "BIO CH.1-7.pdf, book pp. 2"
+    "sourceReference": "BIO CH.1-7.pdf, book pp. 2",
+    "option_explanations": {
+      "0": "Plants are studied in botany.",
+      "1": "Zoology covers the animal kingdom.",
+      "2": "Rocks are studied in geology.",
+      "3": "Weather is studied in meteorology."
+    }
   },
   {
     "id": "bio101-ch1-7-20261101-009-learning",
@@ -301,7 +409,13 @@
     ],
     "correct": 1,
     "explanation": "Ecology examines organisms with each other and their surroundings.",
-    "sourceReference": "BIO CH.1-7.pdf, book pp. 2–3"
+    "sourceReference": "BIO CH.1-7.pdf, book pp. 2–3",
+    "option_explanations": {
+      "0": "Anatomy studies the structure of the body.",
+      "1": "Ecology examines organisms with each other and their surroundings.",
+      "2": "Palaeontology studies fossils.",
+      "3": "Immunology studies how the body fights disease."
+    }
   },
   {
     "id": "bio101-ch1-7-20261101-010-learning",
@@ -317,6 +431,12 @@
     ],
     "correct": 1,
     "explanation": "Genetics studies heredity through genes, DNA, and chromosomes.",
-    "sourceReference": "BIO CH.1-7.pdf, book pp. 3"
+    "sourceReference": "BIO CH.1-7.pdf, book pp. 3",
+    "option_explanations": {
+      "0": "Ocean animals are studied in marine biology.",
+      "1": "Genetics studies genes and how traits pass from parents to offspring.",
+      "2": "Rock layers are studied in geology.",
+      "3": "Star positions belong to astronomy."
+    }
   }
 ]

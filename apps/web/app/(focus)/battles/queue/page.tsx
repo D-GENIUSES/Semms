@@ -1,13 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { type ReactNode, Suspense, useEffect, useRef, useState } from "react";
 import { useHomeSummary, useJoinQueue, useLeaveQueue, useMyLiveBattle } from "@semms/api/react";
 import { BattleActionError } from "@/components/battle/action-error";
 import { NoOpponent, QueueWaiting } from "@/components/battle/queue-view";
-import { Button } from "@/components/ui/button";
-import { PageHeader } from "@/components/ui/misc";
+import { FocusBar } from "@/components/shell/focus-shell";
 import { ErrorState, InlineError, LoadingState, Spinner } from "@/components/ui/states";
 import { useAnalytics } from "@/lib/analytics";
 
@@ -74,12 +72,7 @@ function Queue() {
     });
   };
 
-  const noOpponent = (
-    <div className="flex flex-col gap-3">
-      <NoOpponent onRetry={tryAgain} retrying={join.isPending} canRetry={Boolean(retryOffering)} />
-      <BattleActionError error={join.error} />
-    </div>
-  );
+  const noOpponent = <NoOpponent onRetry={tryAgain} retrying={join.isPending} canRetry={Boolean(retryOffering)}><BattleActionError error={join.error} /></NoOpponent>;
 
   let body: ReactNode;
   if (live.isPending || (!live.isFetchedAfterMount && !queue && !battleId)) {
@@ -88,13 +81,11 @@ function Queue() {
     body = <ErrorState error={live.error} onRetry={() => void live.refetch()} />;
   } else if (battleId) {
     body = (
-      <div className="flex justify-center py-10">
-        <Spinner label="Opponent found! Opening your battle…" />
-      </div>
+      <Spinner label="Opponent found! Opening your battle…" />
     );
   } else if (queue) {
     body = (
-      <div className="flex flex-col gap-3">
+      <>
         <QueueWaiting
           key={queue.queue_id}
           queue={queue}
@@ -104,24 +95,14 @@ function Queue() {
           noOpponent={noOpponent}
         />
         <InlineError error={leave.error} />
-      </div>
+      </>
     );
   } else {
     body = noOpponent;
   }
 
-  return (
-    <div className="flex flex-col gap-6">
-      <PageHeader
-        eyebrow="Battle queue"
-        title="Find an opponent"
-        actions={
-          <Button asChild variant="ghost" size="sm" className="min-h-11">
-            <Link href="/battles">Back to battles</Link>
-          </Button>
-        }
-      />
-      {body}
-    </div>
-  );
+  return <>
+    <FocusBar title={course ? `${course.code} battle` : "Battle"} closeHref="/battles" closeLabel="Back to Play" />
+    {body}
+  </>;
 }

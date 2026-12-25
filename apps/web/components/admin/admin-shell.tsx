@@ -12,10 +12,10 @@ import {
   GraduationCap,
   LayoutDashboard,
   Menu,
+  MessagesSquare,
   ChevronRight,
   Megaphone,
   ScrollText,
-  ShieldCheck,
   Swords,
   UserPlus,
 } from "lucide-react";
@@ -36,7 +36,8 @@ import {
 import "./admin.css";
 import { AccountPhotoLink } from "@/components/profile/account-photo-link";
 import { Logo } from "@/components/logo";
-import { Badge } from "@/components/ui/misc";
+import { ThemePicker } from "@/components/theme";
+import { useFeedToDo } from "@/lib/feed";
 import { cn } from "@/lib/utils";
 
 type AdminNavItem = {
@@ -60,7 +61,7 @@ export const adminNavGroups: readonly {
       { href: "/admin/courses", label: "Courses", icon: BookOpen },
       { href: "/admin/past-questions", label: "Past Questions Bank", icon: ScrollText },
       { href: "/admin/review", label: "Review queue", icon: ClipboardCheck },
-      { href: "/admin/import", label: "Imports", icon: FileUp },
+      { href: "/admin/import", label: "Uploads", icon: FileUp },
       {
         href: "/admin/publish-readiness",
         label: "Quality checks",
@@ -103,6 +104,7 @@ export const adminNavGroups: readonly {
   {
     label: "Community",
     items: [
+      { href: "/admin/feed", label: "Student feed", icon: MessagesSquare },
       { href: "/admin/reports", label: "Reports", icon: Flag },
       { href: "/admin/announcements", label: "Announcements", icon: Megaphone },
       { href: "/admin/gaps", label: "Topic gaps", icon: ListChecks },
@@ -130,34 +132,19 @@ function isAdminActive(pathname: string, href: string) {
 
 function Brand() {
   return (
-    <span className="inline-flex min-w-0 items-center gap-2">
-      <Link
-        href="/admin"
-        aria-label="Semms admin overview"
-        className="shrink-0"
-      >
-        <Logo className="!h-7" />
-      </Link>
-      <Badge
-        tone="brand"
-        className="hidden px-2 py-0.5 text-[10px] sm:inline-flex"
-      >
-        <ShieldCheck className="size-3" aria-hidden />
-        Admin
-      </Badge>
-    </span>
+    <Link href="/admin" aria-label="Senns admin overview" className="shrink-0">
+      <Logo className="h-9" />
+    </Link>
   );
 }
 
-const navLinkClass = (active: boolean) =>
-  cn(
-    "flex min-h-9 items-center gap-2.5 rounded-control px-2.5 text-[13px] font-semibold leading-tight transition-colors",
-    active
-      ? "bg-surface-tint text-brand-primary"
-      : "text-ink-muted hover:bg-surface-page hover:text-ink",
-  );
+const navLinkClass = (active: boolean) => cn("sidebar-link", active && "is-active");
 
-const serverCheckNote = "Semms administration";
+/** Student feed posts nobody has dealt with yet. */
+function ToDoCount({ count, className }: { count: number; className?: string }) {
+  if (!count) return null;
+  return <span className={cn("admin-count", className)}>{count > 99 ? "99+" : count}<span className="sr-only"> student feed {count === 1 ? "post" : "posts"} to check</span></span>;
+}
 
 export function AdminShell({
   children,
@@ -169,19 +156,18 @@ export function AdminShell({
   const actualPathname = usePathname();
   const pathname = previewPathname ?? actualPathname;
   const [menuOpen, setMenuOpen] = useState(false);
-  const currentPage =
-    flatAdminNav.find((item) => isAdminActive(pathname, item.href))?.label ??
-    "Admin";
+  const toDo = useFeedToDo();
 
   return (
     <div className="admin-workspace min-h-dvh bg-surface-page">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[220px] flex-col border-r border-line bg-surface-card lg:flex">
-        <div className="flex h-14 shrink-0 items-center border-b border-line px-4">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[232px] flex-col border-r border-line bg-surface-card lg:flex">
+        <div className="shrink-0 px-5 pt-4">
           <Brand />
+          <p className="mt-1.5 text-ink-muted">Admin</p>
         </div>
         <nav
           aria-label="Admin"
-          className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-2 py-3"
+          className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-3"
         >
           {adminNavGroups.map((group) => (
             <details
@@ -189,18 +175,13 @@ export function AdminShell({
               open={
                 group.items.some((item) =>
                   isAdminActive(pathname, item.href),
-                ) ||
-                (group.label === "Content" &&
-                  [
-                    "/admin/materials",
-                    "/admin/content-sync",
-                    "/admin/reteach",
-                  ].includes(pathname))
+                )
               }
               className="admin-nav-group"
             >
               <summary>
                 {group.label}
+                {group.label === "Community" ? <ToDoCount count={toDo} className="admin-count-group" /> : null}
                 <ChevronRight size={13} aria-hidden />
               </summary>
               <ul className="flex flex-col gap-0.5">
@@ -213,8 +194,9 @@ export function AdminShell({
                         aria-current={active ? "page" : undefined}
                         className={navLinkClass(active)}
                       >
-                        <Icon className="size-4 shrink-0" aria-hidden />
+                        <Icon width={20} height={20} strokeWidth={1.8} aria-hidden />
                         <span className="truncate">{label}</span>
+                        {href === "/admin/feed" ? <ToDoCount count={toDo} className="ml-auto" /> : null}
                       </Link>
                     </li>
                   );
@@ -233,31 +215,20 @@ export function AdminShell({
           </div>
           <Link
             href="/change-password"
-            className="px-2.5 py-1.5 text-xs font-semibold text-brand-primary hover:underline"
+            className="px-3 py-1.5 text-sm font-semibold text-brand-primary hover:underline"
           >
             Change password
           </Link>
-          <p className="px-2.5 text-[11px] leading-snug text-ink-muted">
-            {serverCheckNote}
-          </p>
+          <ThemePicker className="mt-1" />
         </div>
       </aside>
 
-      <header className="sticky top-0 z-30 border-b border-line bg-surface-card/95 backdrop-blur lg:ml-[220px]">
+      <header className="sticky top-0 z-30 border-b border-line bg-surface-card lg:hidden">
         <div className="mx-auto flex min-h-16 max-w-content items-center justify-between gap-3 px-4 py-2 md:px-5 lg:px-6">
           <div className="lg:hidden">
             <Brand />
           </div>
-          <div className="hidden items-center gap-2 text-xs text-ink-muted lg:flex">
-            <ShieldCheck className="size-4 text-brand-primary" aria-hidden />
-            <span>Administration</span>
-            <ChevronRight className="size-3" aria-hidden />
-            <span className="font-semibold text-ink">{currentPage}</span>
-          </div>
           <div className="flex min-w-0 items-center gap-2">
-            <span className="hidden text-xs text-ink-muted sm:block">
-              Semms workspace
-            </span>
             <AccountPhotoLink />
             <button
               type="button"
@@ -281,7 +252,7 @@ export function AdminShell({
           <nav aria-label="All admin pages" className="grid gap-4">
             {adminNavGroups.map((group) => (
               <section key={group.label}>
-                <h2 className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-ink-muted">
+                <h2 className="mb-1.5 text-xs font-bold text-ink-muted">
                   {group.label}
                 </h2>
                 <ul className="grid grid-cols-2 gap-1.5">
@@ -294,7 +265,7 @@ export function AdminShell({
                           isAdminActive(pathname, href) ? "page" : undefined
                         }
                         className={cn(
-                          "flex min-h-11 items-center gap-2 rounded-control border px-2.5 py-2 text-xs font-semibold",
+                          "flex min-h-11 items-center gap-2 rounded-control border px-2.5 py-2 text-sm font-semibold",
                           isAdminActive(pathname, href)
                             ? "border-brand-primary/20 bg-surface-tint text-brand-primary"
                             : "border-line text-ink",
@@ -302,6 +273,7 @@ export function AdminShell({
                       >
                         <Icon className="size-4 shrink-0" aria-hidden />
                         <span className="min-w-0 break-words">{label}</span>
+                        {href === "/admin/feed" ? <ToDoCount count={toDo} className="ml-auto" /> : null}
                       </Link>
                     </li>
                   ))}
@@ -309,6 +281,10 @@ export function AdminShell({
               </section>
             ))}
           </nav>
+          <div className="border-t border-line pt-3">
+            <p className="mb-2 text-sm font-semibold">Appearance</p>
+            <ThemePicker />
+          </div>
           <Link
             href="/home"
             onClick={() => setMenuOpen(false)}
@@ -321,7 +297,7 @@ export function AdminShell({
       </Dialog>
       <nav
         aria-label="Admin shortcuts"
-        className="admin-mobile-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-line bg-surface-card/95 px-2 pt-1 backdrop-blur lg:hidden"
+        className="admin-mobile-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-line bg-surface-card px-2 pt-1 lg:hidden"
       >
         {mobileShortcuts.map(({ href, label, icon: Icon }) => (
           <Link
@@ -329,7 +305,7 @@ export function AdminShell({
             href={href}
             aria-current={isAdminActive(pathname, href) ? "page" : undefined}
             className={cn(
-              "flex min-h-14 flex-col items-center justify-center gap-1 rounded-control text-[10px] font-semibold",
+              "flex min-h-14 flex-col items-center justify-center gap-1 rounded-control text-xs font-semibold",
               isAdminActive(pathname, href)
                 ? "bg-surface-tint text-brand-primary"
                 : "text-ink-muted",
@@ -341,12 +317,15 @@ export function AdminShell({
         ))}
         <button
           type="button"
-          aria-label="More admin pages"
+          aria-label={toDo ? `More admin pages, ${toDo} student feed ${toDo === 1 ? "post" : "posts"} to check` : "More admin pages"}
           aria-haspopup="dialog"
           onClick={() => setMenuOpen(true)}
-          className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-control text-[10px] font-semibold text-ink-muted"
+          className="flex min-h-14 flex-col items-center justify-center gap-1 rounded-control text-xs font-semibold text-ink-muted"
         >
-          <Menu className="size-5" aria-hidden />
+          <span className="relative">
+            <Menu className="size-5" aria-hidden />
+            <ToDoCount count={toDo} className="absolute -top-1.5 left-3.5" />
+          </span>
           More
         </button>
       </nav>
@@ -354,14 +333,11 @@ export function AdminShell({
       <main
         id="main"
         tabIndex={-1}
-        className="min-w-0 pb-24 lg:pb-8 lg:pl-[220px]"
+        className="min-w-0 pb-24 lg:pb-8 lg:pl-[232px]"
       >
         <div className="mx-auto w-full max-w-content px-3 py-4 md:px-5 lg:px-6 lg:py-6">
           {children}
         </div>
-        <p className="mx-auto max-w-content px-3 pb-4 text-[11px] text-ink-muted lg:hidden">
-          {serverCheckNote}
-        </p>
       </main>
     </div>
   );

@@ -2,15 +2,15 @@ const app = "https://scholau.com";
 
 const messages = {
   academic: {
-    subject: "Finish setting up your Semms study profile",
+    subject: "Finish setting up your Senns study profile",
     title: "Your study profile is waiting",
     body: "Hello, we noticed you signed up earlier but haven't finished adding your academic details. Add your university, faculty, department and current semester so we can help you find relevant courses. Sign in to continue where you left off.",
     path: "/onboarding",
   },
   notifications: {
-    subject: "Stay up to date with Semms",
+    subject: "Stay up to date with Senns",
     title: "Get reminders from your courses",
-    body: "Want a reminder when it’s time to study? Turn on notifications in Semms to get study reminders and course updates.",
+    body: "Want a reminder when it’s time to study? Turn on notifications in Senns to get study reminders and course updates.",
     path: "/notification-settings",
   },
   streak: {
@@ -33,9 +33,9 @@ async function matchesSecret(value: string, expected: string) {
 
 function unsubscribePage(token: string, confirmed = false) {
   const content = confirmed
-    ? "<p>You’re unsubscribed from Semms study reminders.</p>"
-    : `<p>Stop receiving Semms study, academic profile and notification setup reminders.</p><form method="post" action="?unsubscribe=${token}"><button type="submit">Unsubscribe</button></form>`;
-  return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Semms email preferences</title><main style="max-width:32rem;margin:4rem auto;padding:1rem;font:16px system-ui;color:#172b49"><h1>Semms email preferences</h1>${content}</main></html>`, {
+    ? "<p>You’re unsubscribed from Senns study reminders.</p>"
+    : `<p>Stop receiving Senns study, academic profile and notification setup reminders.</p><form method="post" action="?unsubscribe=${token}"><button type="submit">Unsubscribe</button></form>`;
+  return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Senns email preferences</title><main style="max-width:32rem;margin:4rem auto;padding:1rem;font:16px system-ui;color:#172b49"><h1>Senns email preferences</h1>${content}</main></html>`, {
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" },
   });
 }
@@ -55,8 +55,8 @@ async function sendEmail(job: Job, apiKey: string, sender: string, unsubscribe: 
         from: sender,
         to: [job.email],
         subject,
-        text: `${title}\n\n${body}\n\nOpen Semms: ${destination}\n\nUnsubscribe from reminders: ${unsubscribe}`,
-        html: `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><body style="margin:0;background:#f3f7fc;color:#172b49;font-family:Arial,sans-serif"><main style="max-width:480px;margin:32px auto;padding:28px;background:#fff;border-radius:16px"><p style="color:#0866e8;font-size:16px;font-weight:700">Semms</p><h1 style="font-size:24px;line-height:1.2">${title}</h1><p style="font-size:16px;line-height:1.6">${body}</p><p style="margin:24px 0"><a href="${destination}" style="display:inline-block;background:#0866e8;color:#fff;border-radius:8px;padding:12px 18px;text-decoration:none;font-weight:700">Open Semms</a></p><p style="margin-top:28px;font-size:13px;color:#536983"><a href="${unsubscribe}" style="color:#536983">Unsubscribe from reminders</a></p></main></body></html>`,
+        text: `${title}\n\n${body}\n\nOpen Senns: ${destination}\n\nUnsubscribe from reminders: ${unsubscribe}`,
+        html: `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><body style="margin:0;background:#f3f7fc;color:#172b49;font-family:Arial,sans-serif"><main style="max-width:480px;margin:32px auto;padding:28px;background:#fff;border-radius:16px"><p style="color:#0866e8;font-size:16px;font-weight:700">Senns</p><h1 style="font-size:24px;line-height:1.2">${title}</h1><p style="font-size:16px;line-height:1.6">${body}</p><p style="margin:24px 0"><a href="${destination}" style="display:inline-block;background:#0866e8;color:#fff;border-radius:8px;padding:12px 18px;text-decoration:none;font-weight:700">Open Senns</a></p><p style="margin-top:28px;font-size:13px;color:#536983"><a href="${unsubscribe}" style="color:#536983">Unsubscribe from reminders</a></p></main></body></html>`,
         headers: { "List-Unsubscribe": `<${unsubscribe}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
       }),
       signal: AbortSignal.timeout(8000),
@@ -107,7 +107,7 @@ Deno.serve(async (request) => {
     }
 
     const apiKey = Deno.env.get("RESEND_API_KEY");
-    const sender = Deno.env.get("WELCOME_EMAIL_FROM")?.replace(/^scholau(?=\s*<)/i, "Semms") || "Semms <welcome@scholau.com>";
+    const sender = Deno.env.get("WELCOME_EMAIL_FROM")?.replace(/^(?:scholau|semms)(?=\s*<)/i, "Senns") || "Senns <welcome@scholau.com>";
     if (!apiKey) return new Response("Email provider configuration missing", { status: 503 });
 
     const jobs = await rpc<Job[]>("claim_engagement_emails_v1");

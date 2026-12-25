@@ -11,7 +11,7 @@ const images = JSON.parse(data.slice(data.indexOf("[")).replace(/;\s*$/, ""));
   const size = Math.round(Math.min(width, height) * 0.34);
   const nested = logo.replace('<svg ', `<svg x="${(width-size)/2}" y="${(height-size)/2}" `)
     .replace('width="512" height="512"', `width="${size}" height="${size}"`);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#0866e8"/>${nested}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#ffffff"/>${nested}</svg>`;
   await sharp(Buffer.from(svg)).png().toFile(path.join(root,"public",entry.url));
  }
  console.log(`Generated ${images.length} blue startup images.`);

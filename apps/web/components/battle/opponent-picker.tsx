@@ -2,7 +2,6 @@
 
 import type { FriendPerson } from "@semms/api";
 import { OnlineAvatar } from "@/components/ui/online-avatar";
-import { cn } from "@/lib/utils";
 
 export function opponentBattleBusyLabel(busy: FriendPerson["battle_busy"]): string | null {
   if (busy === "battle") return "In a battle";
@@ -28,28 +27,15 @@ export function OpponentPickerOption({
       type="button"
       disabled={disabled || unavailable}
       aria-pressed={selected}
-      aria-disabled={unavailable || undefined}
-      className={cn("battle-opponent-option", unavailable && "battle-opponent-option-unavailable")}
-      onClick={() => {
-        if (!unavailable) onChoose();
-      }}
+      className="row"
+      onClick={onChoose}
     >
-      <span className="flex min-w-0 items-center gap-2.5">
-        <OnlineAvatar name={person.display_name} path={person.avatar_path} size={32} online={person.online} />
-        <span className="min-w-0 text-left">
-          <strong className="block break-words">{person.display_name}</strong>
-          <small className="block truncate text-ink-muted">@{person.username}</small>
-          <span className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-            <span className={person.online ? "text-success" : "text-ink-muted"}>
-              {person.online ? "Online" : "Offline"}
-            </span>
-            {busyLabel ? <span className="text-warning">{busyLabel}</span> : null}
-          </span>
-        </span>
+      <OnlineAvatar name={person.display_name} path={person.avatar_path} size={40} online={person.online} />
+      <span className="row-copy">
+        <span className="row-title">{person.display_name}</span>
+        <span className="row-sub">{busyLabel ?? (person.online ? "Online now" : `@${person.username}`)}</span>
       </span>
-      <span className="battle-opponent-action shrink-0 text-xs font-semibold">
-        {unavailable ? "Unavailable" : selected ? "Selected" : "Choose"}
-      </span>
+      <span className={unavailable ? "row-value" : "row-value row-value-strong"}>{unavailable ? "Busy" : selected ? "Chosen" : "Choose"}</span>
     </button>
   );
 }

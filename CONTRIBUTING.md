@@ -1,4 +1,4 @@
-# Contributing to SEMMS
+# Contributing to SENNS
 
 ## Preparation
 

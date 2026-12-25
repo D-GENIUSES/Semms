@@ -6,25 +6,25 @@ import { Award, BookOpen, Check, GraduationCap, Layers, Star, Target } from "luc
 import { useStartTopicReview, useXpProgress } from "@semms/api/react";
 import { formatDateTime, formatXpDelta, XP_BADGES, xpProgress } from "@semms/core";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Group } from "@/components/ui/list";
 import { Progress } from "@/components/ui/misc";
 import { ErrorState, InlineError, LoadingState } from "@/components/ui/states";
 
 const badgeArtwork = {
-  first_steps: { icon: BookOpen, ribbon: "#344e68" },
+  first_steps: { icon: BookOpen, ribbon: "#3a4149" },
   topic_mastered: { icon: Target, ribbon: "#3e6255" },
   perfect_practice: { icon: Star, ribbon: "#854439" },
-  first_quiz: { icon: BookOpen, ribbon: "#4f6a86" },
+  first_quiz: { icon: BookOpen, ribbon: "#5b6168" },
   quiz_ace: { icon: Target, ribbon: "#427066" },
-  exam_ready: { icon: GraduationCap, ribbon: "#344e68" },
-  first_mock: { icon: GraduationCap, ribbon: "#62536e" },
+  exam_ready: { icon: GraduationCap, ribbon: "#3a4149" },
+  first_mock: { icon: GraduationCap, ribbon: "#5b6168" },
   perfect_mock: { icon: Award, ribbon: "#854439" },
-  long_term_recall: { icon: Layers, ribbon: "#62536e" },
+  long_term_recall: { icon: Layers, ribbon: "#5b6168" },
 };
 
 export function AchievementMedal({ code, earned }: { code: string; earned: boolean }) {
   const id = useId();
-  const artwork = badgeArtwork[code as keyof typeof badgeArtwork] ?? { icon: Award, ribbon: "#344e68" };
+  const artwork = badgeArtwork[code as keyof typeof badgeArtwork] ?? { icon: Award, ribbon: "#3a4149" };
   const Icon = artwork.icon;
   return <svg viewBox="0 0 100 116" className="h-[100px] w-[86px] shrink-0" aria-hidden="true">
     <defs>
@@ -33,7 +33,7 @@ export function AchievementMedal({ code, earned }: { code: string; earned: boole
     </defs>
     <path d="M27 68 20 110 39 102 49 114 53 73M47 73 53 114 63 102 82 110 73 68" fill={earned ? artwork.ribbon : "#a5aaa9"} />
     <path d="m30 79-5 24 8-4 5-24m27 4 5 24-8-4-5-24" fill="none" stroke="#fff" strokeOpacity=".22" strokeWidth="2" />
-    <ellipse cx="50" cy="51" rx="42" ry="43" fill="#192b3c" opacity=".08" />
+    <ellipse cx="50" cy="51" rx="42" ry="43" fill="#17191c" opacity=".08" />
     <circle cx="50" cy="48" r="42" fill={`url(#${id}-metal)`} stroke={earned ? "#ae8947" : "#b5b7b1"} />
     <circle cx="50" cy="48" r="38" fill="none" stroke={earned ? "#fff5d7" : "#f6f5f1"} strokeWidth="1.2" />
     <circle cx="50" cy="48" r="34" fill={`url(#${id}-face)`} stroke={earned ? "#b08a45" : "#b8b9b2"} strokeWidth=".8" />
@@ -67,7 +67,7 @@ export function AchievementBadges({ badges }: { badges: { code: string }[] }) {
         return <li key={code} className={`flex min-w-0 items-center gap-3 rounded-xl border px-3 py-4 ${earned ? "border-[#d8c9a9] bg-[#fcfaf5]" : "border-[#e5e6e2] bg-[#fafaf8]"}`}>
           <AchievementMedal code={code} earned={earned} />
           <div className="min-w-0">
-            <span className={`inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.1em] ${earned ? "text-[#52644f]" : "text-ink-muted"}`}>{earned ? <Check className="size-3" aria-hidden="true" /> : null}{earned ? "Earned" : "Not yet earned"}</span>
+            <span className={`inline-flex items-center gap-1 text-xs font-semibold ${earned ? "text-[#52644f]" : "text-ink-muted"}`}>{earned ? <Check className="size-3" aria-hidden="true" /> : null}{earned ? "Earned" : "Not yet earned"}</span>
             <h4 className="mt-1 text-sm font-semibold leading-snug text-ink">{badge.title}</h4>
             <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">{badge.description}</p>
           </div>
@@ -93,8 +93,7 @@ export function XpProgressCard({ compact = false }: { compact?: boolean }) {
   if (query.isPending) return <LoadingState variant="progress" label="Loading learning progress…" />;
   if (query.isError) return <ErrorState error={query.error} onRetry={() => void query.refetch()} />;
   const data = query.data;
-  return <Card><CardHeader><CardTitle>Progress</CardTitle></CardHeader>
-    <CardContent className="flex flex-col gap-5">
+  return <Group title="Progress" padded><div className="flex flex-col gap-5">
       <XpLevel total={data.xp_total} />
       {compact ? null : <>
         <AchievementBadges badges={data.badges} />
@@ -114,6 +113,5 @@ export function XpProgressCard({ compact = false }: { compact?: boolean }) {
           {data.history.map((h) => <div key={h.id}><p>{formatXpDelta(h.amount)} · {h.activity}</p><p className="text-sm text-ink-muted">{h.reason} · {formatDateTime(h.date)}</p></div>)}
         </section>
       </>}
-    </CardContent>
-  </Card>;
+  </div></Group>;
 }

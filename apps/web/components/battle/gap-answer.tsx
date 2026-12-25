@@ -65,7 +65,7 @@ export function BattleGapAnswer({
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="whitespace-pre-wrap text-center text-lg font-bold leading-snug"><MathText text={question.prompt} /></p>
+      <p className="question-prompt"><MathText text={question.prompt} /></p>
       <Field id="battle-gap-answer" label="Your answer">
         <Textarea
           id="battle-gap-answer"

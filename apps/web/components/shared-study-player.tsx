@@ -7,6 +7,8 @@ import { MathText } from "@/components/math/math-text";
 import { PracticeCorrection } from "@/components/attempt/practice-correction";
 import { QuestionActions } from "@/components/question-actions";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { FooterBar } from "@/components/ui/list";
 import type { SharedStudyFeedback, SharedStudyQuestion, StudyLink } from "@/lib/shared-study";
 
 export function SharedStudyPlayer({
@@ -49,16 +51,16 @@ export function SharedStudyPlayer({
     }
   }
 
-  const prompt = <span className="whitespace-pre-line break-words text-lg font-semibold"><MathText text={question.prompt} /></span>;
+  const prompt = <span className="question-prompt whitespace-pre-line break-words"><MathText text={question.prompt} /></span>;
   const disabled = pending || unavailable || Boolean(feedback);
 
   return (
-    <section className="rounded-card border border-line bg-surface-card p-4 shadow-raised sm:p-6" aria-label="Shared question">
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <p className="min-w-0 break-words text-sm font-semibold text-brand-primary">{question.topic}</p>
-        <QuestionActions report={question.report} link={link} signInHref={signInHref} startReport={startReport} />
-      </div>
-      <form className="flex flex-col gap-4" onSubmit={(event) => void submit(event)}>
+    <form className="shared-player" aria-label="Shared question" onSubmit={(event) => void submit(event)}>
+      <div className="stage stage-middle">
+        <div className="flex items-center justify-between gap-2">
+          <p className="min-w-0 break-words text-ink-muted">{question.topic ? `Shared with you from ${question.topic}` : "Shared with you"}</p>
+          <QuestionActions report={question.report} link={link} signInHref={signInHref} startReport={startReport} />
+        </div>
         {question.options.length ? (
           <QuestionOptions
             name="shared-answer"
@@ -67,27 +69,28 @@ export function SharedStudyPlayer({
             value={answer || null}
             onChange={setAnswer}
             disabled={disabled}
+            reveal={feedback?.correct_option_id ? { correctOptionId: feedback.correct_option_id } : null}
           />
         ) : (
           <label className="flex flex-col gap-3">
             {prompt}
-            <span className="text-sm font-semibold">Your answer</span>
-            <input value={answer} onChange={(event) => setAnswer(event.target.value)} disabled={disabled} maxLength={500} className="min-h-11 rounded-control border border-line px-3" />
+            <Input aria-label="Your answer" placeholder="Your answer" value={answer} onChange={(event) => setAnswer(event.target.value)} disabled={disabled} maxLength={500} />
           </label>
         )}
-        {error ? <p role="alert" className="text-sm text-danger">{error}</p> : null}
-        {!feedback && !unavailable ? <Button type="submit" disabled={!answer.trim()} loading={pending}>Check answer</Button> : null}
-      </form>
-      <div aria-live="polite">
-        {feedback ? (
-          <div className="mt-5 flex flex-col gap-3 rounded-control bg-surface-tint p-4">
-            <p className="font-bold">{feedback.correct ? "You got it!" : "Not quite."}</p>
-            <p className="break-words text-sm"><strong>Correct answer</strong> <MathText text={feedback.answer} /></p>
-            <PracticeCorrection correction={feedback} options={question.options} correctOptionId={feedback.correct_option_id} selectedOptionId={answer} />
-          </div>
-        ) : null}
+        {error ? <p role="alert" className="text-danger">{error}</p> : null}
+        <div aria-live="polite">
+          {feedback ? (
+            <div className="feedback-sheet" data-correct={feedback.correct}>
+              <p className="feedback-title">{feedback.correct ? "You got it" : "Not quite"}</p>
+              <p className="break-words">Correct answer: <MathText text={feedback.answer} /></p>
+              <PracticeCorrection correction={feedback} options={question.options} correctOptionId={feedback.correct_option_id} selectedOptionId={answer} />
+            </div>
+          ) : null}
+        </div>
       </div>
-      {feedback || unavailable ? <Button asChild className="mt-5 w-full"><Link href="/home">Keep practising on Semms</Link></Button> : null}
-    </section>
+      <FooterBar>
+        {feedback || unavailable ? <Button asChild><Link href="/home">Keep practising on Senns</Link></Button> : <Button type="submit" disabled={!answer.trim()} loading={pending}>Answer</Button>}
+      </FooterBar>
+    </form>
   );
 }

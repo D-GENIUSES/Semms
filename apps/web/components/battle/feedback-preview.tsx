@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { LessonBlocks } from "@/components/lesson/blocks";
 import { OpponentPickerOption } from "./opponent-picker";
 import { BattleResultCelebration } from "./result-celebration";
-import "./battle-lobby.css";
 
 /** Isolated visual/audio fixture; never starts a real battle or changes progress. */
 export function FeedbackPreview() {

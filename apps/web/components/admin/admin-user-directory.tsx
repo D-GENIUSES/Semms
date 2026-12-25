@@ -11,6 +11,8 @@ import { AdminCreateUser } from "./admin-create-user";
 import { AdminCreateLecturer } from "./admin-create-lecturer";
 import { AdminCourseAssignmentPicker } from "./admin-course-assignment-picker";
 import { AdminAwardXp } from "./admin-award-xp";
+import { AdminFeedApprover } from "@/components/feed/admin-feed-approver";
+import { AdminMaterialUploader } from "./admin-material-uploader";
 import { DataTable } from "./data-table";
 import { Avatar } from "@/components/ui/avatar";
 import { Alert } from "@/components/ui/alert";
@@ -151,14 +153,14 @@ export function AdminUserDirectory({ creationEnabled, initialManageId }: { creat
 
   return <>
     <div className="mb-2 grid grid-cols-2 gap-2">
-      <div className="rounded-xl border border-line bg-surface-card px-3 py-2"><p className="text-[10px] font-bold uppercase tracking-wide text-ink-muted">Total users</p><p className="text-xl font-bold tabular-nums">{onlineUsers.data?.total_users ?? insights.data?.total_users ?? "—"}</p></div>
+      <div className="rounded-xl border border-line bg-surface-card px-3 py-2"><p className="text-xs font-bold text-ink-muted">Total users</p><p className="text-xl font-bold tabular-nums">{onlineUsers.data?.total_users ?? insights.data?.total_users ?? "—"}</p></div>
       <button type="button" className="rounded-xl border border-line bg-surface-card px-3 py-2 text-left hover:border-brand-primary focus-visible:outline-2 focus-visible:outline-brand-primary" aria-haspopup="dialog" aria-expanded={onlineOpen} onClick={() => { setOnlinePage(0); setOnlineOpen(true); }}>
-        <span className="block text-[10px] font-bold uppercase tracking-wide text-ink-muted">Online in app</span>
+        <span className="block text-xs font-bold text-ink-muted">Online in app</span>
         <span className="flex items-center justify-between gap-2"><span className="flex items-center gap-2 text-xl font-bold tabular-nums"><span className="size-2 rounded-full bg-green-500" aria-hidden />{onlineUsers.isError ? "—" : onlineUsers.data?.total ?? "—"}</span><span className="text-xs text-brand-primary">View ›</span></span>
       </button>
     </div>
-    <p className="mb-3 text-[11px] text-ink-muted">Online users appear first. Active anywhere in the app within 90 seconds; refreshes every 15 seconds.</p>
-    <Dialog open={onlineOpen} onOpenChange={setOnlineOpen}><DialogContent className="max-w-md"><DialogTitle>Online in the app · {onlineUsers.data?.total ?? "—"}</DialogTitle><DialogDescription>Users active anywhere in Semms within the last 90 seconds, across all directory pages.</DialogDescription>
+    <p className="mb-3 text-xs text-ink-muted">Online users appear first. Active anywhere in the app within 90 seconds; refreshes every 15 seconds.</p>
+    <Dialog open={onlineOpen} onOpenChange={setOnlineOpen}><DialogContent className="max-w-md"><DialogTitle>Online in the app · {onlineUsers.data?.total ?? "—"}</DialogTitle><DialogDescription>Users active anywhere in Senns within the last 90 seconds, across all directory pages.</DialogDescription>
       {onlineUsers.isError ? <Alert tone="warning">Could not load online users. <Button variant="ghost" onClick={() => void onlineUsers.refetch()}>Retry</Button></Alert> : onlineUsers.isPending ? <p role="status">Loading online users…</p> : <>
         <ul className="max-h-[55dvh] overflow-y-auto divide-y divide-line">{onlineUsers.data.items.map(user => <li key={user.id} className="flex items-center gap-2 py-2"><Avatar name={user.display_name || "User"} path={user.avatar_path} size={32} /><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{user.display_name || "User"}</p><p className="truncate text-xs text-ink-muted">{user.email}</p></div><Button variant="ghost" size="sm" onClick={() => { setOnlineOpen(false); void manage(user.id); }}>Manage</Button></li>)}</ul>
         {!onlineUsers.data.items.length ? <p className="text-sm text-ink-muted">No users are currently active.</p> : null}
@@ -195,14 +197,14 @@ export function AdminUserDirectory({ creationEnabled, initialManageId }: { creat
       <Button type="submit" variant="outline">Search</Button><Button variant="ghost" onClick={() => void load()}>Refresh</Button>
     </form>
     {loading ? <LoadingState variant="table" label="Loading registered users..." /> : error ? null : items.length ? <DataTable caption="Registered users" rows={items} rowKey={user => user.id} mobileCard={user => <>
-      <div className="flex items-center gap-2"><Avatar name={user.display_name || "User"} path={user.avatar_path} size={32} /><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{user.display_name || "No profile name"}</p><p className="truncate text-[11px] text-ink-muted">{user.email || "No email"}</p></div><span className={`shrink-0 text-[11px] ${user.online ? "text-success" : "text-ink-muted"}`}>{user.online ? "● Online" : "Offline"}</span></div>
-      <div className="mt-1 flex items-center justify-between gap-2"><p className="text-[11px] text-ink-muted">{roleLabel(user)} · {user.deactivated_at ? "Frozen" : "Active"}{user.application_status ? ` · ${user.application_status.replaceAll("_", " ")}` : ""}</p></div>
+      <div className="flex items-center gap-2"><Avatar name={user.display_name || "User"} path={user.avatar_path} size={32} /><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{user.display_name || "No profile name"}</p><p className="truncate text-xs text-ink-muted">{user.email || "No email"}</p></div><span className={`shrink-0 text-xs ${user.online ? "text-success" : "text-ink-muted"}`}>{user.online ? "● Online" : "Offline"}</span></div>
+      <div className="mt-1 flex items-center justify-between gap-2"><p className="text-xs text-ink-muted">{roleLabel(user)} · {user.deactivated_at ? "Frozen" : "Active"}{user.application_status ? ` · ${user.application_status.replaceAll("_", " ")}` : ""}</p></div>
       <div className="mt-1.5 flex items-center justify-between gap-2 border-t border-line pt-1.5"><Button variant="ghost" size="sm" className="px-2" aria-label={`Information and activity for ${user.display_name || "user"}`} onClick={() => setInfoId(user.id)}>Today: {insights.isError ? "—" : insights.data?.items.find(item => item.id === user.id)?.events.length ?? "—"} · Info</Button><Button variant="outline" size="sm" onClick={() => void manage(user.id)}>Manage</Button></div>
     </>} columns={[
       { key: "name", header: "User", cell: user => <div className="flex items-center gap-3"><Avatar name={user.display_name || "User"} path={user.avatar_path} size={32} /><div className="min-w-0"><p>{user.display_name || "No profile name"}</p><p className="break-all text-xs font-normal text-ink-muted">{user.email || "No email"}</p></div></div> },
       { key: "type", header: "Account type", cell: user => <>{roleLabel(user)}{user.roles.includes("admin") && <Badge tone="brand">Admin</Badge>}</> },
       { key: "today", header: "Today", cell: user => <Button variant="ghost" size="sm" onClick={() => setInfoId(user.id)}>{insights.isError ? "Unavailable" : `${insights.data?.items.find(item => item.id === user.id)?.events.length ?? "—"} ${insights.data?.items.find(item => item.id === user.id)?.events.length === 1 ? "activity" : "activities"}`}</Button> },
-      { key: "online", header: "Online", cell: user => { const insight = typeof user.online === "boolean" ? { online: user.online } : undefined; return <span className="inline-flex items-center gap-1.5 text-xs"><span aria-hidden className={`size-2 rounded-full ${insight?.online ? "bg-green-500" : "bg-gray-300"}`} />{insight ? insight.online ? "Online" : "Offline" : "Unknown"}</span>; } },
+      { key: "online", header: "Online", cell: user => { const insight = typeof user.online === "boolean" ? { online: user.online } : undefined; return <span className="inline-flex items-center gap-1.5 text-xs"><span aria-hidden className={`size-2 rounded-full ${insight?.online ? "bg-green-500" : "bg-line-strong"}`} />{insight ? insight.online ? "Online" : "Offline" : "Unknown"}</span>; } },
       { key: "registered", header: "Registered", cell: user => date(user.registered_at) },
       { key: "status", header: "Status", cell: user => <><Badge tone={user.deactivated_at ? "warning" : "success"}>{user.deactivated_at ? "Frozen" : "Active"}</Badge>{user.application_status && <p className="mt-1 text-xs text-ink-muted">Application: {user.application_status.replaceAll("_", " ")}</p>}</> },
       { key: "action", header: "Actions", action: true, cell: user => <div className="flex gap-1"><Button variant="ghost" size="sm" aria-label={`Information for ${user.display_name || "user"}`} onClick={() => setInfoId(user.id)}>Info</Button><Button variant="outline" size="sm" onClick={() => void manage(user.id)}>Manage</Button></div> },
@@ -240,6 +242,8 @@ export function AdminUserDirectory({ creationEnabled, initialManageId }: { creat
               {selected.has_profile ? <Button variant="outline" disabled={busy} onClick={() => { setAction(selected.deactivated_at ? "reactivate" : "freeze"); setReason(""); setDetailError(null); requestKey.current = null; }}>{selected.deactivated_at ? "Reactivate account" : "Freeze account"}</Button> : null}
               <Button variant="danger" disabled={busy || !selected.email} onClick={() => { setAction("delete"); setReason(""); setConfirmation(""); setDetailError(null); requestKey.current = null; }}>Permanently delete account</Button>
             </div>}
+            {selected.has_profile && selected.roles.includes("student") ? <AdminMaterialUploader key={`uploads-${selected.id}`} user={selected} disabled={busy} onBusyChange={value => { busyRef.current = value; setBusy(value); }} /> : null}
+            {selected.has_profile && selected.roles.includes("student") && !selected.roles.includes("admin") ? <AdminFeedApprover key={`feed-${selected.id}`} user={selected} disabled={busy} /> : null}
             {selected.roles.includes("lecturer") ? <form className="mt-2 flex flex-col gap-4 border-t border-line pt-4" onSubmit={event => { event.preventDefault(); void save("courses"); }}>
               <h3 className="font-bold">Teaching assignments</h3>
               <p className="text-sm text-ink-muted">Choose a faculty, then select each shared course once. Clearing all selections removes their assignments.</p>

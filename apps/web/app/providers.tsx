@@ -82,7 +82,7 @@ export function Providers({ children, appVersion }: { children: ReactNode; appVe
   return (
     <QueryClientProvider client={queryClient}>
       <SemmsApiProvider api={api}>
-        <InstallPromptProvider><AnalyticsProvider><AuthReturnTiming /><StreakCelebrationHost />{children}{backgroundReady ? <BackgroundServices appVersion={appVersion} /> : null}</AnalyticsProvider></InstallPromptProvider>
+        <InstallPromptProvider><AnalyticsProvider api={api}><AuthReturnTiming /><StreakCelebrationHost />{children}{backgroundReady ? <BackgroundServices appVersion={appVersion} /> : null}</AnalyticsProvider></InstallPromptProvider>
       </SemmsApiProvider>
     </QueryClientProvider>
   );

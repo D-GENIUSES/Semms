@@ -26,7 +26,7 @@ export default async function DesignPreview({ searchParams }: { searchParams: Pr
   if (state === "battle-lobby") return <BattleLobbyPreview />;
   if (state === "public-profile") return <PublicProfilePreview />;
   if (state === "public-profile-minimal") return <PublicProfilePreview key={state} minimal />;
-  if (state === "leaderboard") return <main id="main" className="min-h-screen bg-slate-50 px-3 py-8"><LeaderboardPreview /></main>;
+  if (state === "leaderboard") return <main id="main" className="min-h-screen bg-surface-page px-3 py-8"><LeaderboardPreview /></main>;
   if (state === "lessons") return <ShellFrame pathname="/home" displayName="Learner"><LessonListPreview /></ShellFrame>;
   if (state === "social") {
     return (
@@ -63,6 +63,6 @@ export default async function DesignPreview({ searchParams }: { searchParams: Pr
   if (state === "empty") { summary.enrolled_courses = []; summary.continue_learning = null; summary.recent_activity = []; }
   if (state === "complete") summary.continue_learning = null;
   if (state === "live") summary.live_battle = { battle_id: "preview-battle", queue_id: null, expires_at: new Date(now.getTime() + 120000).toISOString() };
-  return <ShellFrame displayName="Learner" unread={2} streak={summary.streak} pathname="/home"><div className="mb-6 rounded-card border border-line bg-white p-4 text-xs text-ink-muted"><p className="mb-2">Development design preview · sample data · account actions require sign-in.</p><nav aria-label="Preview state" className="flex flex-wrap gap-4">{["returning", "new", "empty", "complete", "live"].map((s) => <Link key={s} href={`/design-preview?state=${s}`} aria-current={s === state ? "page" : undefined} className="text-brand-primary underline">{s}</Link>)}</nav></div><HomeDashboard owner="design-preview" summary={summary} /></ShellFrame>;
+  return <ShellFrame displayName="Learner" unread={2} streak={summary.streak} pathname="/home"><div className="mb-6 rounded-card border border-line bg-surface-card p-4 text-xs text-ink-muted"><p className="mb-2">Development design preview · sample data · account actions require sign-in.</p><nav aria-label="Preview state" className="flex flex-wrap gap-4">{["returning", "new", "empty", "complete", "live"].map((s) => <Link key={s} href={`/design-preview?state=${s}`} aria-current={s === state ? "page" : undefined} className="text-brand-primary underline">{s}</Link>)}</nav></div><HomeDashboard owner="design-preview" summary={summary} /></ShellFrame>;
 }
 

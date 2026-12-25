@@ -1,5 +1,6 @@
 "use client";
 
+import { Mail } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { emailSchema } from "@semms/core";
@@ -8,7 +9,7 @@ import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
 import { authErrorMessage } from "./auth-errors";
-import { AuthHeading } from "./auth-heading";
+import { AuthHeading, AuthScreen } from "./auth-heading";
 import { safeNext } from "@/lib/utils";
 
 const COOLDOWN_SECONDS = 60;
@@ -136,9 +137,9 @@ export function VerifyPanel({ email: initialEmail, lecturer = false, next }: { e
     }
   };
 
-  if (!recipient) return <>
-    <AuthHeading title="Get a verification code" description="Enter the email you used to sign up." />
-    <form className="grid gap-3" onSubmit={event => { event.preventDefault(); void resend(); }}>
+  if (!recipient) return <AuthScreen title="Check your email" back="/sign-in">
+    <AuthHeading icon={Mail} title="Get a verification code" description="Enter the email you used to sign up." />
+    <form className="auth-form" onSubmit={event => { event.preventDefault(); void resend(); }}>
       <Field id="verify-email" label="Email">
         <Input type="email" autoComplete="email" required disabled={sending} value={email} onChange={event => setEmail(event.target.value)} />
       </Field>
@@ -146,34 +147,35 @@ export function VerifyPanel({ email: initialEmail, lecturer = false, next }: { e
       <p role="status" className="text-sm text-danger">{status?.text}</p>
       <Link href="/sign-in?method=email" className="text-center text-sm font-semibold text-brand-primary">Sign in instead</Link>
     </form>
-  </>;
+  </AuthScreen>;
 
   return (
-    <>
+    <AuthScreen title="Check your email" back="/sign-in">
       <AuthHeading
-        title="Check your email"
-        description={<>Enter the code sent to <strong className="break-all text-ink">{recipient}</strong>.</>}
+        icon={Mail}
+        title="Enter the code we sent you"
+        description={<>It went to <strong className="break-all text-ink">{recipient}</strong>.</>}
       />
-      <div className="flex flex-col gap-4">
-        {changingEmail ? <form className="grid gap-3" onSubmit={event => { event.preventDefault(); void changeEmail(); }}>
+      <div className="auth-form text-center">
+        {changingEmail ? <form className="auth-form text-left" onSubmit={event => { event.preventDefault(); void changeEmail(); }}>
           <Field id="corrected-email" label="Email">
             <Input type="email" autoComplete="email" required value={newEmail} disabled={sending} onChange={event => setNewEmail(event.target.value)} />
           </Field>
           <Button type="submit" block loading={sending}>Save email and send code</Button>
           <Button type="button" variant="ghost" disabled={sending} onClick={() => { setChangingEmail(false); setStatus(null); }}>Cancel</Button>
-        </form> : <button type="button" className="self-start text-xs font-semibold text-brand-primary" disabled={sending || verifying} onClick={() => { setNewEmail(email); setChangingEmail(true); setCode(""); setStatus(null); }}>Change email</button>}
+        </form> : <button type="button" className="text-action self-center" disabled={sending || verifying} onClick={() => { setNewEmail(email); setChangingEmail(true); setCode(""); setStatus(null); }}>Change email</button>}
         {!changingEmail && <>
 
         <p className="text-ink-muted">
           Your code expires in 10 minutes.
           {lecturer ? " Your lecturer application still requires administrator approval." : null}
         </p>
-        <form className="grid gap-4" onSubmit={event => { event.preventDefault(); void verify(code); }}>
+        <form className="auth-form" onSubmit={event => { event.preventDefault(); void verify(code); }}>
           <div>
-            <label htmlFor="signup-code" className="mb-1.5 block text-xs font-semibold text-ink">Verification code</label>
-            <div className="relative w-fit max-w-full">
-              <div aria-hidden="true" className="pointer-events-none flex gap-2.5">
-                {Array.from({ length: 6 }, (_, index) => <span key={index} className={`grid h-10 w-8 place-items-center rounded-control border bg-surface-card text-base font-semibold tabular-nums ${index === code.length ? "border-brand-primary" : "border-line"}`}>{code[index]}</span>)}
+            <label htmlFor="signup-code" className="sr-only">Verification code</label>
+            <div className="auth-code">
+              <div aria-hidden="true" className="pointer-events-none">
+                {Array.from({ length: 6 }, (_, index) => <span key={index} data-next={index === code.length || undefined}>{code[index]}</span>)}
               </div>
             <input id="signup-code" className="absolute inset-0 h-full w-full cursor-text appearance-none rounded-control bg-transparent text-transparent caret-transparent focus-visible:outline-2 focus-visible:outline-brand-primary" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" required
               disabled={verifying || sending} value={code} onChange={event => {
@@ -184,19 +186,16 @@ export function VerifyPanel({ email: initialEmail, lecturer = false, next }: { e
               }} />
             </div>
           </div>
-          <Button type="submit" block loading={verifying} disabled={sending || code.length !== 6}>Verify code</Button>
+          <Button type="submit" block loading={verifying} disabled={sending || code.length !== 6}>Verify</Button>
         </form>
-        <Button variant="outline" block loading={sending} disabled={verifying || cooldown > 0} onClick={() => void resend()}>
-          {cooldown > 0 ? `Resend code in ${cooldown}s` : "Resend code"}
+        <Button variant="ghost" block loading={sending} disabled={verifying || cooldown > 0} onClick={() => void resend()}>
+          {cooldown > 0 ? `Send a new code in ${cooldown}s` : "Send a new code"}
         </Button>
         </>}
         <p role="status" aria-live="polite" className={status?.tone === "error" ? "text-sm font-medium text-danger" : "text-sm text-ink-muted"}>
           {status?.text}
         </p>
-        <Link href="/sign-in" className="text-center font-semibold text-brand-primary underline-offset-4 hover:underline">
-          Back to sign in
-        </Link>
       </div>
-    </>
+    </AuthScreen>
   );
 }

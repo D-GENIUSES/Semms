@@ -1,0 +1,152 @@
+/*
+ * Light and dark colours. Every colour in the app is a name; dark mode only gives the names new values.
+ * <html data-theme="dark"> is set by lib/theme.ts before the first paint. Never write a plain colour
+ * in a component: use a name from here or from packages/tokens/theme.css, or dark mode will miss it.
+ */
+@theme {
+  /* Behind white text. Text and icons use brand-primary, danger and success, which turn lighter in the dark. */
+  --color-brand-fill: #2567d1;
+  --color-brand-fill-hover: #1d53a7;
+  --color-danger-fill: #b94335;
+  --color-danger-fill-hover: #98392d;
+  --color-success-fill: #2f774c;
+  --color-warning-fill: #aa5b2c;
+  --background-color-brand-primary: var(--color-brand-fill);
+  --background-color-brand-primary-hover: var(--color-brand-fill-hover);
+  --background-color-danger: var(--color-danger-fill);
+  --background-color-success: var(--color-success-fill);
+  --background-color-warning: var(--color-warning-fill);
+
+  --color-surface-soft: #f6f7f8;
+  --color-surface-hover: #f8f9fa;
+  --color-surface-tint-hover: #dce7f7;
+  --color-track: #e1e4e8;
+  --color-track-tint: #d2dce9;
+  --color-code: #17191c;
+  --color-scrim: #17191c73;
+  --color-line-tint: #eaf1fa;
+  --color-line-blue: #c3d6f0;
+  --color-line-green: #c1ddcf;
+  --color-line-amber: #eadab7;
+  --color-line-red: #eac8c4;
+  --color-line-soft: #eef0f3;
+  --color-line-mid: #d5d9de;
+  --color-line-mid-2: #d3d7dc;
+  --color-line-control: #bfc4ca;
+  --color-ink-faint: #8c9197;
+  --color-ink-faint-2: #9ca1a7;
+  --color-warning-bg-soft: #fcf4e5;
+  --color-warning-ink-soft: #7a4d35;
+  --color-flame-bg: #fcf1e7;
+}
+
+/* Screens only, so printed pages keep black on white. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-brand-primary: #78abf0;
+    --color-brand-primary-hover: #9bc1f4;
+    --color-brand-bright: #78abf0;
+    --color-brand-fill: #3573d1;
+    --color-brand-fill-hover: #2e63b8;
+    --color-danger-fill: #bc4b3d;
+    --color-danger-fill-hover: #a44134;
+    --color-success-fill: #347d50;
+    --color-warning-fill: #9f602e;
+
+    --color-ink: #eceef0;
+    --color-ink-muted: #a5aab0;
+    --color-ink-faint: #84898f;
+    --color-ink-faint-2: #7c8187;
+
+    --color-surface-page: #111214;
+    --color-surface-canvas: #111214;
+    --color-surface-card: #1b1d20;
+    --color-surface-soft: #24272b;
+    --color-surface-hover: #23262a;
+    --color-surface-tint: #292d33;
+    --color-surface-tint-hover: #333941;
+    --color-chrome-icon: #eceef0;
+    --color-chrome-icon-muted: #a5aab0;
+    --color-nav-active-bg: #292d33;
+    --color-streak-active: #f29262;
+    --color-track: #383c42;
+    --color-track-tint: #454a51;
+    --color-code: #0c0d0f;
+    --color-scrim: #000000a6;
+
+    --color-line: #2d3034;
+    --color-line-strong: #5f6369;
+    --color-line-tint: #31353a;
+    --color-line-blue: #49525b;
+    --color-line-green: #385745;
+    --color-line-amber: #58482f;
+    --color-line-red: #603a36;
+    --color-line-soft: #2a2d31;
+    --color-line-mid: #3d4147;
+    --color-line-mid-2: #3d4147;
+    --color-line-control: #4a4e53;
+
+    --color-success: #70c594;
+    --color-success-bg: #1e2e22;
+    --color-danger: #f3958a;
+    --color-danger-bg: #352320;
+    --color-warning: #e7b06c;
+    --color-warning-bg: #322918;
+    --color-warning-bg-soft: #322918;
+    --color-warning-ink-soft: #e7b06c;
+    --color-flame-bg: #36261b;
+
+    --color-tone-amber: #352a19;
+    --color-tone-amber-ink: #ecc184;
+    --color-tone-teal: #1c3031;
+    --color-tone-teal-ink: #93ccc9;
+    --color-tone-green: #1e2e22;
+    --color-tone-green-ink: #90cfa9;
+    --color-tone-blue: #2a3139;
+    --color-tone-blue-ink: #9bc1f4;
+    --color-tone-pink: #36222a;
+    --color-tone-pink-ink: #e6aec2;
+    --color-tone-grey: #2a2d31;
+    --color-tone-grey-ink: #c6cbd1;
+    --color-tone-red: #352320;
+    --color-tone-red-ink: #f4a79d;
+
+    --shadow-raised: 0 12px 40px #00000080, 0 2px 8px #00000040;
+  }
+
+  /*
+   * The logo has a second set of files for the dark: the same shapes, with the navy lettering and eyes in white.
+   * Swapping the picture here means the right one shows from the first paint.
+   */
+  [data-theme="dark"] {
+    .logo-full { content: url("/brand/senns-logo-full-dark.svg"); }
+    .logo-mark { content: url("/brand/senns-logo-mark-dark.svg"); }
+    .logo-motion { content: var(--logo-motion-dark); }
+    @media (prefers-reduced-motion: reduce) {
+      .logo-motion { content: url("/brand/motion/senns-still-dark.svg"); }
+    }
+  }
+
+  /* Drawings in lessons and scanned questions usually have black lines and no background of their own. */
+  [data-theme="dark"] .picture-card { background: #fff; }
+
+  /* Small drawings and badges with colours of their own */
+  [data-theme="dark"] {
+    .streak-info-hero, .first-lesson-fire { background: var(--color-flame-bg); }
+    .first-lesson-celebration { border-color: var(--color-line-amber); background: var(--color-surface-card); }
+    .first-lesson-celebration small { color: var(--color-ink-muted); }
+    .answer-correct-tick { color: var(--color-success); }
+    .loading-shape::after { background: linear-gradient(100deg, transparent 15%, #ffffff12 48%, transparent 80%); }
+    .league-journey { --league-accent: #da9e76; }
+    .league-theme-silver { --league-accent: #a5aab0; }
+    .league-theme-gold { --league-accent: #d9b264; }
+    .league-theme-diamond { --league-accent: #78abf0; }
+    .league-theme-ruby { --league-accent: #e693ae; }
+    .battle-clock[data-low] .battle-clock-track > span { background: #e37a51; }
+    .battle-seconds[data-low] { color: #f3a17b; }
+    .arrow-tools button:nth-child(2) { border-color: var(--color-line-amber); background: var(--color-warning-bg); }
+    .arrow-end-overlay { background: #111214ef; }
+  }
+}

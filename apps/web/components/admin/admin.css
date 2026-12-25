@@ -47,20 +47,20 @@
 
 /* A quiet, shared workspace for every administration page. */
 .admin-workspace {
-  font-size: 14px;
+  font-size: 0.9375rem;
 }
 .admin-workspace h1 {
-  font-size: 22px;
+  font-size: 1.375rem;
   line-height: 1.3;
 }
 .admin-workspace h2,
 .admin-workspace h3,
 .admin-editorial-panel h3 {
-  font-size: 14px;
-  font-weight: 650;
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 .admin-workspace .rounded-card {
-  border-radius: 12px;
+  border-radius: 10px;
   box-shadow: none;
 }
 .admin-workspace .ui-button,
@@ -85,8 +85,8 @@
   padding: 8px 10px;
   cursor: pointer;
   list-style: none;
-  font-size: 11px;
-  font-weight: 650;
+  font-size: max(11.5px, 0.8125rem);
+  font-weight: 600;
   color: var(--color-ink-muted);
 }
 .admin-nav-group > summary::-webkit-details-marker {
@@ -110,7 +110,7 @@
 .admin-panel {
   padding: 20px;
   border: 1px solid var(--color-line);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--color-surface-card);
 }
 .admin-panel > h2 {
@@ -128,12 +128,12 @@
   border-bottom: 1px solid var(--color-line);
 }
 .admin-metrics span {
-  font-size: 12px;
+  font-size: max(11.5px, 0.8125rem);
   color: var(--color-ink-muted);
 }
 .admin-metrics strong {
-  font-size: 24px;
-  font-weight: 650;
+  font-size: 1.5rem;
+  font-weight: 600;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
@@ -148,7 +148,7 @@
   align-items: center;
   gap: 16px;
   min-height: 56px;
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 .admin-attention strong {
   margin-left: auto;
@@ -163,7 +163,7 @@
   display: flex;
   align-items: center;
   min-height: 44px;
-  font-size: 13px;
+  font-size: 0.875rem;
   color: var(--color-brand-primary);
 }
 .admin-content-link {
@@ -175,12 +175,12 @@
   text-align: left;
 }
 .admin-content-link strong {
-  font-size: 13px;
+  font-size: 0.875rem;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 .admin-content-link span {
-  font-size: 12px;
+  font-size: max(11.5px, 0.8125rem);
   font-weight: 400;
   color: var(--color-ink-muted);
 }
@@ -198,7 +198,7 @@
 .admin-search {
   display: grid;
   gap: 6px;
-  font-size: 12px;
+  font-size: max(11.5px, 0.8125rem);
   font-weight: 600;
   min-width: 0;
 }
@@ -209,7 +209,7 @@
   flex: 2 1 240px;
 }
 .admin-saved-views {
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 .admin-saved-views summary,
 .admin-editorial-panel summary,
@@ -217,7 +217,7 @@
   cursor: pointer;
   min-height: 44px;
   padding-block: 12px;
-  font-size: 13px;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 .admin-saved-view-form {
@@ -233,14 +233,14 @@
   gap: 8px;
   min-height: 44px;
   cursor: pointer;
-  font-size: 12px;
+  font-size: max(11.5px, 0.8125rem);
 }
 .admin-pagination {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  font-size: 12px;
+  font-size: max(11.5px, 0.8125rem);
   color: var(--color-ink-muted);
 }
 .admin-selection-bar {
@@ -252,7 +252,7 @@
   border: 1px solid var(--color-line);
   border-radius: 8px;
   background: var(--color-surface-tint);
-  font-size: 13px;
+  font-size: 0.875rem;
 }
 .admin-tabs {
   display: flex;
@@ -264,7 +264,7 @@
   display: flex;
   align-items: center;
   min-height: 44px;
-  font-size: 13px;
+  font-size: 0.875rem;
   white-space: nowrap;
   color: var(--color-ink-muted);
   border-bottom: 2px solid transparent;
@@ -286,10 +286,10 @@
   transform: none;
   padding: 28px 24px;
   gap: 20px;
-  font-size: 14px;
+  font-size: 0.9375rem;
 }
 .admin-editorial-panel > h2 {
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 .admin-editorial-panel .admin-stack {
   gap: 18px;
@@ -302,7 +302,7 @@
   align-items: center;
 }
 .admin-editorial-panel textarea {
-  font-size: 14px;
+  font-size: 0.9375rem;
   font-weight: 400;
   min-height: 80px;
 }
@@ -334,7 +334,7 @@
   padding-bottom: 12px;
 }
 .admin-note small {
-  font-size: 11px;
+  font-size: max(11.5px, 0.8125rem);
   color: var(--color-ink-muted);
 }
 .admin-question-choices {
@@ -378,3 +378,7 @@
 .admin-editorial-panel[role="dialog"] {
   translate: none;
 }
+
+.admin-count { min-width: 1.25rem; flex: none; padding: 0 0.3125rem; border-radius: 10px; background: var(--color-brand-fill); color: #fff; font-size: max(11.5px, 0.75rem); font-weight: 600; line-height: 1.25rem; text-align: center; }
+.admin-count-group { margin: 0 0.5rem 0 auto; }
+.admin-nav-group[open] .admin-count-group { display: none; }

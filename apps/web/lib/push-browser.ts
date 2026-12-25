@@ -1,17 +1,22 @@
 "use client";
 
 import { parseRpcError } from "@semms/api";
+import { ONESIGNAL_APP_ID, ONESIGNAL_SCOPE, subscribeOneSignal } from "@/lib/onesignal";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
 
 const PUSH_DEVICE_CACHE = "scholau-push-device";
 const PUSH_DEVICE_PATH = "/__scholau/push-device";
+
+type PushProvider = "webpush" | "onesignal";
+const PROVIDER: PushProvider = ONESIGNAL_APP_ID ? "onesignal" : "webpush";
+type PushDevice = { key: string; owner: string; vapidPublicKey?: string; provider?: PushProvider };
 
 export type PushDeviceState = { key: string; owner: string; enabled: boolean; vapidPublicKey?: string };
 
 export function pushSupportMessage(): string | null {
   if (!window.isSecureContext) return "Notifications need a secure HTTPS connection.";
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  if (ios && !window.matchMedia("(display-mode: standalone)").matches && !(navigator as Navigator & { standalone?: boolean }).standalone) return "On iPhone or iPad, use Share → Add to Home Screen, open Semms from that icon, then enable notifications.";
+  if (ios && !window.matchMedia("(display-mode: standalone)").matches && !(navigator as Navigator & { standalone?: boolean }).standalone) return "On iPhone or iPad, use Share → Add to Home Screen, open Senns from that icon, then enable notifications.";
   if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return "This browser does not support push notifications. Your inbox is still available.";
   if (Notification.permission === "denied") return "Open this site’s browser settings, change Notifications from Block to Allow, then return and tap Enable notifications.";
   return null;
@@ -30,6 +35,25 @@ async function subscribePush(registration: ServiceWorkerRegistration, publicKey:
     if (old) await old.unsubscribe();
     return registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: applicationServerKey(publicKey) });
   }
+}
+
+/** The worker at exactly this scope. The browser would otherwise answer with the one at "/". */
+async function registrationFor(provider: PushProvider) {
+  const path = provider === "onesignal" ? ONESIGNAL_SCOPE : "/";
+  const registration = await navigator.serviceWorker.getRegistration(path);
+  return registration && new URL(registration.scope).pathname === path ? registration : undefined;
+}
+
+/** The browser's own record of the subscription that is in use, if there is one. */
+export async function currentPushSubscription(): Promise<PushSubscription | null> {
+  if (!("serviceWorker" in navigator)) return null;
+  return await (await registrationFor(PROVIDER))?.pushManager?.getSubscription() ?? null;
+}
+
+async function removeSubscription(provider: PushProvider) {
+  const registration = await registrationFor(provider);
+  await (await registration?.pushManager?.getSubscription())?.unsubscribe();
+  for (const notification of await registration?.getNotifications() ?? []) notification.close();
 }
 
 export async function setLocalPushDevice(value: PushDeviceState) {
@@ -68,10 +92,8 @@ export async function disableBrowserPush(revoke = true) {
     if (error) revokeError = new Error("This device is disabled locally. Reconnect and disable again to finish server revocation.");
   }
   if ("serviceWorker" in navigator) {
-    const registration = await navigator.serviceWorker.getRegistration("/");
-    const subscription = await registration?.pushManager.getSubscription();
-    if (subscription) await subscription.unsubscribe();
-    for (const notification of await registration?.getNotifications() ?? []) notification.close();
+    await removeSubscription("webpush");
+    await removeSubscription("onesignal");
   }
   if (revokeError) throw revokeError;
   localStorage.removeItem("scholau.push.device.v1");
@@ -84,50 +106,70 @@ export async function enableBrowserPush(publicKey: string, owner: string) {
     if ("Notification" in window && Notification.permission === "denied") postponePushPermission(owner);
     throw new Error(reason);
   }
-  if (!publicKey) throw new Error("Notification delivery is being configured. Please try again later.");
+  if (PROVIDER === "webpush" && !publicKey) throw new Error("Notification delivery is being configured. Please try again later.");
   // Keep the permission request directly attached to the user's click (required on Safari).
   if (Notification.permission !== "granted" && await Notification.requestPermission() !== "granted") {
     postponePushPermission(owner);
     throw new Error("Notifications were not enabled. You can keep using your inbox.");
   }
+  const existing = readPushDevice();
+  const device: PushDevice = { key: existing?.owner === owner ? existing.key : crypto.randomUUID(), owner, provider: PROVIDER };
+  if (PROVIDER === "onesignal") {
+    try {
+      const subscriptionId = await subscribeOneSignal();
+      await registerDevice(device, { provider: "onesignal", subscription_id: subscriptionId }, "onesignal");
+      const subscription = await currentPushSubscription();
+      saveDevice(device, subscription?.endpoint ?? "");
+      // The old direct subscription is replaced on the server; stop the old worker showing anything too.
+      await setLocalPushDevice({ key: device.key, owner, enabled: false });
+      await removeSubscription("webpush").catch(() => undefined);
+    } catch (error) { await removeSubscription("onesignal").catch(() => undefined); throw error; }
+    return;
+  }
   const registration = await navigator.serviceWorker.register("/push-sw.js", { scope: "/", updateViaCache: "none" });
   await navigator.serviceWorker.ready;
   const subscription = await subscribePush(registration, publicKey);
-  const existing = readPushDevice();
-  const device = existing?.owner === owner ? existing : { key: crypto.randomUUID(), owner };
   try {
-    const { error } = await getBrowserSupabase().rpc("enable_all_notifications_v1", {
-      p_owner_id: owner, p_device_key: device.key, p_delivery_config: subscription.toJSON(),
-      p_timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Lagos",
-    });
-    if (error) {
-      const details = subscription.toJSON();
-      // Provider hostname and lengths only: never log an endpoint or encryption keys.
-      console.warn("Semms push registration rejected", JSON.stringify({
-        code: error.code, reason: error.hint || error.message,
-        provider: new URL(subscription.endpoint).hostname,
-        publicKeyLength: details.keys?.p256dh?.length, authKeyLength: details.keys?.auth?.length,
-      }));
-      throw parseRpcError(error);
-    }
-    const { data } = await getBrowserSupabase().auth.getSession();
-    if (data.session?.user.id !== owner) throw new Error("Sign in again to enable notifications.");
-    localStorage.setItem("scholau.push.device.v1", JSON.stringify({ ...device, vapidPublicKey: publicKey }));
-    localStorage.setItem("scholau.push.endpoint.v1", subscription.endpoint);
-    await setLocalPushDevice({ ...device, enabled: true, vapidPublicKey: publicKey });
-    localStorage.removeItem("scholau.push.signup.v1");
-    localStorage.removeItem(`scholau.push.permission.v1:${owner}`);
-    window.dispatchEvent(new Event("scholau-push-consent"));
+    await registerDevice(device, subscription.toJSON(), new URL(subscription.endpoint).hostname);
+    device.vapidPublicKey = publicKey;
+    saveDevice(device, subscription.endpoint);
+    await setLocalPushDevice({ key: device.key, owner, enabled: true, vapidPublicKey: publicKey });
+    await removeSubscription("onesignal").catch(() => undefined);
   } catch (error) { await subscription.unsubscribe(); throw error; }
 }
 
+async function registerDevice(device: PushDevice, config: object, provider: string) {
+  const { error } = await getBrowserSupabase().rpc("enable_all_notifications_v1", {
+    p_owner_id: device.owner, p_device_key: device.key, p_delivery_config: config,
+    p_timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Lagos",
+  });
+  if (error) {
+    // Provider name only: never log an endpoint, subscription ID or encryption keys.
+    console.warn("Senns push registration rejected", JSON.stringify({ code: error.code, reason: error.hint || error.message, provider }));
+    throw parseRpcError(error);
+  }
+  const { data } = await getBrowserSupabase().auth.getSession();
+  if (data.session?.user.id !== device.owner) throw new Error("Sign in again to enable notifications.");
+}
 
-export function readPushDevice(): { key: string; owner: string; vapidPublicKey?: string } | null {
+function saveDevice(device: PushDevice, endpoint: string) {
+  localStorage.setItem("scholau.push.device.v1", JSON.stringify(device));
+  localStorage.setItem("scholau.push.endpoint.v1", endpoint);
+  localStorage.removeItem("scholau.push.signup.v1");
+  localStorage.removeItem(`scholau.push.permission.v1:${device.owner}`);
+  window.dispatchEvent(new Event("scholau-push-consent"));
+}
+
+
+export function readPushDevice(): PushDevice | null {
   if (typeof window === "undefined") return null;
   try {
     const saved = JSON.parse(localStorage.getItem("scholau.push.device.v1") || "null");
     if (typeof saved?.key !== "string" || typeof saved?.owner !== "string") return null;
-    return typeof saved.vapidPublicKey === "string" ? saved : { key: saved.key, owner: saved.owner };
+    return {
+      key: saved.key, owner: saved.owner, provider: saved.provider === "onesignal" ? "onesignal" : "webpush",
+      ...(typeof saved.vapidPublicKey === "string" ? { vapidPublicKey: saved.vapidPublicKey } : {}),
+    };
   } catch { return null; }
 }
 
@@ -155,16 +197,14 @@ export function maintainBrowserPush(owner: string): Promise<void> {
     const client = getBrowserSupabase();
     const { data: sessionData } = await client.auth.getSession();
     if (sessionData.session?.user.id !== owner) return;
-    const registration = await navigator.serviceWorker.getRegistration("/")
-      ?? await navigator.serviceWorker.register("/push-sw.js", { scope: "/", updateViaCache: "none" });
-    await navigator.serviceWorker.ready;
-    const subscription = await registration.pushManager.getSubscription();
-    if (subscription && localStorage.getItem("scholau.push.endpoint.v1") === subscription.endpoint) {
-      await setLocalPushDevice({ key: device.key, owner: device.owner, enabled: true, vapidPublicKey: device.vapidPublicKey });
+    if (PROVIDER === "webpush" && !await registrationFor("webpush")) await navigator.serviceWorker.register("/push-sw.js", { scope: "/", updateViaCache: "none" });
+    const subscription = await currentPushSubscription();
+    if (device.provider === PROVIDER && subscription && localStorage.getItem("scholau.push.endpoint.v1") === subscription.endpoint) {
+      if (PROVIDER === "webpush") await setLocalPushDevice({ key: device.key, owner: device.owner, enabled: true, vapidPublicKey: device.vapidPublicKey });
       return;
     }
     const { data, error } = await client.rpc("get_notification_preferences_v1");
-    if (error || !data?.push_available || !data?.vapid_public_key) return;
+    if (error || !data?.push_available || (PROVIDER === "webpush" && !data.vapid_public_key)) return;
     await enableBrowserPush(data.vapid_public_key, owner);
   };
   const promise = attempt().finally(() => repairs.delete(owner));
@@ -188,7 +228,7 @@ export function enrollPendingNotifications(owner: string): Promise<void> {
     const { data: sessionData } = await client.auth.getSession();
     if (sessionData.session?.user.id !== owner) return;
     const { data, error } = await client.rpc("get_notification_preferences_v1");
-    if (error || !data?.push_available || !data?.vapid_public_key) throw new Error("Notifications are temporarily unavailable.");
+    if (error || !data?.push_available || (PROVIDER === "webpush" && !data.vapid_public_key)) throw new Error("Notifications are temporarily unavailable.");
     await enableBrowserPush(data.vapid_public_key, owner);
   };
   const promise = attempt().finally(() => enrollments.delete(owner));

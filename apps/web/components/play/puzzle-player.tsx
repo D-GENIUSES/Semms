@@ -1,18 +1,25 @@
 "use client";
-import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { newRequestKey, qk, SemmsApiError } from "@semms/api";
 import { useSemmsApi, usePuzzleLibrary } from "@semms/api/react";
-import { puzzleReward, replayPuzzle, type PuzzleGame, type PuzzleLevel, type PuzzleRun } from "@semms/core";
+import { isBoardGame, puzzleReward, replayAyo, replayPuzzle, type PuzzleGame, type PuzzleLevel, type PuzzleLibrary, type PuzzleRun } from "@semms/core";
+import { CircleHelp, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { DoneTick } from "@/components/ui/done-tick";
+import { NativeSelect } from "@/components/ui/input";
+import { FooterBar } from "@/components/ui/list";
+import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
+import { ScreenActions, ScreenBar } from "@/components/shell/screen-bar";
 import "./play.css";
 import { celebrateActivity } from "@/lib/celebrate-activity";
 import { ArrowPathBoard } from "./arrow-path-board";
 import { ArrowGameChrome, useArrowSound } from "./arrow-game-chrome";
+import { BoardGamePlay, boardGameInfo } from "./board-games";
+import { loadGameSounds, playGameSound } from "./game-sound";
+import { CardFace, cardName } from "./card-face";
 
-const symbols = ["●", "▲", "◆", "★", "☀", "♥"];
-const cardFace = (value: number) => symbols[value] ?? String(value + 1);
 const directions = ["↑", "→", "↓", "←"];
 const names = ["up", "right", "down", "left"];
 const storageKey = (user: string, level: string) => `scholau:puzzle:v1:${user}:${level}`;
@@ -83,7 +90,14 @@ function createArrowMaze(level: PuzzleLevel) {
 
 export function PuzzlePlayer({ game, userId, initialLevel }: { game: PuzzleGame; userId: string; initialLevel?: string }) {
   const library = usePuzzleLibrary(userId);
-  const [selected, setSelected] = useState<string | null>(initialLevel ?? null);
+  if (library.isPending) return <LoadingState label="Loading puzzles…" />;
+  if (library.isError) return <ErrorState error={library.error} title="Games are unavailable right now" onRetry={() => void library.refetch()} />;
+  return <Levels key={game} game={game} userId={userId} initialLevel={initialLevel} library={library.data} />;
+}
+
+function Levels({ game, userId, initialLevel, library }: { game: PuzzleGame; userId: string; initialLevel?: string; library: PuzzleLibrary }) {
+  const levels = library.levels.filter(l => l.game === game);
+  const [selected, setSelected] = useState<string | null>(() => initialLevel ?? (isBoardGame(game) ? levels.find(l => !library.progress.some(p => p.level_id === l.id))?.id : null) ?? null);
   useEffect(() => {
     if (game !== "arrows" || initialLevel) return;
     try {
@@ -97,21 +111,16 @@ export function PuzzlePlayer({ game, userId, initialLevel }: { game: PuzzleGame;
     setSelected(id);
     if (game === "arrows") try { localStorage.setItem(`scholau:arrows:level:${userId}`, id); } catch { /* Optional cursor. */ }
   }
-
-  if (library.isPending) return <p className="text-sm text-ink-muted">Loading puzzles…</p>;
-  if (library.isError) return <div className="puzzle-shell"><Link href="/battles">← Play</Link><p>Puzzles are temporarily unavailable.</p><Button onClick={() => void library.refetch()}>Retry</Button></div>;
-  const levels = library.data.levels.filter(l => l.game === game);
   const level = levels.find(l => l.id === selected) ?? levels[0];
-  if (!level) return <div className="puzzle-shell"><Link href="/battles">← Play</Link><p>This game is not available yet.</p></div>;
+  if (!level) return <EmptyState title="This game is not available yet" />;
   const nextLevel = levels[levels.indexOf(level) + 1];
-  return <div className={`puzzle-shell${game === "arrows" ? " puzzle-shell--arrows" : ""}`}>
-    {game !== "arrows" && <>
-    <div className="puzzle-toolbar"><Link href="/battles" className="text-sm text-brand-primary">← Play</Link><span className="text-xs text-ink-muted">Solo · {puzzleReward(level)} XP on first clear</span></div>
-    <header><h1 className="text-xl font-semibold">Pairs</h1><p className="text-xs text-ink-muted">Turn over two cards. Find all {level.cells.length / 2} matching pairs.</p></header>
-    <label className="puzzle-toolbar text-sm">Level<select className="min-h-11 rounded-xl border border-line bg-surface-card px-3 text-sm" value={level.id} onChange={event => setSelected(event.target.value)}>{levels.map(l => <option key={l.id} value={l.id}>Level {l.ordinal}{library.data.progress.some(r => r.level_id === l.id) ? " ✓" : ""}</option>)}</select></label>
-    {library.data.progress.find(p => p.level_id === level.id) && <p className="text-xs text-ink-muted">Personal best: {library.data.progress.find(p => p.level_id === level.id)!.best_moves / (game === "pairs" ? 2 : 1)} moves</p>}
-    </>}
-    <Game key={level.id} level={level} userId={userId} cloud={library.data.runs.find(r => r.level_id === level.id)} hasNext={Boolean(nextLevel)} next={() => { if (nextLevel) selectLevel(nextLevel.id); }} />
+  const best = library.progress.find(p => p.level_id === level.id)?.best_moves;
+  return <div className={game === "arrows" ? "puzzle-shell puzzle-shell--arrows" : "screen pairs-screen"}>
+    {game !== "arrows" ? <>
+      <ScreenBar title={isBoardGame(game) ? boardGameInfo[game].name : "Pairs"} back="/battles" />
+      <ScreenActions><NativeSelect aria-label="Level" className="puzzle-level" value={level.id} onChange={event => setSelected(event.target.value)}>{levels.map(l => <option key={l.id} value={l.id}>Level {l.ordinal}</option>)}</NativeSelect></ScreenActions>
+    </> : null}
+    <Game key={level.id} level={level} userId={userId} cloud={library.runs.find(r => r.level_id === level.id)} hasNext={Boolean(nextLevel)} next={() => { if (nextLevel) selectLevel(nextLevel.id); }} best={best} />
   </div>;
 }
 
@@ -148,7 +157,7 @@ function ArrowMazeBoard({ level, state, move }: { level: PuzzleLevel; state: Ret
   </div>;
 }
 
-function Game({ level, userId, cloud, hasNext, next }: { level: PuzzleLevel; userId: string; cloud?: PuzzleRun; hasNext: boolean; next: () => void }) {
+function Game({ level, userId, cloud, hasNext, next, best }: { level: PuzzleLevel; userId: string; cloud?: PuzzleRun; hasNext: boolean; next: () => void; best?: number }) {
   const api = useSemmsApi();
   const qc = useQueryClient();
   const [run, setRun] = useState<LocalRun | null>(null);
@@ -158,12 +167,14 @@ function Game({ level, userId, cloud, hasNext, next }: { level: PuzzleLevel; use
   const [revealed, setRevealed] = useState<number[]>([]);
   const [hint, setHint] = useState<number>();
   const sound = useArrowSound();
+  useEffect(() => { if (level.game === "pairs") loadGameSounds("card", "found"); }, [level.game]);
   const latest = useRef<LocalRun | null>(null);
   const queue = useRef<Promise<void>>(Promise.resolve());
   const stopped = useRef(false);
   const alive = useRef(true);
   const revealTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const acknowledged = useRef("");
+  const [resultShown] = useState(() => { let resolve = () => {}; const promise = new Promise<void>(done => { resolve = done; }); return { promise, resolve }; });
 
   const sync = useCallback(() => {
     const current = latest.current;
@@ -178,6 +189,8 @@ function Game({ level, userId, cloud, hasNext, next }: { level: PuzzleLevel; use
         void qc.invalidateQueries({ queryKey: qk.puzzles(userId) });
         if (saved.completed) {
           void qc.invalidateQueries({ queryKey: ["semms"] });
+          // Let the last move finish and the result appear before anything opens over it.
+          if (isBoardGame(level.game)) await Promise.race([resultShown.promise, new Promise(resolve => setTimeout(resolve, 9000))]);
           void celebrateActivity(api, qc, `puzzle:${saved.id}`, userId).catch(() => {});
         }
       } catch (error) {
@@ -188,7 +201,7 @@ function Game({ level, userId, cloud, hasNext, next }: { level: PuzzleLevel; use
       }
     });
     return queue.current;
-  }, [api, level.id, qc, userId]);
+  }, [api, level.game, level.id, qc, resultShown, userId]);
 
   useEffect(() => {
     alive.current = true;
@@ -235,8 +248,10 @@ function Game({ level, userId, cloud, hasNext, next }: { level: PuzzleLevel; use
     catch { setStatus("Device storage unavailable · Keep this page open until synced"); }
     if (value.completed) void sync();
   }
+  // An Ayo game the computer has won is over, so there is nothing to warn about.
+  const lost = level.game === "ayo" && Boolean(run) && replayAyo(level, run!.moves).over;
   function restart() {
-    if (level.game !== "arrows" && run && !run.completed && run.moves.length && !window.confirm("Restart this level? Your current board will be replaced.")) return;
+    if (level.game !== "arrows" && run && !run.completed && !lost && run.moves.length && !window.confirm("Restart this level? Your current board will be replaced.")) return;
     void sync();
     stopped.current = false;
     setPaused(false); setNotice(""); setRevealed([]); setHint(undefined);
@@ -252,9 +267,11 @@ function Game({ level, userId, cloud, hasNext, next }: { level: PuzzleLevel; use
       const result = replayPuzzle(level, moves);
       if (level.game === "pairs" && state.open !== null) {
         setRevealed([state.open, index]);
-        revealTimer.current = setTimeout(() => setRevealed([]), 750);
+        if (level.cells[state.open] === level.cells[index]) playGameSound("found", { volume: 0.4 });
+        revealTimer.current = setTimeout(() => setRevealed([]), 950);
       }
       setNotice(""); setHint(undefined);
+      if (level.game === "pairs") playGameSound("card", { volume: 0.5 });
       if (level.game === "arrows") sound.play(result.complete ? "clear" : "tap");
       persist({ ...run, moves, completed: result.complete });
       return true;
@@ -266,6 +283,10 @@ function Game({ level, userId, cloud, hasNext, next }: { level: PuzzleLevel; use
       return false;
     }
   }
+  if (isBoardGame(level.game)) return <>
+    <BoardGameTools game={level.game} sound={sound} />
+    <BoardGamePlay key={run.id} level={level} moves={run.moves} complete={state.complete} play={move} restart={restart} next={next} hasNext={hasNext} best={best} saved={status.includes("verified")} problem={notice || (/pending|unavailable|conflict/i.test(status) ? status : "")} sync={/pending|conflict/i.test(status) ? () => void sync() : undefined} onResult={() => { if (state.complete) sound.play("clear"); setTimeout(() => resultShown.resolve(), 1400); }} />
+  </>;
   if (level.game === "arrows") return <ArrowGameChrome level={level} remaining={level.cells.length - state.removed.length} lives={Math.max(0, 3 - (run.mistakes ?? 0))} complete={state.complete} paused={paused} status={notice || (/pending|unavailable|conflict/i.test(status) ? status : "")} hasNext={hasNext} next={next} restart={restart} pause={() => { setPaused(!paused); void sync(); }} muted={sound.muted} toggleSound={sound.toggle} hint={() => {
     for (let index = 0; index < level.cells.length; index++) {
       if (state.removed.includes(index)) continue;
@@ -274,17 +295,45 @@ function Game({ level, userId, cloud, hasNext, next }: { level: PuzzleLevel; use
   }}>
     {level.version >= 3 ? <ArrowPathBoard level={level} state={state} move={move} hint={hint} disabled={paused || /conflict/i.test(status) || state.complete || (run.mistakes ?? 0) >= 3} /> : <ArrowMazeBoard level={level} state={state} move={move} />}
   </ArrowGameChrome>;
+  const found = state.matched.length / 2;
   return <>
-    <div className="puzzle-toolbar"><span className="text-xs text-ink-muted">Level {level.ordinal}</span><span className="text-xs text-ink-muted">{level.game === "pairs" ? `${Math.floor(run.moves.length / 2)} moves` : `${level.cells.length - state.removed.length} arrows left`}</span><Button size="sm" variant="ghost" onClick={() => { setPaused(!paused); void sync(); }} disabled={state.complete}>{paused ? "Continue" : "Pause"}</Button></div>
-    {paused ? <div className="puzzle-result"><p className="text-sm">Take your time. Your game is saved.</p><Button onClick={() => setPaused(false)}>Continue</Button></div> : <div className="puzzle-board" style={{ gridTemplateColumns: `repeat(${level.width}, minmax(0, 1fr))` }} aria-label="Pairs board">
-      {level.cells.map((cell, i) => {
-        const matched = state.matched.includes(i);
-        const faceUp = matched || state.open === i || revealed.includes(i);
-        return <button key={i} className="puzzle-cell" data-matched={matched} disabled={matched || state.open === i || state.complete || revealed.length > 0} aria-label={`Card ${i + 1}${faceUp ? `, ${cardFace(cell)}${matched ? ", matched" : ""}` : ", face down"}`} onClick={() => move(i)}>{faceUp ? cardFace(cell) : "?"}</button>;
-      })}
-    </div>}
-    <p className="puzzle-status" role="status">{notice || status}</p>
-    {state.complete && <div className="puzzle-result"><strong>Nicely done!</strong><p className="text-xs text-ink-muted">Level cleared. {puzzleReward(level)} XP on your first verified clear. {status.includes("verified") ? "Your result is verified." : "Your result will be verified when synced."}</p><Button onClick={next} disabled={!hasNext}>{hasNext ? "Next level" : "All levels complete"}</Button></div>}
-    <div className="puzzle-toolbar"><Button size="sm" variant="outline" onClick={restart}>Restart</Button><Button size="sm" variant="ghost" onClick={() => void sync()}>Sync</Button></div>
+    <BoardGameTools sound={sound} />
+    <section className="stage pairs-stage">
+      <div className="pairs-counts"><span>{found} of {level.cells.length / 2} pairs</span><span>{Math.floor(run.moves.length / 2)} moves{best ? `, best ${best / 2}` : ""}</span></div>
+      {state.complete ? <div className="pairs-message">
+        <DoneTick />
+        <h2>All pairs found</h2>
+        <p>{puzzleReward(level)} XP the first time you clear this level. {status.includes("verified") ? "Your result is saved." : "Your result saves when you are online."}</p>
+      </div> : paused ? <div className="pairs-message"><h2>Paused</h2><p>Take your time. Your game is saved.</p></div> : <div className="puzzle-board" style={{ gridTemplateColumns: `repeat(${level.width}, minmax(0, 1fr))` }} aria-label="Pairs board">
+        {level.cells.map((cell, i) => {
+          const matched = state.matched.includes(i);
+          const faceUp = matched || state.open === i || revealed.includes(i);
+          return <button key={i} type="button" className="puzzle-cell" style={{ "--wait": `${(i % level.width + Math.floor(i / level.width)) * 28}ms` } as CSSProperties} data-up={faceUp || undefined} data-matched={matched} disabled={matched || state.open === i || state.complete || revealed.length > 0} aria-label={`Card ${i + 1}${faceUp ? `, ${cardName(cell)}${matched ? ", matched" : ""}` : ", face down"}`} onClick={() => move(i)}><span className="card-turn" aria-hidden><i /><CardFace value={cell} /></span></button>;
+        })}
+      </div>}
+      <p className="pairs-status" role="status">{notice || status}{/pending|conflict/i.test(status) ? <button type="button" className="text-action ml-3" onClick={() => void sync()}>Save now</button> : null}</p>
+    </section>
+    <FooterBar>
+      <Button variant="outline" onClick={restart}>{state.complete ? "Play again" : "Restart"}</Button>
+      {state.complete ? <Button onClick={next} disabled={!hasNext}>{hasNext ? "Next level" : "All levels complete"}</Button> : <Button onClick={() => { setPaused(!paused); void sync(); }}>{paused ? "Continue" : "Pause"}</Button>}
+    </FooterBar>
+  </>;
+}
+
+function BoardGameTools({ game, sound }: { game?: keyof typeof boardGameInfo; sound: ReturnType<typeof useArrowSound> }) {
+  const [open, setOpen] = useState(false);
+  return <>
+    <ScreenActions>
+      <span className="game-tools">
+        {game ? <button type="button" aria-label="How to play" onClick={() => setOpen(true)}><CircleHelp size={21} aria-hidden /></button> : null}
+        <button type="button" aria-label="Sound" aria-pressed={!sound.muted} onClick={sound.toggle}>{sound.muted ? <VolumeX size={21} aria-hidden /> : <Volume2 size={21} aria-hidden />}</button>
+      </span>
+    </ScreenActions>
+    {game ? <Dialog open={open} onOpenChange={setOpen}>
+      <DialogContent>
+        <DialogTitle>How to play {boardGameInfo[game].name}</DialogTitle>
+        <DialogDescription asChild><ul className="game-how">{boardGameInfo[game].how.map(line => <li key={line}>{line}</li>)}</ul></DialogDescription>
+      </DialogContent>
+    </Dialog> : null}
   </>;
 }

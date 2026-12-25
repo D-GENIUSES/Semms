@@ -75,7 +75,7 @@ export function DataTable<T>({
             <dl className="grid grid-cols-2 gap-x-3 gap-y-2.5">
               {dataCols.map((c, index) => (
                 <div key={c.key} className={cn("min-w-0", index === 0 && "col-span-2 border-b border-line pb-2")}>
-                  <dt className={cn("mb-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-muted", index === 0 && "sr-only")}>{c.header}</dt>
+                  <dt className={cn("mb-0.5 text-xs font-semibold text-ink-muted", index === 0 && "sr-only")}>{c.header}</dt>
                   <dd className="break-words text-xs leading-relaxed">{c.cell(row)}</dd>
                 </div>
               ))}

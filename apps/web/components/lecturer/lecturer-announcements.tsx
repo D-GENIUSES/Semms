@@ -28,7 +28,7 @@ type Post = {
 };
 
 const statuses = { scheduled: "Scheduled", published: "Published", cancelled: "Cancelled", failed: "Couldn’t publish" };
-const field = "mt-1.5 block min-h-10 w-full rounded-control border border-line bg-surface-card px-3 text-sm focus-visible:outline-2 focus-visible:outline-brand-primary";
+const field = "mt-1.5 block min-h-10 w-full rounded-control border border-line-strong bg-surface-card px-3 text-sm focus-visible:outline-2 focus-visible:outline-brand-primary";
 const pageSize = 20;
 
 async function request<T>(name: string, args: Record<string, unknown>) {
@@ -128,7 +128,7 @@ export function LecturerAnnouncements({ initialCourse }: { initialCourse?: strin
               <li key={post.id} className="space-y-1.5 px-3.5 py-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="min-w-0 wrap-break-word text-sm font-semibold">{post.title}</h3>
-                  <span className="rounded-pill bg-surface-tint px-2 py-0.5 text-[11px] font-semibold">{statuses[post.status]}</span>
+                  <span className="rounded-pill bg-surface-tint px-2 py-0.5 text-xs font-semibold">{statuses[post.status]}</span>
                 </div>
                 <p className="text-xs text-ink-muted">{post.course_label ?? "Course offering"} · {showDate(post.published_at ?? post.scheduled_at ?? post.created_at)}{post.status === "published" ? ` · ${post.recipient_count} ${post.recipient_count === 1 ? "student" : "students"}` : ""}</p>
                 <p className="line-clamp-2 wrap-break-word text-sm text-ink-muted">{post.body}</p>

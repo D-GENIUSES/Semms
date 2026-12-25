@@ -1,0 +1,1330 @@
+[
+ {
+  "question_id": "gst-112-practice-q2",
+  "action": "correct",
+  "old": {
+   "prompt": "2. The number of ethnic groups in Nigeria is approximately _______.",
+   "options": [
+    "200",
+    "300",
+    "400",
+    "500"
+   ],
+   "correct": 3
+  },
+  "new": {
+   "prompt": "2. Nigeria is usually said to have more than _______ ethnic groups.",
+   "options": [
+    "25",
+    "100",
+    "250",
+    "1,000"
+   ],
+   "correct": 2,
+   "option_explanations": {
+    "0": "This is far too low.",
+    "1": "This is too low. Nigeria is one of the most varied countries in Africa.",
+    "2": "Most reference works say more than 250 ethnic groups.",
+    "3": "This is too high, even for counts that include the smallest groups."
+   }
+  },
+  "why": "The old key said 500. Reference works say more than 250.",
+  "source": "https://www.euaa.europa.eu/nigeria-country-focus/13-demographics"
+ },
+ {
+  "question_id": "gst-112-practice-q9",
+  "action": "correct",
+  "old": {
+   "prompt": "9. Which of the following is a type of culture?",
+   "options": [
+    "Material culture",
+    "Non-material culture",
+    "Physical culture",
+    "Metaphysical culture"
+   ],
+   "correct": 0
+  },
+  "new": {
+   "prompt": "9. Tools, clothes and buildings are examples of which type of culture?",
+   "options": [
+    "Material culture",
+    "Non-material culture",
+    "Physical culture",
+    "Metaphysical culture"
+   ],
+   "correct": 0,
+   "option_explanations": {
+    "0": "Material culture is made of the things people make and use.",
+    "1": "Non-material culture is made of ideas, beliefs, values and customs.",
+    "2": "This is not one of the two broad types of culture.",
+    "3": "This is not one of the two broad types of culture."
+   }
+  },
+  "why": "Two options were right.",
+  "source": "Question 5 of the same set names the two types."
+ },
+ {
+  "question_id": "gst-112-practice-q18",
+  "action": "correct",
+  "old": {
+   "prompt": "8. Which of the following is a Yoruba art form?",
+   "options": [
+    "Wood carving",
+    "Brass casting",
+    "Pottery",
+    "Textile weaving"
+   ],
+   "correct": 0
+  },
+  "new": {
+   "prompt": "8. The Yoruba ibeji twin figures are examples of which art form?",
+   "options": [
+    "Wood carving",
+    "Brass casting",
+    "Pottery",
+    "Textile weaving"
+   ],
+   "correct": 0,
+   "option_explanations": {
+    "0": "Ibeji figures are carved from wood in memory of twins.",
+    "1": "The Yoruba also cast brass, most famously at Ife, but ibeji figures are wooden.",
+    "2": "Pottery is made from clay.",
+    "3": "Weaving makes cloth, such as aso oke."
+   }
+  },
+  "why": "All four options were Yoruba arts.",
+  "source": "https://www.metmuseum.org/art/collection/search/311121"
+ },
+ {
+  "question_id": "gst-112-practice-q24",
+  "action": "correct",
+  "old": {
+   "prompt": "4. What is the name of the Bini god of thunder?",
+   "options": [
+    "Ogun",
+    "Sango",
+    "Olokun",
+    "Eshu"
+   ],
+   "correct": 2
+  },
+  "new": {
+   "prompt": "4. What is the name of the Bini god of the sea and wealth?",
+   "options": [
+    "Ogun",
+    "Sango",
+    "Olokun",
+    "Eshu"
+   ],
+   "correct": 2,
+   "option_explanations": {
+    "0": "Ogun is the god of iron and war.",
+    "1": "Sango is the Yoruba god of thunder.",
+    "2": "Olokun is the Bini god of the sea, who gives good luck, riches and children.",
+    "3": "Eshu is known as a messenger and trickster."
+   }
+  },
+  "why": "Olokun is the god of the sea, not thunder.",
+  "source": "https://edo-nation.net/relig.htm"
+ },
+ {
+  "question_id": "gst-112-practice-q26",
+  "action": "correct",
+  "old": {
+   "prompt": "6. What is the name of the Bini festival celebrating the god of fertility?",
+   "options": [
+    "Igue",
+    "Osun",
+    "Ogun",
+    "Sango"
+   ],
+   "correct": 0
+  },
+  "new": {
+   "prompt": "6. What is the name of the Bini festival at which the Oba blesses the land and his people?",
+   "options": [
+    "Igue",
+    "Osun",
+    "Ogun",
+    "Sango"
+   ],
+   "correct": 0,
+   "option_explanations": {
+    "0": "Igue is held in Benin every year. The Oba blesses the land and his people.",
+    "1": "The Osun festival is held by the Yoruba at Osogbo.",
+    "2": "Ogun is the god of iron, not the name of this festival.",
+    "3": "Sango is the Yoruba god of thunder."
+   }
+  },
+  "why": "No source links Igue with a god of fertility.",
+  "source": "https://en.wikipedia.org/wiki/Igue_festival"
+ },
+ {
+  "question_id": "gst-112-practice-q28",
+  "action": "remove",
+  "old": {
+   "prompt": "8. What is the name of the Bini goddess of beauty?",
+   "options": [
+    "Oshun",
+    "Oya",
+    "Yemaya",
+    "Elegba"
+   ],
+   "correct": 2
+  },
+  "why": "No source was found for a Bini goddess of beauty called Yemaya. Yemaya is a Yoruba water deity.",
+  "source": null
+ },
+ {
+  "question_id": "gst-112-practice-q31",
+  "action": "correct",
+  "old": {
+   "prompt": "CHAPTER 4: THE IGBO PEOPLE 1. Who are the Igbo people?",
+   "options": [
+    "An ethnic group in Southern Nigeria",
+    "An ethnic group in Northern Nigeria",
+    "A tribe in Eastern Nigeria",
+    "A clan in Western Nigeria"
+   ],
+   "correct": 0
+  },
+  "new": {
+   "prompt": "CHAPTER 4: THE IGBO PEOPLE 1. Who are the Igbo people?",
+   "options": [
+    "An ethnic group in South-Eastern Nigeria",
+    "An ethnic group in Northern Nigeria",
+    "A tribe in North-Eastern Nigeria",
+    "A clan in Western Nigeria"
+   ],
+   "correct": 0,
+   "option_explanations": {
+    "0": "The Igbo homeland is in the South-East of Nigeria.",
+    "1": "The main northern groups include the Hausa, Fulani and Kanuri.",
+    "2": "The Igbo live in the South-East, not the North-East.",
+    "3": "The Yoruba are the main group in the West. The Igbo are also much larger than a clan."
+   }
+  },
+  "why": "Two options were right.",
+  "source": "https://en.wikipedia.org/wiki/Igbo_people"
+ },
+ {
+  "question_id": "gst-112-practice-q36",
+  "action": "correct",
+  "old": {
+   "prompt": "2. What is the name of the Hausa kingdom?",
+   "options": [
+    "Hausa Kingdom",
+    "Hausa Empire",
+    "Sokoto Caliphate",
+    "Kano Emirate"
+   ],
+   "correct": 2
+  },
+  "new": {
+   "prompt": "2. What state did Usman dan Fodio's jihad create in Hausaland in the early 1800s?",
+   "options": [
+    "Hausa Kingdom",
+    "Hausa Empire",
+    "Sokoto Caliphate",
+    "Kano Emirate"
+   ],
+   "correct": 2,
+   "option_explanations": {
+    "0": "The Hausa had several city states, not one kingdom.",
+    "1": "The Hausa city states never formed one empire.",
+    "2": "The jihad that began in 1804 brought the Hausa states under the Sokoto Caliphate.",
+    "3": "Kano was one emirate inside the caliphate."
+   }
+  },
+  "why": "There was no single Hausa kingdom, so the old question had no right answer.",
+  "source": "https://en.wikipedia.org/wiki/Sokoto_Caliphate"
+ },
+ {
+  "question_id": "gst-112-practice-q38",
+  "action": "correct",
+  "old": {
+   "prompt": "4. What is the name of the Hausa god of thunder?",
+   "options": [
+    "Tsumburbura",
+    "Sango",
+    "Olokun",
+    "Eshu"
+   ],
+   "correct": 0
+  },
+  "new": {
+   "prompt": "4. Which deity was worshipped at Dala Hill in Kano before Islam?",
+   "options": [
+    "Tsumburbura",
+    "Sango",
+    "Olokun",
+    "Eshu"
+   ],
+   "correct": 0,
+   "option_explanations": {
+    "0": "Barbushe built the shrine of Tsumburbura on Dala Hill.",
+    "1": "Sango is the Yoruba god of thunder.",
+    "2": "Olokun is the Bini and Yoruba deity of the sea.",
+    "3": "Eshu is the Yoruba messenger god."
+   }
+  },
+  "why": "Tsumburbura was the deity of Dala Hill. No source calls it a god of thunder.",
+  "source": "https://en.wikipedia.org/wiki/Dalla_Hill"
+ },
+ {
+  "question_id": "gst-112-practice-q39",
+  "action": "remove",
+  "old": {
+   "prompt": "5. Which of the following is a Hausa art form?",
+   "options": [
+    "Wood carving",
+    "Brass casting",
+    "Pottery",
+    "Textile weaving"
+   ],
+   "correct": 2
+  },
+  "why": "All four options are Hausa crafts.",
+  "source": null
+ },
+ {
+  "question_id": "gst-112-practice-q40",
+  "action": "correct",
+  "old": {
+   "prompt": "6. What is the name of the Hausa festival celebrating the god of fertility?",
+   "options": [
+    "Durbar Festival",
+    "Osun",
+    "Ogun",
+    "Sango"
+   ],
+   "correct": 0
+  },
+  "new": {
+   "prompt": "6. What is the name of the Hausa horse-riding festival held at Eid?",
+   "options": [
+    "Durbar Festival",
+    "Osun",
+    "Ogun",
+    "Sango"
+   ],
+   "correct": 0,
+   "option_explanations": {
+    "0": "The Durbar marks Eid el-Fitr and Eid el-Kabir with a parade of riders before the Emir.",
+    "1": "Osun is a Yoruba river goddess with a festival at Osogbo.",
+    "2": "Ogun is the Yoruba god of iron.",
+    "3": "Sango is the Yoruba god of thunder."
+   }
+  },
+  "why": "The Durbar is held at Eid. It has nothing to do with a god of fertility.",
+  "source": "https://ich.unesco.org/en/RL/durbar-in-kano-01895"
+ },
+ {
+  "question_id": "gst-112-practice-q42",
+  "action": "correct",
+  "old": {
+   "prompt": "8. What is the name of the Hausa goddess of beauty?",
+   "options": [
+    "Oshun",
+    "Oya",
+    "Yemaya",
+    "Inna"
+   ],
+   "correct": 3
+  },
+  "new": {
+   "prompt": "8. Which spirit do the Maguzawa, the Hausa who kept the old religion, call the mother of all spirits?",
+   "options": [
+    "Oshun",
+    "Oya",
+    "Yemaya",
+    "Inna"
+   ],
+   "correct": 3,
+   "option_explanations": {
+    "0": "Oshun is a Yoruba river goddess.",
+    "1": "Oya is a Yoruba goddess of wind and storms.",
+    "2": "Yemaya is a Yoruba water goddess.",
+    "3": "In Bori belief, Inna is called the mother of all spirits."
+   }
+  },
+  "why": "Inna is a Bori spirit. No source calls her a goddess of beauty.",
+  "source": "https://en.wikipedia.org/wiki/Bori_religion"
+ },
+ {
+  "question_id": "gst-112-practice-q44",
+  "action": "correct",
+  "old": {
+   "prompt": "2. Who founded the Kanem-Bornu Empire?",
+   "options": [
+    "Kanem",
+    "Bornu",
+    "Mai Idris Alooma",
+    "Rabih az-Zubayr"
+   ],
+   "correct": 2
+  },
+  "new": {
+   "prompt": "2. Which mai ruled Kanem-Bornu at its height in the late 1500s?",
+   "options": [
+    "Mai Dunama Dabbalemi",
+    "Mai Ali Gaji",
+    "Mai Idris Alooma",
+    "Rabih az-Zubayr"
+   ],
+   "correct": 2,
+   "option_explanations": {
+    "0": "Dunama Dabbalemi ruled Kanem in the 1200s.",
+    "1": "Ali Gaji ruled Bornu in the late 1400s and built Ngazargamu.",
+    "2": "Idris Alooma ruled from about 1570 to about 1603, when the empire was at its strongest.",
+    "3": "Rabih was a Sudanese warlord who conquered Bornu in the 1890s."
+   }
+  },
+  "why": "Idris Alooma did not found the empire. It is several centuries older.",
+  "source": "https://en.wikipedia.org/wiki/Idris_Alooma"
+ },
+ {
+  "question_id": "gst-112-practice-q48",
+  "action": "remove",
+  "old": {
+   "prompt": "6. What was the name of the Kanem-Bornu Empire's military force?",
+   "options": [
+    "Janjaweed",
+    "Hausa militia",
+    "Fulani cavalry",
+    "Kanem-Bornu army"
+   ],
+   "correct": 3
+  },
+  "why": "The answer only repeats the name of the empire.",
+  "source": null
+ },
+ {
+  "question_id": "gst-112-practice-q50",
+  "action": "remove",
+  "old": {
+   "prompt": "8. What was the name of the Kanem-Bornu goddess of beauty?",
+   "options": [
+    "Oshun",
+    "Oya",
+    "Yemaya",
+    "Aisha"
+   ],
+   "correct": 3
+  },
+  "why": "Kanem-Bornu was a Muslim empire. No source was found for a goddess called Aisha.",
+  "source": null
+ },
+ {
+  "question_id": "gst-112-practice-q52",
+  "action": "remove",
+  "old": {
+   "prompt": "10. What was the name of the Kanem-Bornu god of wisdom?",
+   "options": [
+    "Orunmila",
+    "Ogun",
+    "Olokun",
+    "Mai Idris Alooma"
+   ],
+   "correct": 3
+  },
+  "why": "Idris Alooma was a Muslim king, not a god.",
+  "source": "https://en.wikipedia.org/wiki/Idris_Alooma"
+ },
+ {
+  "question_id": "gst-112-practice-q55",
+  "action": "correct",
+  "old": {
+   "prompt": "3. Who founded the Nupe kingdom?",
+   "options": [
+    "Etsu Nupe",
+    "Oduduwa",
+    "Oba Ozolua",
+    "Usman dan Fodio"
+   ],
+   "correct": 0
+  },
+  "new": {
+   "prompt": "3. Who founded the Nupe kingdom?",
+   "options": [
+    "Tsoede (Edegi)",
+    "Oduduwa",
+    "Oba Ozolua",
+    "Usman dan Fodio"
+   ],
+   "correct": 0,
+   "option_explanations": {
+    "0": "Nupe tradition names Tsoede, also called Edegi, as the first Etsu.",
+    "1": "Oduduwa is the ancestor of the Yoruba kings.",
+    "2": "Ozolua was an Oba of Benin.",
+    "3": "Usman dan Fodio founded the Sokoto Caliphate."
+   }
+  },
+  "why": "Etsu Nupe is the king's title, not a person.",
+  "source": "https://en.wikipedia.org/wiki/Nupe_people"
+ },
+ {
+  "question_id": "gst-112-practice-q56",
+  "action": "correct",
+  "old": {
+   "prompt": "4. What is the name of the Nupe god of thunder?",
+   "options": [
+    "Soko",
+    "Sango",
+    "Olokun",
+    "Eshu"
+   ],
+   "correct": 0
+  },
+  "new": {
+   "prompt": "4. What is the Nupe name for God, the Supreme Being?",
+   "options": [
+    "Soko",
+    "Sango",
+    "Olokun",
+    "Eshu"
+   ],
+   "correct": 0,
+   "option_explanations": {
+    "0": "The Nupe call the Supreme Being Soko, a name linked with the sky.",
+    "1": "Sango is the Yoruba god of thunder.",
+    "2": "Olokun is the Bini and Yoruba deity of the sea.",
+    "3": "Eshu is the Yoruba messenger god."
+   }
+  },
+  "why": "Soko is the Supreme Being, not a god of thunder.",
+  "source": "https://ajol.info/index.php/ijrs/article/view/266996/251938"
+ },
+ {
+  "question_id": "gst-112-practice-q57",
+  "action": "correct",
+  "old": {
+   "prompt": "5. Which of the following is a Nupe art form?",
+   "options": [
+    "Wood carving",
+    "Brass casting",
+    "Pottery",
+    "Textile weaving"
+   ],
+   "correct": 2
+  },
+  "new": {
+   "prompt": "5. The carved stools and doors of the Nupe are examples of which art form?",
+   "options": [
+    "Wood carving",
+    "Brass casting",
+    "Pottery",
+    "Textile weaving"
+   ],
+   "correct": 0,
+   "option_explanations": {
+    "0": "The Nupe are well known for wooden stools and doors with carved patterns.",
+    "1": "The Nupe also work brass at Bida, but the stools and doors are wooden.",
+    "2": "Pottery is made from clay.",
+    "3": "Weaving makes cloth."
+   }
+  },
+  "why": "All four options were Nupe arts.",
+  "source": "https://en.wikipedia.org/wiki/Nupe_people"
+ },
+ {
+  "question_id": "gst-112-practice-q58",
+  "action": "remove",
+  "old": {
+   "prompt": "6. What is the name of the Nupe festival celebrating the god of fertility?",
+   "options": [
+    "Etsu Nupe Festival",
+    "Osun",
+    "Ogun",
+    "Sango"
+   ],
+   "correct": 0
+  },
+  "why": "No source was found for a Nupe fertility god's festival with this name.",
+  "source": null
+ },
+ {
+  "question_id": "gst-112-practice-q60",
+  "action": "remove",
+  "old": {
+   "prompt": "8. What is the name of the Nupe goddess of beauty?",
+   "options": [
+    "Oshun",
+    "Oya",
+    "Yemaya",
+    "Ebe"
+   ],
+   "correct": 3
+  },
+  "why": "No source was found for a Nupe goddess called Ebe.",
+  "source": null
+ },
+ {
+  "question_id": "gst-112-practice-q62",
+  "action": "correct",
+  "old": {
+   "prompt": "10. What is the name of the Nupe god of wisdom?",
+   "options": [
+    "Orunmila",
+    "Ogun",
+    "Olokun",
+    "Etsu Nupe"
+   ],
+   "correct": 3
+  },
+  "new": {
+   "prompt": "10. What is the title of the king of the Nupe?",
+   "options": [
+    "Orunmila",
+    "Ogun",
+    "Olokun",
+    "Etsu Nupe"
+   ],
+   "correct": 3,
+   "option_explanations": {
+    "0": "Orunmila is the Yoruba god of wisdom.",
+    "1": "Ogun is the Yoruba god of iron.",
+    "2": "Olokun is the Bini and Yoruba deity of the sea.",
+    "3": "The Nupe king has been called Etsu since Tsoede."
+   }
+  },
+  "why": "Etsu Nupe is the king, not a god of wisdom.",
+  "source": "https://en.wikipedia.org/wiki/Nupe_people"
+ },
+ {
+  "question_id": "gst-112-practice-q63",
+  "action": "correct",
+  "old": {
+   "prompt": "CHAPTER 8: THE IGALA PEOPLE 1. Who are the Igala people?",
+   "options": [
+    "An ethnic group in Southern Nigeria",
+    "An ethnic group in Northern Nigeria",
+    "A tribe in Eastern Nigeria",
+    "A clan in Western Nigeria"
+   ],
+   "correct": 0
+  },
+  "new": {
+   "prompt": "CHAPTER 8: THE IGALA PEOPLE 1. Who are the Igala people?",
+   "options": [
+    "An ethnic group in South-Western Nigeria",
+    "An ethnic group in North-Central Nigeria",
+    "A tribe in South-Eastern Nigeria",
+    "A clan in Western Nigeria"
+   ],
+   "correct": 1,
+   "option_explanations": {
+    "0": "The Yoruba are the main group in the South-West.",
+    "1": "The Igala live east of the meeting point of the Niger and the Benue, in Kogi State. Their capital is Idah.",
+    "2": "The Igbo are the main group in the South-East. The Igala live further north.",
+    "3": "The Igala are a large people with their own kingdom, not a clan."
+   }
+  },
+  "why": "The old key placed the Igala in the south.",
+  "source": "https://en.wikipedia.org/wiki/Igala_Kingdom"
+ },
+ {
+  "question_id": "gst-112-practice-q65",
+  "action": "correct",
+  "old": {
+   "prompt": "3. Who founded the Igala kingdom?",
+   "options": [
+    "Igala Mela",
+    "Oduduwa",
+    "Oba Ozolua",
+    "Usman dan Fodio"
+   ],
+   "correct": 0
+  },
+  "new": {
+   "prompt": "3. Who founded the Igala kingdom?",
+   "options": [
+    "Abutu Eje",
+    "Oduduwa",
+    "Oba Ozolua",
+    "Usman dan Fodio"
+   ],
+   "correct": 0,
+   "option_explanations": {
+    "0": "Abutu Eje is named as the founder of the Igala royal line.",
+    "1": "Oduduwa is the ancestor of the Yoruba kings.",
+    "2": "Ozolua was an Oba of Benin.",
+    "3": "Usman dan Fodio founded the Sokoto Caliphate."
+   }
+  },
+  "why": "The Igala Mela are nine high officials, not the founder.",
+  "source": "https://en.wikipedia.org/wiki/Igala_Kingdom"
+ },
+ {
+  "question_id": "gst-112-practice-q68",
+  "action": "remove",
+  "old": {
+   "prompt": "3. Who founded the Jukun kingdom?",
+   "options": [
+    "Jukun Leader",
+    "Oduduwa",
+    "Oba Ozolua",
+    "Usman dan Fodio"
+   ],
+   "correct": 0
+  },
+  "why": "The answer, Jukun Leader, is not a person's name.",
+  "source": null
+ },
+ {
+  "question_id": "gst-112-practice-q69",
+  "action": "remove",
+  "old": {
+   "prompt": "4. What is the name of the Jukun god of thunder?",
+   "options": [
+    "Mbuku",
+    "Sango",
+    "Olokun",
+    "Eshu"
+   ],
+   "correct": 0
+  },
+  "why": "No source was found for a Jukun thunder god called Mbuku.",
+  "source": null
+ },
+ {
+  "question_id": "gst-112-practice-q70",
+  "action": "remove",
+  "old": {
+   "prompt": "5. Which of the following is a Jukun art form?",
+   "options": [
+    "Wood carving",
+    "Brass casting",
+    "Pottery",
+    "Textile weaving"
+   ],
+   "correct": 2
+  },
+  "why": "More than one option is a Jukun craft.",
+  "source": "https://dice.missouri.edu/assets/docs/niger-congo/Jukun.pdf"
+ },
+ {
+  "question_id": "gst-112-practice-q71",
+  "action": "remove",
+  "old": {
+   "prompt": "6. What is the name of the Jukun festival celebrating the god of fertility?",
+   "options": [
+    "Jukun Festival",
+    "Osun",
+    "Ogun",
+    "Sango"
+   ],
+   "correct": 0
+  },
+  "why": "The answer only repeats the name of the people.",
+  "source": null
+ },
+ {
+  "question_id": "gst-112-practice-q72",
+  "action": "keep",
+  "old": {
+   "prompt": "7. Which of the following is a characteristic of Jukun culture?",
+   "options": [
+    "Patrilineal descent",
+    "Matrilineal descent",
+    "Bilateral descent",
+    "Unilineal descent"
+   ],
+   "correct": 0
+  },
+  "new": {
+   "prompt": "7. Which of the following is a characteristic of Jukun culture?",
+   "options": [
+    "Patrilineal descent",
+    "Matrilineal descent",
+    "Bilateral descent",
+    "Unilineal descent"
+   ],
+   "correct": 0,
+   "option_explanations": {
+    "0": "Descent among the Jukun is traced through the father's line.",
+    "1": "This would trace descent through the mother's line.",
+    "2": "This would trace descent equally through both parents.",
+    "3": "This only says that one line is used. Patrilineal is the exact answer because it names the line."
+   }
+  },
+  "why": "A University of Missouri study of the Jukun says that descent is patrilineal, so the key stands.",
+  "source": "https://dice.missouri.edu/assets/docs/niger-congo/Jukun.pdf"
+ },
+ {
+  "question_id": "gst-112-practice-q73",
+  "action": "remove",
+  "old": {
+   "prompt": "8. What is the name of the Jukun goddess of beauty?",
+   "options": [
+    "Oshun",
+    "Oya",
+    "Yemaya",
+    "Kumbo"
+   ],
+   "correct": 3
+  },
+  "why": "No source was found for a Jukun goddess called Kumbo.",
+  "source": null
+ },
+ {
+  "question_id": "gst-112-practice-q75",
+  "action": "remove",
+  "old": {
+   "prompt": "10. What is the name of the Jukun god of wisdom?",
+   "options": [
+    "Orunmila",
+    "Ogun",
+    "Olokun",
+    "Jukun Leader"
+   ],
+   "correct": 3
+  },
+  "why": "The answer, Jukun Leader, is not a god.",
+  "source": null
+ },
+ {
+  "question_id": "gst-112-practice-q76",
+  "action": "correct",
+  "old": {
+   "prompt": "CHAPTER 10: THE TIV PEOPLE 1. Who are the Tiv people?",
+   "options": [
+    "An ethnic group in Southern Nigeria",
+    "An ethnic group in Northern Nigeria",
+    "A tribe in Eastern Nigeria",
+    "A clan in Western Nigeria"
+   ],
+   "correct": 0
+  },
+  "new": {
+   "prompt": "CHAPTER 10: THE TIV PEOPLE 1. Who are the Tiv people?",
+   "options": [
+    "An ethnic group in South-Western Nigeria",
+    "An ethnic group in North-Central Nigeria",
+    "A tribe in South-Eastern Nigeria",
+    "A clan in Western Nigeria"
+   ],
+   "correct": 1,
+   "option_explanations": {
+    "0": "The Yoruba are the main group in the South-West.",
+    "1": "Most Tiv live in Benue State, in the North-Central zone.",
+    "2": "The Igbo are the main group in the South-East.",
+    "3": "The Tiv number in the millions, so they are not a clan."
+   }
+  },
+  "why": "The old key placed the Tiv in the south.",
+  "source": "https://wikiwand.com/en/articles/Tiv_people"
+ },
+ {
+  "question_id": "gst-112-practice-q77",
+  "action": "correct",
+  "old": {
+   "prompt": "2. What is the name of the Tiv kingdom?",
+   "options": [
+    "Tiv Kingdom",
+    "Tiv Empire",
+    "MINDA Kingdom",
+    "Sankera Kingdom"
+   ],
+   "correct": 2
+  },
+  "new": {
+   "prompt": "2. What is the title of the king whom the Tiv first installed in the 1940s?",
+   "options": [
+    "Etsu Nupe",
+    "Attah of Igala",
+    "Tor Tiv",
+    "Aku Uka"
+   ],
+   "correct": 2,
+   "option_explanations": {
+    "0": "Etsu Nupe is the king of the Nupe.",
+    "1": "The Attah is the king of the Igala.",
+    "2": "The Tiv had no single king before the British period. The first Tor Tiv was installed in the 1940s.",
+    "3": "The Aku Uka is the king of the Jukun of Wukari."
+   }
+  },
+  "why": "The Tiv had no kingdom before colonial rule.",
+  "source": "https://wikiwand.com/en/articles/Tiv_people"
+ },
+ {
+  "question_id": "gst-112-practice-q78",
+  "action": "remove",
+  "old": {
+   "prompt": "3. Who founded the Tiv kingdom?",
+   "options": [
+    "Tiv Leader",
+    "Oduduwa",
+    "Oba Ozolua",
+    "Usman dan Fodio"
+   ],
+   "correct": 0
+  },
+  "why": "The answer, Tiv Leader, is not a person's name, and the Tiv had no early kingdom.",
+  "source": "https://wikiwand.com/en/articles/Tiv_people"
+ },
+ {
+  "question_id": "gst-112-practice-q79",
+  "action": "correct",
+  "old": {
+   "prompt": "4. What is the name of the Tiv god of thunder?",
+   "options": [
+    "Aondo",
+    "Sango",
+    "Olokun",
+    "Eshu"
+   ],
+   "correct": 0
+  },
+  "new": {
+   "prompt": "4. What is the Tiv name for the Creator and sky god?",
+   "options": [
+    "Aondo",
+    "Sango",
+    "Olokun",
+    "Eshu"
+   ],
+   "correct": 0,
+   "option_explanations": {
+    "0": "Aondo is the Creator among the Tiv, and the name refers to the sky.",
+    "1": "Sango is the Yoruba god of thunder.",
+    "2": "Olokun is the Bini and Yoruba deity of the sea.",
+    "3": "Eshu is the Yoruba messenger god."
+   }
+  },
+  "why": "Aondo is the Creator, not a god of thunder.",
+  "source": "https://sk.sagepub.com/ency/edvol/embed/africanreligion/chpt/tiv"
+ },
+ {
+  "question_id": "gst-112-practice-q80",
+  "action": "correct",
+  "old": {
+   "prompt": "5. Which of the following is a Tiv art form?",
+   "options": [
+    "Wood carving",
+    "Brass casting",
+    "Pottery",
+    "Textile weaving"
+   ],
+   "correct": 2
+  },
+  "new": {
+   "prompt": "5. The Tiv a'nger cloth, with its black and white stripes, is an example of which art form?",
+   "options": [
+    "Wood carving",
+    "Brass casting",
+    "Pottery",
+    "Textile weaving"
+   ],
+   "correct": 3,
+   "option_explanations": {
+    "0": "Wood carving shapes wood, not cloth.",
+    "1": "Brass casting shapes metal.",
+    "2": "Pottery is made from clay.",
+    "3": "A'nger is a woven cloth and is the best-known Tiv dress."
+   }
+  },
+  "why": "More than one option was right.",
+  "source": "https://wikiwand.com/en/articles/Tiv_people"
+ },
+ {
+  "question_id": "gst-112-practice-q81",
+  "action": "remove",
+  "old": {
+   "prompt": "6. What is the name of the Tiv festival celebrating the god of fertility?",
+   "options": [
+    "Tiv Festival",
+    "Osun",
+    "Ogun",
+    "Sango"
+   ],
+   "correct": 0
+  },
+  "why": "The answer only repeats the name of the people.",
+  "source": null
+ },
+ {
+  "question_id": "gst-112-practice-q83",
+  "action": "remove",
+  "old": {
+   "prompt": "8. What is the name of the Tiv goddess of beauty?",
+   "options": [
+    "Oshun",
+    "Oya",
+    "Yemaya",
+    "Kwase"
+   ],
+   "correct": 3
+  },
+  "why": "Kwase is an ordinary Tiv word for a woman. No source was found for a goddess with this name.",
+  "source": null
+ },
+ {
+  "question_id": "gst-112-practice-q85",
+  "action": "remove",
+  "old": {
+   "prompt": "10. What is the name of the Tiv god of wisdom?",
+   "options": [
+    "Orunmila",
+    "Ogun",
+    "Olokun",
+    "Tiv Leader"
+   ],
+   "correct": 3
+  },
+  "why": "The answer, Tiv Leader, is not a god.",
+  "source": null
+ },
+ {
+  "question_id": "ges-112-2021-2022-q68",
+  "action": "correct",
+  "old": {
+   "prompt": "JESUS CHRIST WAS BORN AROUND",
+   "options": [
+    "10-5BCE",
+    "6BCE-4 CE",
+    "6BCE � 4BCE",
+    "10 -14 CE"
+   ],
+   "correct": 1
+  },
+  "new": {
+   "prompt": "JESUS CHRIST WAS BORN AROUND",
+   "options": [
+    "10-5 BCE",
+    "6 BCE-4 CE",
+    "6 BCE-4 BCE",
+    "10-14 CE"
+   ],
+   "correct": 2,
+   "option_explanations": {
+    "0": "This starts too early for most scholars.",
+    "1": "This runs on after Herod the Great died, about 4 BCE. Jesus was born while Herod was king.",
+    "2": "Most scholars accept a date between 6 and 4 BCE, before the death of Herod the Great.",
+    "3": "Herod the Great had been dead for years by then."
+   }
+  },
+  "why": "Most scholars say 6 to 4 BCE. The dash in that option was also broken.",
+  "source": "https://en.wikipedia.org/wiki/Date_of_the_birth_of_Jesus"
+ },
+ {
+  "question_id": "ges-112-2021-2022-q79",
+  "action": "correct",
+  "old": {
+   "prompt": "ACCORDING TO ___________, RELIGION IS THE FEELINGS OF ABSOLUTE DEPENDENCE",
+   "options": [
+    "PETER INNOCENT",
+    "SOLOMON ADEBOLA",
+    "OLUGBENGA EFUNTADE",
+    "PAUL TILLICH"
+   ],
+   "correct": 3
+  },
+  "new": {
+   "prompt": "ACCORDING TO ___________, RELIGION IS THE FEELING OF ABSOLUTE DEPENDENCE",
+   "options": [
+    "PETER INNOCENT",
+    "SOLOMON ADEBOLA",
+    "OLUGBENGA EFUNTADE",
+    "FRIEDRICH SCHLEIERMACHER"
+   ],
+   "correct": 3,
+   "option_explanations": {
+    "0": "This phrase does not come from this writer.",
+    "1": "This phrase does not come from this writer.",
+    "2": "This phrase does not come from this writer.",
+    "3": "Schleiermacher, a German theologian, described religion as the feeling of absolute dependence on God."
+   }
+  },
+  "why": "The phrase is Schleiermacher's. Paul Tillich spoke of ultimate concern.",
+  "source": "https://people.bu.edu/wwildman/bce/mwt_themes_470_schleiermacher.htm"
+ },
+ {
+  "question_id": "gst-111-practice-q32",
+  "action": "correct",
+  "old": {
+   "prompt": "33. Which communication method does not require any language to understand?",
+   "options": [
+    "Verbal",
+    "Non-Verbal",
+    "Visual",
+    "None of these"
+   ],
+   "correct": 2
+  },
+  "new": {
+   "prompt": "33. Which communication method does not require any language to understand?",
+   "options": [
+    "Verbal",
+    "Non-Verbal",
+    "Written",
+    "None of these"
+   ],
+   "correct": 1,
+   "option_explanations": {
+    "0": "Verbal communication uses spoken words.",
+    "1": "Gestures, facial expressions and posture carry meaning without words.",
+    "2": "Written communication uses words on a page.",
+    "3": "Non-verbal communication needs no language, so there is a right answer."
+   }
+  },
+  "why": "Visual communication is one part of non-verbal communication, so two options were right.",
+  "source": "General reference"
+ },
+ {
+  "question_id": "gst-111-practice-q34",
+  "action": "correct",
+  "old": {
+   "prompt": "35. Identify the noun(s): Radhika went to the park for a picnic.",
+   "options": [
+    "Radhika and picnic",
+    "park and picnic",
+    "Radhika and Park",
+    "went"
+   ],
+   "correct": 2
+  },
+  "new": {
+   "prompt": "35. Identify the noun(s): Radhika went to the park for a picnic.",
+   "options": [
+    "Radhika, park and picnic",
+    "park and picnic",
+    "Radhika and park",
+    "went"
+   ],
+   "correct": 0,
+   "option_explanations": {
+    "0": "Radhika names a person, park names a place and picnic names an event.",
+    "1": "This leaves out Radhika, which is a proper noun.",
+    "2": "This leaves out picnic, which names an event.",
+    "3": "Went is a verb."
+   }
+  },
+  "why": "No option listed all three nouns.",
+  "source": "Grammar"
+ },
+ {
+  "question_id": "chm-101-source-practice-q24",
+  "action": "correct",
+  "old": {
+   "prompt": "A strong acid of pH 6 is diluted tenfold, with water autoionisation negligible. Find its new pH.",
+   "options": [
+    "7",
+    "5",
+    "6",
+    "8"
+   ],
+   "correct": 0
+  },
+  "new": {
+   "prompt": "A strong acid of pH 4 is diluted tenfold, with water autoionisation negligible. Find its new pH.",
+   "options": [
+    "7",
+    "5",
+    "4",
+    "8"
+   ],
+   "correct": 1,
+   "option_explanations": {
+    "0": "Dilution moves the pH towards 7, but a tenfold dilution moves it by only one unit here.",
+    "1": "The H⁺ concentration falls from 10⁻⁴ to 10⁻⁵ mol/dm³, so the pH rises from 4 to 5.",
+    "2": "The pH would stay at 4 only if the acid were not diluted.",
+    "3": "Diluting an acid with water can never make it alkaline."
+   }
+  },
+  "why": "At pH 6 the H⁺ from water cannot be ignored. The true answer there is about 6.8, which was not an option.",
+  "source": "Calculated: 10⁻⁴ ÷ 10 = 10⁻⁵, and −log₁₀(10⁻⁵) = 5"
+ },
+ {
+  "question_id": "gst-201-philosophy-chapter-3-q10",
+  "action": "correct",
+  "old": {
+   "prompt": "Training is distinguished from education as:",
+   "options": [
+    "Thinking vs. doing learning",
+    "Theoretical vs. practical",
+    "Formal vs. informal",
+    "Individual vs. group"
+   ],
+   "correct": 0
+  },
+  "new": {
+   "prompt": "Training is distinguished from education as:",
+   "options": [
+    "Learning to do vs. learning to think",
+    "Theoretical vs. practical",
+    "Formal vs. informal",
+    "Individual vs. group"
+   ],
+   "correct": 0,
+   "option_explanations": {
+    "0": "Training builds the skill to do a task. Education develops thinking and understanding.",
+    "1": "This is reversed. Training is the practical side.",
+    "2": "Both training and education can be formal or informal.",
+    "3": "Both can be given to one person or to a group."
+   }
+  },
+  "why": "The wording was the wrong way round. The key stays the same.",
+  "source": "Wording only"
+ },
+ {
+  "question_id": "gst-201-philosophy-chapter-5-q17",
+  "action": "keep",
+  "old": {
+   "prompt": "Biblical education aims for:",
+   "options": [
+    "Present life only",
+    "Future life only",
+    "Present and future life",
+    "Neither present nor future"
+   ],
+   "correct": 2
+  },
+  "new": {
+   "prompt": "Biblical education aims for:",
+   "options": [
+    "Present life only",
+    "Future life only",
+    "Present and future life",
+    "Neither present nor future"
+   ],
+   "correct": 2,
+   "option_explanations": {
+    "0": "This leaves out the life to come.",
+    "1": "This leaves out useful service in this life.",
+    "2": "The chapter teaches that true education prepares a person for this life and the life to come.",
+    "3": "Biblical education aims for both."
+   }
+  },
+  "why": "The key is right. My earlier flag was a mistake.",
+  "source": "The chapter's own questions"
+ },
+ {
+  "question_id": "gst-201-philosophy-chapter-8-q19",
+  "action": "remove",
+  "old": {
+   "prompt": "The FIRE writing concept includes:",
+   "options": [
+    "Focus, Identify, Reframe, Exchange",
+    "Form, Interpret, Review, Edit",
+    "Find, Inquire, Research, Express",
+    "Frame, Investigate, Relate, Examine"
+   ],
+   "correct": 0
+  },
+  "why": "No reference gives this meaning of FIRE. Put it back only if the course handout has it.",
+  "source": null
+ },
+ {
+  "question_id": "gst-201-philosophy-chapter-10-q8",
+  "action": "correct",
+  "old": {
+   "prompt": "Aristotle’s concept of “form” and “matter” proposed that:",
+   "options": [
+    "Only forms have reality",
+    "Form cannot exist without matter",
+    "Matter can exist without form",
+    "Both form and matter constitute reality"
+   ],
+   "correct": 3
+  },
+  "new": {
+   "prompt": "Aristotle’s concept of “form” and “matter” proposed that:",
+   "options": [
+    "Only forms have reality",
+    "Only matter has reality",
+    "Matter can exist without form",
+    "Both form and matter constitute reality"
+   ],
+   "correct": 3,
+   "option_explanations": {
+    "0": "This is closer to Plato, who gave the Forms the highest reality.",
+    "1": "Aristotle did not reduce things to matter alone.",
+    "2": "For Aristotle, a thing is always matter with some form.",
+    "3": "Aristotle held that every physical object is a compound of matter and form."
+   }
+  },
+  "why": "The old option B, that form cannot exist without matter, was also close to Aristotle's view.",
+  "source": "https://plato.stanford.edu/entries/form-matter/"
+ },
+ {
+  "question_id": "gst-201-philosophy-chapter-10-q15",
+  "action": "correct",
+  "old": {
+   "prompt": "Neo-Scholasticism emerged as a response to:",
+   "options": [
+    "The Protestant Reformation",
+    "The rediscovery of Aristotle’s writings",
+    "The Scientific Revolution",
+    "The Enlightenment period"
+   ],
+   "correct": 1
+  },
+  "new": {
+   "prompt": "Medieval Scholasticism grew mainly as a response to:",
+   "options": [
+    "The Protestant Reformation",
+    "The rediscovery of Aristotle’s writings",
+    "The Scientific Revolution",
+    "The Enlightenment period"
+   ],
+   "correct": 1,
+   "option_explanations": {
+    "0": "The Reformation came in the 1500s, after Scholasticism had flourished.",
+    "1": "From the 1100s, Aristotle's works returned to Western Europe, and thinkers such as Thomas Aquinas joined them to Christian teaching.",
+    "2": "The Scientific Revolution came in the 1500s and 1600s.",
+    "3": "The Enlightenment came in the 1700s. Neo-Scholasticism, the later revival, answered modern thought of this kind."
+   }
+  },
+  "why": "Neo-Scholasticism was a revival in the 1800s that answered modern philosophy. The old key describes medieval Scholasticism.",
+  "source": "https://www.catholic.com/encyclopedia/neo-scholasticism"
+ },
+ {
+  "question_id": "gst-201-philosophy-chapter-10-q17",
+  "action": "remove",
+  "old": {
+   "prompt": "Neo-Scholasticism’s primary educational goal is to:",
+   "options": [
+    "Promote radical social change",
+    "Produce professionals and scientists",
+    "Encourage religious mysticism only",
+    "Reject all traditional knowledge"
+   ],
+   "correct": 1
+  },
+  "why": "No source was found that gives this as the goal of Neo-Scholasticism.",
+  "source": "https://www.catholic.com/encyclopedia/neo-scholasticism"
+ },
+ {
+  "question_id": "gst-112-practice-q43",
+  "action": "correct",
+  "old": {
+   "prompt": "Here’s the continuation with the remaining chapters formatted as before: CHAPTER 6: THE KANEM-BORNU EMPIRE 1. What was the Kanem-Bornu Empire?",
+   "options": [
+    "A kingdom in Southern Nigeria",
+    "An empire in Northern Nigeria",
+    "A tribe in Eastern Nigeria",
+    "A clan in Western Nigeria"
+   ],
+   "correct": 1
+  },
+  "new": {
+   "prompt": "1. What was the Kanem-Bornu Empire?",
+   "options": [
+    "A kingdom in Southern Nigeria",
+    "An empire in Northern Nigeria",
+    "A tribe in Eastern Nigeria",
+    "A clan in Western Nigeria"
+   ],
+   "correct": 1,
+   "option_explanations": {
+    "0": "It was in the north-east, around Lake Chad.",
+    "1": "Kanem-Bornu was an empire around Lake Chad, in what is now northern Nigeria and Chad.",
+    "2": "It was an empire, not a tribe, and it was not in the east.",
+    "3": "It was not a clan, and it was not in the west."
+   }
+  },
+  "why": "The question text had leftover words from the program that wrote the set.",
+  "source": "Wording only. The answer did not change."
+ }
+]

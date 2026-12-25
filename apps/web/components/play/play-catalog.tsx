@@ -1,35 +1,89 @@
 "use client";
+
+import { Clock, Trophy, Users } from "lucide-react";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
-import { useProfile, useMyLiveBattle, usePuzzleLibrary } from "@semms/api/react";
+import { useProfile, useMyLiveBattle, usePuzzleLibrary, useLeaderboard } from "@semms/api/react";
+import { formatNumber, formatXp } from "@semms/core";
+import { InvitationsPanel } from "@/components/battle/invitations-panel";
 import { LiveResumeCard } from "@/components/battle/live-resume-card";
+import { Button } from "@/components/ui/button";
+import { Avatar } from "@/components/ui/avatar";
+import { Group, IconLead, Row, RowValue, Screen } from "@/components/ui/list";
+import type { PuzzleGame } from "@semms/core";
 import { GameIcon } from "./game-icon";
 import "./play.css";
 
+const games: { game: PuzzleGame; name: string; copy: string }[] = [
+  { game: "ayo", name: "Ayo", copy: "Sow the seeds and beat the computer" },
+  { game: "lights", name: "Lights on", copy: "Light up every window in the hostel" },
+  { game: "words", name: "Word hunt", copy: "Read the clue, then find the word" },
+  { game: "pour", name: "Pour", copy: "Sort the colours into their tubes" },
+  { game: "target", name: "Target", copy: "Use every number to make the target" },
+  { game: "arrows", name: "Arrow maze", copy: "Clear the way, one arrow at a time" },
+  { game: "pairs", name: "Pairs", copy: "Turn over cards and find the matches" },
+];
+
 export function PlayCatalog() {
   const profile = useProfile();
-  return <PlayCatalogContent userId={profile.data?.id ?? ""} />;
+  return <PlayCatalogContent userId={profile.data?.id ?? ""} name={profile.data?.display_name ?? "You"} avatar={profile.data?.avatar_path} />;
 }
-function PlayCatalogContent({ userId }: { userId: string }) {
+
+function PlayCatalogContent({ userId, name, avatar }: { userId: string; name: string; avatar?: string | null }) {
   const library = usePuzzleLibrary(userId);
   const live = useMyLiveBattle();
-  return <div className="play-hub">
-    <header><h1>Play</h1><p className="text-sm text-ink-muted">A little challenge. A fresh mind.</p></header>
-    {live.data && <LiveResumeCard live={live.data} />}
-    <div className="play-catalog">
-      {([{ game: "arrows", name: "Arrows", copy: "Clear the way, one arrow at a time." }, { game: "pairs", name: "Pairs", copy: "More cards as you climb. How many can you remember?" }] as const).map(({ game, name, copy }) => {
-        const levels = library.data?.levels.filter(l => l.game === game) ?? [];
-        if (library.isSuccess && !levels.length) return null;
-        const completed = levels.filter(l => library.data?.progress.some(r => r.level_id === l.id)).length;
-        return <Link key={game} href={`/play/${game}`} prefetch={false} className="play-game-card"><GameIcon game={game} /><strong>{name}</strong><span>{copy}</span><small>{levels.length ? `${completed}/${levels.length} levels · Solo · Earn XP` : "Quick puzzle · Solo"}</small></Link>;
-      })}
-      <Link href="/battles/lobby" prefetch={false} className="play-game-card play-battle-card"><GameIcon game="battles" /><strong>Battles</strong><span>Challenge a classmate. Put your knowledge to work.</span><small>Course quizzes · 1v1</small></Link>
-    </div>
-    {library.data?.runs.filter(r => !r.completed && r.moves.length > 0 && library.data.levels.some(l => l.id === r.level_id)).sort((a, b) => (b.updated_at ?? "").localeCompare(a.updated_at ?? "")).slice(0, 1).map(run => {
-      const level = library.data.levels.find(l => l.id === run.level_id)!;
-      return <Link key={run.id} href={`/play/${level.game}?level=${level.id}`} prefetch={false} className="play-quiet-link">Continue {level.game === "arrows" ? "Arrows" : "Pairs"} · Level {level.ordinal}<ChevronRight size={16} /></Link>;
-    })}
-    {library.isError && <p className="text-xs text-ink-muted">Puzzles are temporarily unavailable. Battles are still available. <button className="underline" onClick={() => void library.refetch()}>Retry</button></p>}
-    <Link href="/social" className="play-quiet-link">Friends <ChevronRight size={16} /></Link>
-  </div>;
+  const board = useLeaderboard();
+  const first = board.data?.pages[0];
+  const league = first?.leagues.find(item => item.id === first.league_id);
+  const run = library.data?.runs
+    .filter(r => !r.completed && r.moves.length > 0 && library.data.levels.some(l => l.id === r.level_id))
+    .sort((a, b) => (b.updated_at ?? "").localeCompare(a.updated_at ?? ""))[0];
+
+  const open = games.flatMap(item => {
+    const levels = library.data?.levels.filter(l => l.game === item.game) ?? [];
+    if (library.isSuccess && !levels.length) return [];
+    const cleared = levels.filter(l => library.data?.progress.some(r => r.level_id === l.id)).length;
+    const current = run ? levels.find(l => l.id === run.level_id) : undefined;
+    return [{ ...item, total: levels.length, cleared, current }];
+  });
+  const featured = open.find(item => item.current) ?? open.find(item => item.cleared < item.total) ?? open[0];
+
+  return (
+    <Screen>
+      {live.data ? <LiveResumeCard live={live.data} /> : null}
+      <div className="screen-columns">
+        <div className="screen-column">
+          <Group title="Battle a classmate">
+            <div className="group-body">
+              <div className="battle-lead"><GameIcon game="battle" /><p className="text-ink-muted">Answer the same questions on a course you both take. The best score wins.</p></div>
+              <Button asChild><Link href="/battles/lobby" prefetch={false}>Start a battle</Link></Button>
+            </div>
+            <InvitationsPanel />
+            <Row href="/battles/history" lead={<IconLead icon={Clock} tone="amber" />} title="Battle history" sub="Your finished battles" />
+            <Row href="/social" lead={<IconLead icon={Users} tone="teal" />} title="Friends" sub="Find people to battle" />
+          </Group>
+          {featured || library.isError ? <Group title="Games">
+            {featured ? <Link className="games-first" href={featured.current ? `/play/${featured.game}?level=${featured.current.id}` : `/play/${featured.game}`} prefetch={false}>
+              <GameIcon game={featured.game} size="lg" />
+              <span className="games-first-text"><strong>{featured.name}</strong><span>{featured.copy}</span></span>
+              <Button asChild><span>{featured.current ? `Continue level ${featured.current.ordinal}` : "Play"}</span></Button>
+            </Link> : null}
+            {open.length > 1 ? <div className="games-grid">
+              {open.filter(item => item !== featured).map(item => <Link key={item.game} className="games-tile" href={`/play/${item.game}`} prefetch={false}>
+                <GameIcon game={item.game} />
+                <span><strong>{item.name}</strong><small>{item.total ? `${item.cleared} of ${item.total}` : ""}</small></span>
+              </Link>)}
+            </div> : null}
+            {library.isError ? <p className="group-note">The games are not loading right now. <button type="button" className="text-action" onClick={() => void library.refetch()}>Try again</button></p> : null}
+          </Group> : null}
+        </div>
+        <div className="screen-column">
+          <Group title="Leaderboard" action={<Link href="/leaderboard">See all</Link>}>
+            {first?.me
+              ? <Row href="/leaderboard" highlight lead={<><span className="rank-number">{formatNumber(first.me.rank)}</span><Avatar name={name} path={avatar} size={40} /></>} title="You" sub={`${league?.name ?? "Your"} league`} trail={<RowValue strong>{formatXp(first.me.xp_total)}</RowValue>} />
+              : <Row href="/leaderboard" lead={<IconLead icon={Trophy} tone="amber" />} title="See your league" sub="Earn XP to move up" />}
+          </Group>
+        </div>
+      </div>
+    </Screen>
+  );
 }

@@ -1,11 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useProfile } from "@semms/api/react";
-import { Button } from "@/components/ui/button";
-import { PageHeader } from "@/components/ui/misc";
+import { ScreenBar } from "@/components/shell/screen-bar";
+import { Group, Screen } from "@/components/ui/list";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 import { AcademicProfileForm } from "./academic-profile-form";
 import { RegistrationAcademicForm } from "./registration-academic-form";
@@ -26,42 +25,30 @@ export function AcademicProfileStep({ changeRequested }: { changeRequested: bool
   if (profile.isError) return <ErrorState error={profile.error} onRetry={() => void profile.refetch()} />;
   if (profile.isPending || skip || completed) return <LoadingState variant="form" label="Loading your profile…" />;
 
-  const header = changeMode ? (
-    <PageHeader eyebrow="Profile" title="Change academic details" description="Update the university details your courses are based on." />
-  ) : (
-    <PageHeader
-      eyebrow={<span>Academic profile</span>}
-      title="Complete your study profile"
-      description="Choose your university and study details to find relevant courses."
-    />
-  );
+  const bar = <ScreenBar title={changeMode ? "Change academic details" : "Your studies"} back={changeMode ? "/profile" : null} />;
 
   if (changeMode && academic?.self_change_used_this_period) {
-    return (
-      <>
-        {header}
-        <ChangeLimitNotice />
-        <Button asChild variant="outline" className="mt-6">
-          <Link href="/profile">Back to profile</Link>
-        </Button>
-      </>
-    );
+    return <Screen narrow>{bar}<Group padded><ChangeLimitNotice /></Group></Screen>;
   }
 
   return (
-    <>
-      {header}
-      {changeMode ? <AcademicProfileForm
-        profile={profile.data}
-        changeMode={changeMode}
-        onCompleted={() => {
-          setCompleted(true);
-          router.push(changeMode ? "/profile" : "/onboarding/courses");
-        }}
-      /> : <RegistrationAcademicForm profile={profile.data} onCompleted={(hasCatalogueProfile = true) => {
-        setCompleted(true);
-        router.push(hasCatalogueProfile ? "/onboarding/courses" : "/home");
-      }} />}
-    </>
+    <Screen narrow>
+      {bar}
+      <Group title={changeMode ? undefined : "Where do you study?"} note={changeMode ? undefined : "We use this to load the right courses. You can change it later in Profile."} padded={changeMode}>
+        <div className={changeMode ? undefined : "group-body"}>
+          {changeMode ? <AcademicProfileForm
+            profile={profile.data}
+            changeMode={changeMode}
+            onCompleted={() => {
+              setCompleted(true);
+              router.push(changeMode ? "/profile" : "/onboarding/courses");
+            }}
+          /> : <RegistrationAcademicForm profile={profile.data} onCompleted={(hasCatalogueProfile = true) => {
+            setCompleted(true);
+            router.push(hasCatalogueProfile ? "/onboarding/courses" : "/home");
+          }} />}
+        </div>
+      </Group>
+    </Screen>
   );
 }

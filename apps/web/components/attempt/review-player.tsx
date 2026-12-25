@@ -1,13 +1,14 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, CheckCheck, RefreshCw } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useRef, useState } from "react";
 import { type Attempt, type AttemptQuestion, isApiError, newRequestKey, type ReviewCheckResult } from "@semms/api";
 import { useCheckReviewAnswer } from "@semms/api/react";
 import { COPY, errorMessage, pluralize } from "@semms/core";
+import { StageProgress } from "@/components/shell/focus-shell";
 import { QuestionActions } from "@/components/question-actions";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { FooterBar } from "@/components/ui/list";
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { LiveRegion } from "@/components/ui/misc";
 import { EmptyState, InlineError } from "@/components/ui/states";
@@ -108,27 +109,23 @@ export function ReviewPlayer({ attempt, onRefetch }: { attempt: Attempt; onRefet
   const doSubmit = () => submit.mutate({ attemptId }, { onSuccess: onFinalized });
   const finish = () => (unchecked > 0 ? setConfirmOpen(true) : doSubmit());
 
+  const last = safeIndex >= questions.length - 1;
+
   return (
     <>
       <AttemptHeader attempt={attempt}>
         {attempt.expires_at ? <AttemptTimer remainingMs={remaining} /> : null}
+        <QuestionActions
+          key={qv}
+          source={{ kind: "bank", version: qv }}
+          report={{ targetType: "question", targetId: qv }}
+        />
       </AttemptHeader>
+      <StageProgress value={questions.length - unchecked} max={questions.length} label="Questions checked" />
 
-      {expired ? <ExpiredNotice error={submit.error} onRetry={submit.retryLast} /> : null}
-
-      <p className="mb-4 text-sm text-ink-muted">
-        Check each answer to see if you&apos;re right. Your first checked answer is locked and saved.
-      </p>
-
-      <Card>
-        <CardContent className="flex flex-col gap-4 pt-4 sm:pt-6">
-          <div className="flex justify-end">
-            <QuestionActions
-              key={qv}
-              source={{ kind: "bank", version: qv }}
-              report={{ targetType: "question", targetId: qv }}
-            />
-          </div>
+      <div className="stage">
+        {expired ? <ExpiredNotice error={submit.error} onRetry={submit.retryLast} /> : null}
+        <div className="stage-middle">
           <QuestionOptions
             name={`q-${qv}`}
             legend={<QuestionLegend ref={headingRef} position={safeIndex + 1} total={questions.length} prompt={current.prompt} />}
@@ -138,48 +135,27 @@ export function ReviewPlayer({ attempt, onRefetch }: { attempt: Attempt; onRefet
             disabled={view.locked || expired || checking === qv}
             reveal={view.feedback?.correct_option_id ? { correctOptionId: view.feedback.correct_option_id } : null}
           />
-
-          {view.feedback ? (
-            <AnswerFeedback key={qv} correct={view.feedback.is_correct} explanation={view.feedback.explanation} steps={view.feedback.steps} correction={view.feedback} options={current.options} correctOptionId={view.feedback.correct_option_id} selectedOptionId={view.selected} animate={animatedQuestion === qv} />
-          ) : view.locked ? (
-            <p className="text-sm text-ink-muted">Answer locked. Feedback will be shown in your results.</p>
-          ) : (
-            <div className="flex flex-col gap-2">
-              <InlineError error={errors[qv]} />
-              <div>
-                <Button onClick={doCheck} disabled={!choice[qv] || expired} loading={checking === qv}>
-                  {errors[qv] ? <RefreshCw className="size-4" aria-hidden /> : null}
-                  {errors[qv] ? "Try again" : "Check answer"}
-                </Button>
-              </div>
-            </div>
-          )}
-
-        </CardContent>
-      </Card>
-
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={() => goTo(safeIndex - 1)} disabled={safeIndex === 0}>
-            <ArrowLeft className="size-4" aria-hidden /> Previous
-          </Button>
-          <Button
-            variant={view.locked && safeIndex < questions.length - 1 ? "primary" : "outline"}
-            onClick={() => goTo(safeIndex + 1)}
-            disabled={safeIndex >= questions.length - 1}
-          >
-            Next <ArrowRight className="size-4" aria-hidden />
-          </Button>
+          {view.locked && !view.feedback ? <p className="text-ink-muted">Answer locked. Feedback will be shown in your results.</p> : null}
+          <InlineError error={errors[qv]} />
         </div>
-        <Button
-          variant={unchecked === 0 ? "primary" : "secondary"}
-          onClick={finish}
-          loading={submit.isPending && !confirmOpen}
-          disabled={expired}
-        >
-          <CheckCheck className="size-4" aria-hidden /> Finish review
-        </Button>
       </div>
+      {view.feedback ? (
+        <AnswerFeedback key={qv} correct={view.feedback.is_correct} explanation={view.feedback.explanation} steps={view.feedback.steps} correction={view.feedback} options={current.options} correctOptionId={view.feedback.correct_option_id} selectedOptionId={view.selected} report={{ targetType: "question", targetId: qv }} animate={animatedQuestion === qv} />
+      ) : null}
+
+      <FooterBar>
+        {safeIndex > 0 ? <Button variant="outline" size="icon" className="footer-icon" aria-label="Previous question" onClick={() => goTo(safeIndex - 1)}><ArrowLeft aria-hidden /></Button> : null}
+        {view.locked ? (
+          last
+            ? <Button onClick={finish} loading={submit.isPending && !confirmOpen} disabled={expired}>Finish</Button>
+            : <Button onClick={() => goTo(safeIndex + 1)}>Next question</Button>
+        ) : <>
+          {last
+            ? <Button variant="outline" onClick={finish} loading={submit.isPending && !confirmOpen} disabled={expired}>Finish</Button>
+            : <Button variant="outline" onClick={() => goTo(safeIndex + 1)}>Skip</Button>}
+          <Button onClick={doCheck} disabled={!choice[qv] || expired} loading={checking === qv}>{errors[qv] ? "Try again" : "Check answer"}</Button>
+        </>}
+      </FooterBar>
       {!confirmOpen && !expired ? <InlineError error={submit.error} className="mt-3" /> : null}
 
       <LiveRegion>{announcement}</LiveRegion>

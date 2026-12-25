@@ -1,12 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowLeft, BookOpen, Check, ChevronRight } from "lucide-react";
+import { Check, FileText } from "lucide-react";
 import { use } from "react";
 import { useCourseOverview } from "@semms/api/react";
-import { ErrorState, LoadingState } from "@/components/ui/states";
+import { MaterialUploadLink } from "@/components/materials/material-upload-link";
+import { ScreenBar } from "@/components/shell/screen-bar";
+import { Group, IconLead, Row, RowValue, Screen } from "@/components/ui/list";
+import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
 import { courseMaterialOutline } from "@/lib/course-material-outline";
-import styles from "./materials.module.css";
 
 export default function CourseMaterialsPage({ params }: { params: Promise<{ offeringId: string }> }) {
   const { offeringId } = use(params);
@@ -14,31 +15,23 @@ export default function CourseMaterialsPage({ params }: { params: Promise<{ offe
   const data = overview.data;
   const modules = courseMaterialOutline(data?.modules ?? []);
   const count = modules.reduce((total, module) => total + module.lessons.length, 0);
-  const coursePath = `/study/courses/${data?.offering_id ?? offeringId}`;
 
-  return <main className={styles.page}>
-    <header className={styles.header}>
-      <Link href={coursePath} aria-label="Back to course"><ArrowLeft size={19} /></Link>
-      <h1>{data ? `${data.course.code} Course Material` : "Course Material"}</h1>
-    </header>
+  return <Screen narrow>
+    {data ? <ScreenBar title={`${data.course.code} material`} /> : null}
+    <MaterialUploadLink offeringId={offeringId} />
     {overview.isPending ? <LoadingState label="Loading course material…" /> : null}
     {overview.isError ? <ErrorState error={overview.error} onRetry={() => void overview.refetch()} /> : null}
-    {data && count === 0 ? <div className="course-subpage-empty"><BookOpen size={28} /><strong>No course material yet</strong><p>Published lessons will appear here, organised by topic.</p></div> : null}
-    {data && count > 0 ? <div className={styles.topics}>
-      {modules.map((module, index) => <section key={module.id} aria-labelledby={`topic-${module.id}`}>
-        <h2 className={styles.topic} id={`topic-${module.id}`}><span>Topic {index + 1}</span>{module.title}</h2>
-        <ul className={styles.list}>{module.lessons.map(lesson => <li key={lesson.lesson_id}>
-          <Link className={styles.row} href={`/study/lessons/${lesson.lesson_id}`}>
-            <span className={styles.cover} aria-hidden="true"><BookOpen size={27} strokeWidth={1.5} /></span>
-            <span className={styles.content}>
-              <strong>{lesson.title}</strong>
-              <span className={styles.metadata}><span>Lesson notes</span>{lesson.estimated_minutes > 0 ? <span>{lesson.estimated_minutes} min</span> : null}</span>
-              <span className={styles.progressLine}><span className={styles.track} role="progressbar" aria-label={`${lesson.title} completion`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={lesson.progress}><span style={{ width: `${lesson.progress}%` }} /></span><span className={styles.percent}>{lesson.progress}%</span></span>
-            </span>
-            {lesson.progress === 100 ? <Check className={styles.done} size={17} aria-label="Completed" /> : <ChevronRight className={styles.chevron} size={16} aria-hidden="true" />}
-          </Link>
-        </li>)}</ul>
-      </section>)}
-    </div> : null}
-  </main>;
+    {data && count === 0 ? <EmptyState title="No course material yet" description="Published lessons will appear here, organised by topic." /> : null}
+    {modules.map((module, index) => module.lessons.length ? <Group key={module.id} title={`${index + 1}. ${module.title}`}>
+      <ul>{module.lessons.map((lesson) => <li key={lesson.lesson_id}>
+        <Row
+          href={`/study/lessons/${lesson.lesson_id}`}
+          lead={<IconLead icon={FileText} tone="blue" />}
+          title={lesson.title}
+          sub={["Lesson notes", lesson.estimated_minutes > 0 ? `${lesson.estimated_minutes} min` : null].filter(Boolean).join(", ")}
+          trail={lesson.progress === 100 ? <Check className="text-success" size={20} strokeWidth={2.4} aria-label="Completed" /> : lesson.progress > 0 ? <RowValue strong>{lesson.progress}%</RowValue> : undefined}
+        />
+      </li>)}</ul>
+    </Group> : null)}
+  </Screen>;
 }

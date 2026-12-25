@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
-import { useRouter } from "next/navigation";
-import { ArrowLeft, CalendarCog, Check, ChevronLeft } from "lucide-react";
 import { useHomeSummary, useProfile, useSemmsApi } from "@semms/api/react";
+import { StandaloneScreen } from "@/components/shell/screen-bar";
+import { Button } from "@/components/ui/button";
+import { courseTone, FooterBar, Group, Screen } from "@/components/ui/list";
+import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
 import styles from "./timetable.module.css";
 import { ClockTimePicker } from "./clock-time-picker";
 
@@ -46,7 +48,6 @@ function hourLabel(hour: number) {
 }
 
 export function TimetablePage() {
-  const router = useRouter();
   const api = useSemmsApi();
   const summary = useHomeSummary();
   const profile = useProfile();
@@ -96,8 +97,8 @@ export function TimetablePage() {
   const activeCourse = courses.find(course => course.offering_id === courseId) ?? courses[0];
   const selectedDays = useMemo(() => new Map(draft.filter(slot => slot.courseId === activeCourse?.offering_id).map(slot => [slot.day, slot])), [draft, activeCourse?.offering_id]);
 
-  function startEditing() {
-    setCourseId(courses[0]?.offering_id ?? "");
+  function startEditing(course?: string) {
+    setCourseId(course ?? courses[0]?.offering_id ?? "");
     setDraft(slots.map(slot => ({ ...slot })));
     setSaveError("");
     setEditing(true);
@@ -145,27 +146,28 @@ export function TimetablePage() {
     }
   }
 
-  const scheduleGrid = <div className={styles.calendarScroll}>
+  const scheduleGrid = <div className={styles.calendarScroll} tabIndex={0} role="region" aria-label="Weekly timetable. Scroll to see every day and time.">
     <div className={styles.calendar} style={{ "--day-count": days.length, "--hour-count": lastHour - firstHour, "--hour-height": `${hourHeight}px` } as CSSProperties & { "--day-count": number; "--hour-height": string }}>
-      <div className={styles.dayHeader}>
+      <div className={styles.dayHeader} aria-hidden="true">
         <span className={styles.corner} />
           {days.map(day => <span className={styles.dayName} key={day.key}>{day.short}</span>)}
       </div>
       <div className={styles.timeGrid}>
-        <div className={styles.timeLabels}>{Array.from({ length: lastHour - firstHour + 1 }, (_, i) => <span key={i}>{hourLabel(firstHour + i)}</span>)}</div>
+        <div className={styles.timeLabels} aria-hidden="true">{Array.from({ length: lastHour - firstHour + 1 }, (_, i) => <span key={i}>{hourLabel(firstHour + i)}</span>)}</div>
         {days.map(day => {
-          const daySlots = slots.filter(slot => slot.day === day.key && minute(slot.end) > firstHour * 60 && minute(slot.start) < lastHour * 60);
-          return <div className={styles.dayColumn} key={day.key} aria-label={day.name}>
-            {Array.from({ length: lastHour - firstHour }, (_, i) => <span className={styles.hourCell} key={i} />)}
+          const daySlots = slots.filter(slot => slot.day === day.key && minute(slot.end) > firstHour * 60 && minute(slot.start) < lastHour * 60).sort((a, b) => a.start.localeCompare(b.start));
+          return <div className={styles.dayColumn} key={day.key} role="group" aria-label={`${day.name}, ${daySlots.length ? `${daySlots.length} ${daySlots.length === 1 ? "class" : "classes"}` : "no classes"}`}>
+            {Array.from({ length: lastHour - firstHour }, (_, i) => <span className={styles.hourCell} key={i} aria-hidden="true" />)}
             {daySlots.map(slot => {
               const course = courses.find(item => item.offering_id === slot.courseId);
               const start = Math.max(minute(slot.start), firstHour * 60);
               const end = Math.min(minute(slot.end), lastHour * 60);
               const top = (start - firstHour * 60) / 60 * hourHeight;
               const height = (end - start) / 60 * hourHeight;
-              return <article className={styles.event} key={slot.id} style={{ top: `${top}px`, height: `${height}px` }} title={`${course?.code ?? "Course"} · ${displayTime(slot.start)}–${displayTime(slot.end)}${slot.notes ? ` · ${slot.notes}` : ""}`}>
+              const details = `${course?.code ?? "Course"}, ${displayTime(slot.start)} to ${displayTime(slot.end)}${slot.notes ? `, ${slot.notes}` : ""}`;
+              return <button type="button" onClick={() => startEditing(slot.courseId)} aria-label={`${day.name}: ${details}. Change this class`} className={styles.event} data-tone={courseTone(course?.code ?? "")} key={slot.id} style={{ top: `${top}px`, height: `${height}px` }} title={details}>
                 <strong>{course?.code ?? "Course"}</strong><small>{displayTime(slot.start)}</small>{slot.notes && height >= 74 ? <small>{slot.notes}</small> : null}
-              </article>;
+              </button>;
             })}
           </div>;
         })}
@@ -173,54 +175,44 @@ export function TimetablePage() {
     </div>
   </div>;
 
-  if (summary.isPending || profile.isPending) return <main className={styles.page}><p className={styles.loading}>Loading timetable…</p></main>;
-  if (summary.isError || profile.isError) return <main className={styles.page}><div className={styles.empty}><p>Could not load your courses and timetable.</p><button className={styles.retry} type="button" onClick={() => void Promise.all([summary.refetch(), profile.refetch()])}>Try again</button></div></main>;
-  if (loadError) return <main className={styles.page}><p role="alert">Could not load your timetable.</p><button type="button" onClick={() => window.location.reload()}>Try again</button></main>;
-  if (loadedKey !== storageKey) return <main className={styles.page}><p className={styles.loading}>Loading timetable…</p></main>;
+  if (summary.isError || profile.isError) return <StandaloneScreen title="Timetable" back="/home"><ErrorState error={summary.error ?? profile.error} onRetry={() => void Promise.all([summary.refetch(), profile.refetch()])} /></StandaloneScreen>;
+  if (loadError) return <StandaloneScreen title="Timetable" back="/home"><EmptyState title="Could not load your timetable" description="Check your connection and try again." action={<Button onClick={() => window.location.reload()}>Try again</Button>} /></StandaloneScreen>;
+  if (summary.isPending || profile.isPending || loadedKey !== storageKey) return <StandaloneScreen title="Timetable" back="/home"><LoadingState label="Loading timetable…" /></StandaloneScreen>;
 
-  if (editing) return <main className={styles.page}>
-    <header className={styles.header}>
-      <button className={styles.back} type="button" onClick={() => setEditing(false)} aria-label="Back to timetable"><ChevronLeft size={23} /></button>
-      <h1>Set Timetable</h1>
-      <button className={styles.done} type="button" onClick={() => void save()} disabled={saving}><Check size={16} /> {saving ? "Saving…" : "Done"}</button>
-    </header>
-    {courses.length ? <>
-      <div className={styles.courseTabs} role="tablist" aria-label="Choose course">{courses.map(course => <button key={course.offering_id} type="button" role="tab" aria-selected={activeCourse?.offering_id === course.offering_id} className={styles.courseTab} onClick={() => setCourseId(course.offering_id)}>{course.code}</button>)}</div>
-      <h2 className={styles.instruction}>Set the schedule for {activeCourse?.code}</h2>
-      <p className={styles.caption}>Reminders arrive 1 hour before each lecture ({timezone}). <Link href="/notification-settings">Enable reminder notifications</Link>.</p>
-      {saveError && <p className={styles.saveError} role="alert">{saveError}</p>}
-      <div className={styles.dayList}>{days.map(day => {
-        const slot = selectedDays.get(day.key);
-        return <section id={`slot-${day.key}`} className={`${styles.dayCard} ${slot ? styles.dayCardActive : ""}`} key={day.key}>
-          <label className={styles.dayToggle}>
-            <span>{day.name} <span className={styles.repeat}>(Repeats weekly)</span></span>
-            <input type="checkbox" checked={Boolean(slot)} onChange={() => toggleDay(day.key)} />
-          </label>
-          {slot ? <div className={styles.dayFields}>
-            <div className={styles.timeFields}>
-              <div><span className={styles.timeLabel}>Starts</span><ClockTimePicker label={`${day.name} starts`} value={slot.start} onChange={value => {
-                updateSlot(day.key, { start: value, end: slot.end > value ? slot.end : "" });
-              }} /></div>
-              <span className={styles.connector} />
-              <div><span className={styles.timeLabel}>Ends</span><ClockTimePicker label={`${day.name} ends`} value={slot.end} after={slot.start} onChange={value => {
-                updateSlot(day.key, { end: value });
-              }} /></div>
-            </div>
-            {slot.start && slot.end && !isValidSlot(slot) ? <p className={styles.validation}>End time must be later than start time.</p> : null}
-          </div> : null}
-        </section>;
-      })}</div>
-      
-    </> : <div className={styles.empty}><p>No enrolled courses are available yet.</p><Link href="/onboarding/courses">Choose courses</Link></div>}
-  </main>;
+  if (editing) return <StandaloneScreen title="Edit timetable" back={() => setEditing(false)}>
+    <Screen narrow>
+      {courses.length ? <>
+        <div className="section-tabs" role="group" aria-label="Choose course">{courses.map(course => <button key={course.offering_id} type="button" aria-pressed={activeCourse?.offering_id === course.offering_id} aria-label={`${course.code}, ${course.title}`} onClick={() => setCourseId(course.offering_id)}>{course.code}</button>)}</div>
+        <Group title={activeCourse?.title} note={<>Reminders arrive 1 hour before each lecture ({timezone}). <Link href="/notification-settings" className="text-brand-primary">Turn on notifications</Link></>}>
+          {days.map(day => {
+            const slot = selectedDays.get(day.key);
+            return <section id={`slot-${day.key}`} className="border-t border-line" key={day.key}>
+              <label className="row check-row">
+                <span className="row-copy"><span className="row-title">{day.name}</span>{slot ? <span className="row-sub">Repeats every week</span> : null}</span>
+                <input type="checkbox" className="check-box" checked={Boolean(slot)} onChange={() => toggleDay(day.key)} />
+              </label>
+              {slot ? <div className={styles.dayFields}>
+                <div><span className={styles.timeLabel}>Starts</span><ClockTimePicker label={`${day.name} starts`} value={slot.start} onChange={value => {
+                  updateSlot(day.key, { start: value, end: slot.end > value ? slot.end : "" });
+                }} /></div>
+                <div><span className={styles.timeLabel}>Ends</span><ClockTimePicker label={`${day.name} ends`} value={slot.end} after={slot.start} onChange={value => {
+                  updateSlot(day.key, { end: value });
+                }} /></div>
+                {slot.start && slot.end && !isValidSlot(slot) ? <p className={styles.validation} role="alert">End time must be later than start time.</p> : null}
+              </div> : null}
+            </section>;
+          })}
+        </Group>
+        {saveError ? <p className="screen-note text-danger" role="alert">{saveError}</p> : null}
+        <FooterBar><Button loading={saving} onClick={() => void save()}>Save timetable</Button></FooterBar>
+      </> : <EmptyState title="No courses yet" description="Choose your courses first, then set their times." action={<Button asChild><Link href="/onboarding/courses">Choose courses</Link></Button>} />}
+    </Screen>
+  </StandaloneScreen>;
 
-  return <main className={styles.page}>
-    <header className={styles.header}>
-      <button className={styles.back} type="button" onClick={() => router.push("/home#plan-your-day")} aria-label="Back to home"><ArrowLeft size={21} /></button>
-      <h1>Timetable</h1>
-      <button className={styles.edit} type="button" onClick={startEditing} aria-label="Edit timetable"><CalendarCog size={23} strokeWidth={1.8} /></button>
-    </header>
-    {slots.length ? <p className={styles.caption}>Your weekly classes · Reminders 1 hour before each lecture</p> : null}
-    {scheduleGrid}
-  </main>;
+  return <StandaloneScreen title="Timetable" back="/home#plan-your-day" actions={<button type="button" className="text-action" onClick={() => startEditing()}>Edit</button>}>
+    <Screen>
+      {slots.length ? null : <Group title="No classes added yet" note="Add your weekly classes and we remind you 1 hour before each lecture." action={<button type="button" onClick={() => startEditing()}>Add classes</button>} />}
+      <div className={styles.sheet}>{scheduleGrid}</div>
+    </Screen>
+  </StandaloneScreen>;
 }

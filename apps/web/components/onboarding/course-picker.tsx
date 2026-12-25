@@ -1,6 +1,5 @@
 "use client";
 
-import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -9,9 +8,9 @@ import { useCatalog, useEnrollCourse, useProfile } from "@semms/api/react";
 import { COPY, errorMessage, pluralize } from "@semms/core";
 import { ReportDialog } from "@/components/report-dialog";
 import { Button } from "@/components/ui/button";
-import { Badge, PageHeader } from "@/components/ui/misc";
+import { CourseTile, FooterBar, Group, Screen } from "@/components/ui/list";
+import { ScreenBar } from "@/components/shell/screen-bar";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
-import { cn } from "@/lib/utils";
 import { chosenElectives, electiveGroups, toggleElective } from "@/lib/course-electives";
 
 function AcademicSummary() {
@@ -77,40 +76,26 @@ function CourseOption({
   const id = `course-${offering.offering_id}`;
   const errorId = error ? `${id}-error` : undefined;
   return (
-    <li
-      className={cn(
-        "rounded-card border bg-surface-card transition-colors",
-        checked && !offering.enrolled ? "border-brand-primary" : "border-line",
-        error ? "border-danger" : null,
-      )}
-    >
-      <div className="flex items-start gap-3 p-4">
+    <li>
+      <label htmlFor={id} className="row check-row">
+        <CourseTile code={offering.course.code} />
+        <span className="row-copy">
+          <span className="row-title">{offering.course.title}</span>
+          <span className="row-sub">{[offering.course.code, offering.unit_count != null ? pluralize(offering.unit_count, "unit") : null, offering.lesson_count === 0 ? "coming soon" : pluralize(offering.lesson_count, "lesson")].filter(Boolean).join(", ")}</span>
+          {offering.enrolled ? <span className="sr-only">Already in your courses</span> : null}
+        </span>
         <input
           id={id}
           type="checkbox"
-          className="mt-1 size-5 shrink-0 accent-brand-primary"
+          className="check-box"
           checked={offering.enrolled || checked}
           disabled={offering.enrolled || disabled || (offering.requirement_status !== "E" && !offering.elective_group)}
           aria-describedby={errorId}
           onChange={(e) => onToggle(e.target.checked)}
         />
-        <label htmlFor={id} className="flex min-w-0 flex-1 flex-col gap-1">
-          <span className="flex flex-wrap items-center gap-2">
-            <span className="font-bold text-ink">{offering.course.code}</span>
-            {offering.enrolled ? (
-              <Badge tone="success">
-                <CheckCircle2 className="size-4" aria-hidden />
-                Assigned
-              </Badge>
-            ) : null}
-          </span>
-          <span className="text-ink">{offering.course.title}</span>
-          {offering.unit_count != null ? <span className="text-sm text-ink-muted">{pluralize(offering.unit_count, "unit")}</span> : null}
-          <span className="text-sm text-ink-muted">{offering.lesson_count === 0 ? "Content coming soon" : pluralize(offering.lesson_count, "lesson")}</span>
-        </label>
-      </div>
+      </label>
       {error ? (
-        <p id={errorId} role="alert" className="border-t border-[#f3c4bf] bg-danger-bg px-4 py-2 text-sm font-medium text-danger">
+        <p id={errorId} role="alert" className="group-note text-danger">
           Couldn&apos;t enroll: {isApiError(error) ? errorMessage(error) : "Something went wrong. Please try again."}
         </p>
       ) : null}
@@ -175,79 +160,57 @@ export function CoursePicker() {
   const selectedCount = selectable.filter((o) => selected.has(o.offering_id)).length;
   const failedCount = Object.keys(failures).length;
 
+  const status = progress
+    ? `Enrolling ${Math.min(progress.done + 1, progress.total)} of ${progress.total}…`
+    : failedCount > 0
+      ? `${pluralize(failedCount, "course")} couldn't be enrolled. Try again or skip for now.`
+      : choicesComplete
+        ? selectedCount > 0 ? "Save your electives to continue." : ""
+        : "Choose your electives to continue.";
+
+  if (offerings.length === 0) return <Screen narrow><ScreenBar title="Your courses" back={null} /><NoCourses /></Screen>;
   return (
-    <>
-      <PageHeader
-        eyebrow="Your course assignments"
-        title="Your courses"
-        description="Your required courses are assigned. Choose your electives below."
-      />
-      {offerings.length === 0 ? (
-        <NoCourses />
-      ) : (
-        <div className="flex flex-col gap-5">
-          <fieldset className="flex flex-col gap-3">
-            <legend className="mb-3 text-lg font-bold">Courses for your semester</legend>
-            <ul className="flex flex-col gap-3">
-              {offerings.filter((o) => !o.elective_group).map((o) => (
+    <Screen narrow>
+      <ScreenBar title="Your courses" back={null} />
+      <Group title={`Courses for your semester (${enrolledCount})`}>
+        <ul>
+          {offerings.filter((o) => !o.elective_group).map((o) => (
+            <CourseOption
+              key={o.offering_id}
+              offering={o}
+              checked={selected.has(o.offering_id)}
+              disabled={running}
+              error={failures[o.offering_id]}
+              onToggle={(checked) => toggle(o.offering_id, checked)}
+            />
+          ))}
+        </ul>
+      </Group>
+      {groups.map((group) => {
+        const chosen = chosenElectives(group.offerings, selected);
+        return (
+          <Group key={group.name} title={`Choose ${pluralize(group.count, "elective")}`} note={group.name} action={<span role="status" className="row-value">{chosen} of {group.count}</span>}>
+            <ul>
+              {group.offerings.map((o) => (
                 <CourseOption
                   key={o.offering_id}
                   offering={o}
                   checked={selected.has(o.offering_id)}
-                  disabled={running}
+                  disabled={running || (!selected.has(o.offering_id) && (group.count === 1 ? group.offerings.some((other) => other.enrolled) : chosen >= group.count))}
                   error={failures[o.offering_id]}
                   onToggle={(checked) => toggle(o.offering_id, checked)}
                 />
               ))}
             </ul>
-          </fieldset>
-
-          {groups.map((group) => {
-            const chosen = chosenElectives(group.offerings, selected);
-            return (
-              <fieldset key={group.name} className="flex min-w-0 flex-col gap-3 rounded-2xl bg-surface-tint p-4 sm:p-5">
-                <legend className="sr-only">{group.name}: choose {group.count}</legend>
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <h2 className="text-lg font-bold text-ink">Choose {group.count} elective{group.count === 1 ? "" : "s"}</h2>
-                    <p className="text-sm text-ink-muted">{group.name}</p>
-                  </div>
-                  <span role="status" className="shrink-0 rounded-full bg-surface-card px-3 py-1 text-sm font-semibold text-brand-primary">{chosen}/{group.count} selected</span>
-                </div>
-                <ul className="flex flex-col gap-3">
-                  {group.offerings.map((o) => (
-                    <CourseOption
-                      key={o.offering_id}
-                      offering={o}
-                      checked={selected.has(o.offering_id)}
-                      disabled={running || (!selected.has(o.offering_id) && (group.count === 1 ? group.offerings.some((other) => other.enrolled) : chosen >= group.count))}
-                      error={failures[o.offering_id]}
-                      onToggle={(checked) => toggle(o.offering_id, checked)}
-                    />
-                  ))}
-                </ul>
-              </fieldset>
-            );
-          })}
-
-          <p role="status" aria-live="polite" className="text-ink-muted">
-            {progress
-              ? `Enrolling ${Math.min(progress.done + 1, progress.total)} of ${progress.total}…`
-              : failedCount > 0
-                ? `${pluralize(failedCount, "course")} couldn't be enrolled. Try again or skip for now.`
-                : `${enrolledCount} assigned${selectable.length > 0 ? ` · ${selectedCount} electives selected` : ""}`}
-          </p>
-
-          <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-            {choicesComplete && selectedCount === 0 ? <Button asChild variant="ghost">
-              <Link href="/study">Continue to Study</Link>
-            </Button> : <p className="text-sm text-ink-muted">{choicesComplete ? "Save your selections to continue." : "Complete your elective choices to continue."}</p>}
-            {selectable.length > 0 ? <Button onClick={() => void enrollSelected()} loading={running} disabled={selectedCount === 0 || !choicesComplete}>
-              Add electives and continue
-            </Button> : null}
-          </div>
-        </div>
-      )}
-    </>
+          </Group>
+        );
+      })}
+      <p role="status" aria-live="polite" className="screen-note empty:hidden">{status}</p>
+      <FooterBar>
+        {selectable.length > 0 && !(choicesComplete && selectedCount === 0)
+          ? <Button onClick={() => void enrollSelected()} loading={running} disabled={selectedCount === 0 || !choicesComplete}>{selectedCount > 0 ? `Save ${pluralize(selectedCount, "elective")}` : "Save electives"}</Button>
+          : <Button asChild><Link href="/study">Continue to Study</Link></Button>}
+      </FooterBar>
+    </Screen>
   );
 }

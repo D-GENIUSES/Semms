@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowLeft, RotateCcw, SearchCheck } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -11,10 +10,11 @@ import { XpProgressCard } from "@/components/xp/xp-progress";
 import { ResultQuestion } from "@/components/attempt/result-question";
 import { XpCapNotice } from "@/components/lesson/xp-cap-notice";
 import { ReportDialog } from "@/components/report-dialog";
+import { FocusBar } from "@/components/shell/focus-shell";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { PageHeader, Stat } from "@/components/ui/misc";
+import { FooterBar, Group, Screen } from "@/components/ui/list";
+import { ScoreRing } from "@/components/ui/score-ring";
 import { ErrorState, InlineError, LoadingState, Spinner } from "@/components/ui/states";
 import { useAnalytics } from "@/lib/analytics";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
@@ -150,11 +150,24 @@ function Results({ attempt }: { attempt: Attempt }) {
     );
   };
 
+  const percent = Number(result?.percent ?? 0);
+  const headline = attempt.status === "voided" ? "Result corrected" : percent >= 80 ? "Great work" : percent >= 50 ? "Good work" : "Keep practising";
+
   return (
     <>
-      <PageHeader eyebrow={`${ASSESSMENT_KIND_LABEL[attempt.kind]} results`} title={attempt.title} />
+      <FocusBar title="Results" closeHref={`/study/courses/${attempt.offering_id}`} closeLabel="Back to course" />
+      <Screen narrow className="focus-screen">
+        <section className="group-box result-head">
+          <ScoreRing value={correct} max={total} tone={percent >= 50 ? "good" : "low"} />
+          <h2>{headline}</h2>
+          <p>{ASSESSMENT_KIND_LABEL[attempt.kind]}: {attempt.title}</p>
+          <dl className="stat-strip">
+            <div><dt>score</dt><dd>{formatPercent(result?.percent, Number.isInteger(result?.percent ?? 0) ? 0 : 1)}</dd></div>
+            <div><dt>answered</dt><dd>{result?.answered_count ?? 0} of {total}</dd></div>
+            <div><dt>XP</dt><dd>{formatXpDelta(result?.xp_awarded).replace(/ ?XP$/i, "")}</dd></div>
+          </dl>
+        </section>
 
-      <div className="flex flex-col gap-4">
         {attempt.status === "voided" ? (
           <Alert tone="warning" title="This result was corrected by an administrator">
             {result?.voided_reason ?? "Any XP from this attempt was adjusted."}
@@ -165,46 +178,21 @@ function Results({ attempt }: { attempt: Attempt }) {
             Only answers saved before the timer ended were graded.
           </Alert>
         ) : null}
-
-        <Card>
-          <CardContent className="grid gap-3 pt-4 sm:grid-cols-2 sm:pt-6">
-            <Stat label="Score" value={`${correct} / ${total} correct`} />
-            <Stat label="Percent" value={formatPercent(result?.percent, Number.isInteger(result?.percent ?? 0) ? 0 : 1)} />
-            <Stat label="Answered" value={`${result?.answered_count ?? 0} of ${total}`} />
-            <Stat label="XP earned" value={formatXpDelta(result?.xp_awarded)} />
-          </CardContent>
-        </Card>
-
         {result?.xp_capped ? <XpCapNotice /> : null}
-        {result?.xp_awarded === 0 && attempt.status !== "voided" ? <p className="text-sm text-ink-muted">{attempt.status === "expired" ? "Expired attempts do not earn XP. Submit a completed attempt to earn XP." : "Practice quizzes and mock exams award XP for correct answers. Topic checks reward improvements. Scheduled reviews require at least 80% and award XP once per stage."}</p> : null}
-        <XpProgressCard compact />
-
-        <div className="flex flex-wrap gap-2">
-          {firstIncorrect ? (
-            <Button variant="secondary" onClick={reviewMistakes}>
-              <SearchCheck className="size-4" aria-hidden /> Review mistakes
-            </Button>
-          ) : null}
-          <Button onClick={tryAgain} loading={start.isPending || scheduled.isPending} disabled={Boolean(attempt.xp_review_stage && correct * 5 >= total * 4)}>
-            <RotateCcw className="size-4" aria-hidden /> {attempt.kind === "practice" ? "New quiz" : "Try again"}
-          </Button>
-          <Button asChild variant="outline">
-            <Link href={`/study/courses/${attempt.offering_id}`}>
-              <ArrowLeft className="size-4" aria-hidden /> Back to course
-            </Link>
-          </Button>
-        </div>
+        {result?.xp_awarded === 0 && attempt.status !== "voided" ? <Group padded><p className="text-sm text-ink-muted">{attempt.status === "expired" ? "Expired attempts do not earn XP. Submit a completed attempt to earn XP." : "Practice quizzes and mock exams award XP for correct answers. Topic checks reward improvements. Scheduled reviews require at least 80% and award XP once per stage."}</p></Group> : null}
         <InlineError error={start.error ?? scheduled.error} />
 
-        <section aria-labelledby="results-questions" className="flex flex-col gap-3">
-          <h2 id="results-questions" className="text-xl font-bold">
-            Questions
-          </h2>
+        <Group title="Corrections">
           {attempt.questions.map((q) => (
             <ResultQuestion key={q.question_version_id} question={q} study={attempt.kind === "practice" || attempt.kind === "review"} total={attempt.questions.length} reteach={reteachTargets[q.question_version_id]} />
           ))}
-        </section>
-      </div>
+        </Group>
+        <XpProgressCard compact />
+        <FooterBar>
+          <Button variant={firstIncorrect ? "outline" : "primary"} onClick={tryAgain} loading={start.isPending || scheduled.isPending} disabled={Boolean(attempt.xp_review_stage && correct * 5 >= total * 4)}>{attempt.kind === "practice" ? "New quiz" : "Try again"}</Button>
+          {firstIncorrect ? <Button onClick={reviewMistakes}>See mistakes</Button> : null}
+        </FooterBar>
+      </Screen>
     </>
   );
 }

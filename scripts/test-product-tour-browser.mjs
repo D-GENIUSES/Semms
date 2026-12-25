@@ -33,12 +33,12 @@ try {
   await reset('?not-ready');
   assert.equal(await tour.count(),0);
   await page.getByRole('button',{name:'Resolve prompts'}).click();
-  await page.getByRole('heading',{name:'Welcome to Semms'}).waitFor();
+  await page.getByRole('heading',{name:'Welcome to Senns'}).waitFor();
   assert.equal(await page.getByRole('button',{name:'Back',exact:true}).isDisabled(),true);
   await page.getByRole('button',{name:'Next',exact:true}).click();
   await page.getByRole('heading',{name:'Start with a course'}).waitFor();
   await page.getByRole('button',{name:'Back',exact:true}).click();
-  await page.getByRole('heading',{name:'Welcome to Semms'}).waitFor();
+  await page.getByRole('heading',{name:'Welcome to Senns'}).waitFor();
   for(const width of [320,768,1440]) {
     await page.setViewportSize({width,height:740});
     const bounds=await tour.boundingBox();assert.ok(bounds.x>=0&&bounds.x+bounds.width<=width&&bounds.width<=300);

@@ -1,73 +1,30 @@
 "use client";
 
+import { Check, ChevronDown } from "lucide-react";
 import Link from "next/link";
-import { Check, ChevronRight, Clock } from "lucide-react";
 import type { CourseModule, CourseOverview } from "@semms/api";
 import { Button } from "@/components/ui/button";
-import { EmptyState, LoadingState } from "@/components/ui/states";
+import { Row, RowValue } from "@/components/ui/list";
 import { Progress } from "@/components/ui/misc";
+import { EmptyState, LoadingState } from "@/components/ui/states";
 
-function ModuleTrack({
-  module,
-  moduleIndex,
-  continueLessonId,
-  preview,
-}: {
-  module: CourseModule;
-  moduleIndex: number;
-  continueLessonId: string | null;
-  preview: boolean;
-}) {
-  const done = module.lessons.filter((l) => l.state === "completed").length;
-  return (
-    <section className="home-map-module" aria-labelledby={`module-${module.id}`}>
-      <header className="home-map-module-head">
-        {preview ? null : <p className="home-map-module-index">Topic {moduleIndex + 1}</p>}
-        <h3 id={`module-${module.id}`}>{module.title}</h3>
-        {preview ? null : <p className="home-map-module-meta">
-          {done}/{module.lessons.length} complete
-        </p>}
-      </header>
-      <ol className="home-map-track">
-        {module.lessons.map((lesson) => {
-          if (preview) {
-            return (
-              <li key={lesson.lesson_id}>
-                <div className="home-map-node">
-                  <span className="home-map-node-marker" aria-hidden />
-                  <span className="home-map-node-title">{lesson.title}</span>
-                </div>
-              </li>
-            );
-          }
-          const isContinue = continueLessonId === lesson.lesson_id;
-          const state = lesson.state;
-          return (
-            <li key={lesson.lesson_id} data-continue={isContinue || undefined}>
-              <Link
-                href={`/study/lessons/${lesson.lesson_id}`}
-                className="home-map-node"
-                data-state={state}
-                data-continue={isContinue || undefined}
-              >
-                <span className="home-map-node-marker" data-state={state} aria-hidden>
-                  {state === "completed" ? <Check className="size-3.5" strokeWidth={3} /> : null}
-                </span>
-                <span className="home-map-node-body">
-                  <span className="home-map-node-title">{lesson.title}</span>
-                  <span className="home-map-node-meta">
-                    <Clock className="size-3" aria-hidden /> {lesson.estimated_minutes} min
-                    {isContinue ? <span className="home-map-continue-tag">Continue</span> : null}
-                  </span>
-                </span>
-                <ChevronRight className="home-map-node-chevron size-4" aria-hidden />
-              </Link>
-            </li>
-          );
-        })}
-      </ol>
-    </section>
-  );
+/** Lessons of one topic: done ones ticked, the next one highlighted. */
+export function ModuleLessons({ module, continueLessonId, preview = false }: { module: CourseModule; continueLessonId: string | null; preview?: boolean }) {
+  return <ol>
+    {module.lessons.map((lesson, index) => {
+      const isNext = !preview && continueLessonId === lesson.lesson_id;
+      const done = !preview && lesson.state === "completed";
+      return <li key={lesson.lesson_id}>
+        <Row
+          href={preview ? undefined : `/study/lessons/${lesson.lesson_id}`}
+          highlight={isNext}
+          lead={<span className="step-mark" data-state={preview ? undefined : lesson.state} aria-hidden>{done ? <Check size={16} strokeWidth={3} /> : index + 1}</span>}
+          title={<>{lesson.title}{done ? <span className="sr-only">, done</span> : null}</>}
+          trail={preview ? null : isNext ? <RowValue strong>Continue</RowValue> : <RowValue>{lesson.estimated_minutes} min</RowValue>}
+        />
+      </li>;
+    })}
+  </ol>;
 }
 
 export function CourseLearningMap({
@@ -75,13 +32,11 @@ export function CourseLearningMap({
   continueLessonId,
   loading,
   preview = false,
-  showProgressSummary = true,
 }: {
   overview: Pick<CourseOverview, "offering_id" | "progress" | "modules"> | null;
   continueLessonId: string | null;
   loading?: boolean;
   preview?: boolean;
-  /** When false, hide the map progress strip (e.g. course page hero already shows progress). */
   showProgressSummary?: boolean;
 }) {
   if (loading) return <LoadingState variant="course" label="Loading course map…" lines={5} />;
@@ -92,30 +47,29 @@ export function CourseLearningMap({
     return (
       <EmptyState
         title="Content coming soon"
-        description="Published lessons for this course will appear on your map when they are ready."
-        action={
-          <Button asChild variant="outline" size="sm">
-            <Link href={`/study/courses/${overview.offering_id}`}>Course details</Link>
-          </Button>
-        }
+        description="Published lessons for this course will appear here when they are ready."
+        action={<Button asChild variant="outline" size="sm"><Link href={`/study/courses/${overview.offering_id}`}>Course details</Link></Button>}
       />
     );
   }
 
-  return (
-    <div className="home-course-map">
-      {preview || !showProgressSummary ? null : <div className="home-map-summary">
-        <div className="home-map-summary-row">
-          <p className="home-map-summary-label">Course progress</p>
-          <p className="home-map-summary-value">
-            {progress.lessons_completed}/{progress.lessons_total} · <strong>{progress.percent}%</strong>
-          </p>
-        </div>
-        <Progress value={progress.percent} label="Course lesson progress" tone={progress.percent >= 100 ? "success" : "brand"} className="h-1.5" />
-      </div>}
-      {modules.map((module, index) => (
-        <ModuleTrack key={module.id} module={module} moduleIndex={index} continueLessonId={continueLessonId} preview={preview} />
-      ))}
-    </div>
-  );
+  return <>
+    {modules.map((module, index) => {
+      const done = module.lessons.filter((lesson) => lesson.state === "completed").length;
+      const percent = module.lessons.length ? (done / module.lessons.length) * 100 : 0;
+      const isCurrent = module.lessons.some((lesson) => lesson.lesson_id === continueLessonId);
+      return (
+        <details key={module.id} className="group-box topic-group" open={preview || isCurrent || modules.length === 1}>
+          <summary>
+            <span className="row-copy">
+              <span className="row-title">{index + 1}. {module.title}</span>
+              {preview ? null : <><span className="row-sub">{done} of {module.lessons.length} lessons done</span><Progress label={`${module.title} progress`} value={percent} tone={percent >= 100 ? "success" : "brand"} className="mt-2.5" /></>}
+            </span>
+            <ChevronDown className="topic-chevron" size={20} aria-hidden />
+          </summary>
+          <ModuleLessons module={module} continueLessonId={continueLessonId} preview={preview} />
+        </details>
+      );
+    })}
+  </>;
 }

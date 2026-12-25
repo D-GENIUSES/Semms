@@ -3,9 +3,11 @@
 import { BookOpen, Camera, ChevronDown, FileText, Megaphone, Menu, PanelsTopLeft } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { Logo } from "@/components/logo";
+import { ThemePicker } from "@/components/theme";
+import { BackButton, ScreenActionsSlot, ScreenBarProvider } from "@/components/shell/screen-bar";
 import { Avatar } from "@/components/ui/avatar";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -25,19 +27,18 @@ const accountLinks = [
   { href: "/change-password", label: "Change password" },
 ];
 
-const navLink =
-  "flex min-h-10 items-center gap-2.5 rounded-control px-2.5 py-1.5 text-sm font-semibold hover:bg-surface-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary";
+const navLink = "sidebar-link";
 
 function WorkspaceNavigation({ canTeach, mobile = false }: { canTeach: boolean; mobile?: boolean }) {
   const path = usePathname();
   const links = canTeach ? workspaceLinks : [application];
   return (
-    <nav aria-label="Lecturer navigation" className="flex flex-col gap-0.5">
+    <nav aria-label="Lecturer navigation" className="sidebar-nav">
       {links.map(({ href, label, icon: Icon }) => {
         const current = path === href || (href === "/lecturer" && path.startsWith("/lecturer/courses/")) || (href === "/lecturer/classrooms" && path.startsWith("/lecturer/classrooms/"));
         const link = (
-          <Link href={href} aria-current={current ? "page" : undefined} className={cn(navLink, current && "bg-surface-tint text-brand-primary")}>
-            <Icon className="size-4 shrink-0" aria-hidden /> {label}
+          <Link href={href} aria-current={current ? "page" : undefined} className={cn(navLink, current && "is-active")}>
+            <Icon size={21} strokeWidth={1.8} aria-hidden /> {label}
           </Link>
         );
         return mobile ? <DialogClose asChild key={href}>{link}</DialogClose> : <div key={href}>{link}</div>;
@@ -52,9 +53,9 @@ function AccountMenu({ name, avatar, mobile = false }: { name: string; avatar?: 
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <button type="button" aria-label="Account menu" className={cn(navLink, mobile ? "justify-center px-1" : "w-full justify-start")}>
+        <button type="button" aria-label="Account menu" className={cn(navLink, mobile ? "justify-center" : "w-full")}>
           {avatar ? <Avatar name={safeName} path={avatar} size={32} /> : (
-            <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-surface-tint text-[10px] font-bold text-brand-primary">{initials || "SA"}</span>
+            <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-surface-tint text-xs font-bold text-brand-primary">{initials || "SA"}</span>
           )}
           {!mobile ? <><span className="min-w-0 flex-1 truncate text-left text-sm">{safeName}</span><ChevronDown className="size-3.5 shrink-0 text-ink-muted" aria-hidden /></> : null}
         </button>
@@ -66,7 +67,11 @@ function AccountMenu({ name, avatar, mobile = false }: { name: string; avatar?: 
           {accountLinks.map(({ href, label }) => (
             <DialogClose key={href} asChild><Link href={href} className={navLink}>{label}</Link></DialogClose>
           ))}
-          <div className="mt-2 border-t border-line pt-2">
+          <div className="mt-2 border-t border-line px-3 pt-3">
+            <p className="mb-2 text-sm font-semibold">Appearance</p>
+            <ThemePicker />
+          </div>
+          <div className="mt-3 border-t border-line pt-2">
             <SignOutButton className="min-h-10 w-full justify-start" />
           </div>
         </div>
@@ -84,32 +89,37 @@ export function LecturerWorkspaceShell({
   canTeach: boolean;
 }) {
   const home = canTeach ? "/lecturer" : "/lecturer/application";
+  const [bar, setBar] = useState<{ title?: string; back?: string | (() => void) | null } | null>(null);
   return (
-    <div className="lecturer-shell min-h-dvh bg-surface-page md:grid md:grid-cols-[13rem_minmax(0,1fr)]">
-      <aside className="sticky top-0 hidden h-dvh flex-col overflow-y-auto border-r border-line bg-surface-page px-3 pb-3 pt-5 md:flex">
-        <Link href={home} className="self-start rounded-control px-1.5 focus-visible:outline-2 focus-visible:outline-brand-primary"><Logo className="h-6" /></Link>
-        <p className="mb-4 mt-1.5 px-1.5 text-xs font-medium text-ink-muted">Lecturer</p>
+    <div className="lecturer-shell workspace">
+      <aside className="workspace-sidebar">
+        <Link href={home} aria-label="Senns lecturer home" className="sidebar-logo"><Logo className="h-9" /></Link>
+        <p className="workspace-role">Lecturer</p>
         <WorkspaceNavigation canTeach={canTeach} />
-        <div className="mt-auto pt-4">
-          <div className="border-t border-line pt-2"><AccountMenu name={name} avatar={avatar} /></div>
-        </div>
+        <div className="mt-auto border-t border-line pt-2"><AccountMenu name={name} avatar={avatar} /></div>
       </aside>
-      <header className="grid min-h-12 grid-cols-[40px_minmax(0,1fr)_40px] items-center gap-2 border-b border-line bg-surface-page px-3 md:hidden">
+      <header className="workspace-top">
         <Dialog>
           <DialogTrigger asChild>
-            <button type="button" aria-label="Open lecturer navigation" className={cn(navLink, "justify-center p-0")}><Menu className="size-5" aria-hidden /></button>
+            <button type="button" aria-label="Open lecturer navigation" className="screen-back"><Menu size={23} strokeWidth={1.9} aria-hidden /></button>
           </DialogTrigger>
           <DialogContent className="max-w-xs">
-            <DialogTitle className="text-base">Navigate</DialogTitle>
+            <DialogTitle>Lecturer</DialogTitle>
             <DialogDescription className="sr-only">Choose a section of your workspace.</DialogDescription>
             <WorkspaceNavigation canTeach={canTeach} mobile />
           </DialogContent>
         </Dialog>
-        <Link href={home} className="flex min-h-10 items-center justify-center rounded-control focus-visible:outline-2 focus-visible:outline-brand-primary"><Logo className="h-6" /></Link>
+        <Link href={home} aria-label="Senns lecturer home"><Logo className="h-8" /></Link>
         <AccountMenu name={name} avatar={avatar} mobile />
       </header>
-      <main id="main" tabIndex={-1} className="lecturer-main mx-auto w-full min-w-0 max-w-5xl px-4 py-5 sm:px-5 md:px-6 md:py-6">
-        {children}
+      <main id="main" tabIndex={-1} className="lecturer-main workspace-main">
+        {/* Pages shared with students name themselves; here that name becomes the page heading. */}
+        <div className="workspace-heading" data-empty={!bar?.title || undefined}>
+          {bar?.back ? <BackButton href={bar.back} /> : null}
+          {bar?.title ? <h1>{bar.title}</h1> : null}
+          <ScreenActionsSlot />
+        </div>
+        <ScreenBarProvider onChange={setBar}>{children}</ScreenBarProvider>
       </main>
     </div>
   );

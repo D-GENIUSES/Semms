@@ -3,13 +3,13 @@ import { SITE_DESCRIPTION } from "@/lib/seo";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Semms",
-    short_name: "Semms",
+    name: "Senns",
+    short_name: "Senns",
     description: SITE_DESCRIPTION,
     start_url: "/home",
     scope: "/",
     display: "standalone",
-    background_color: "#0866E8",
+    background_color: "#FFFFFF",
     theme_color: "#FFFFFF",
     icons: [
       { src: "/icons/app-white-on-blue-v1.svg", sizes: "any", type: "image/svg+xml" },

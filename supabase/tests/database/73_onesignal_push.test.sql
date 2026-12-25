@@ -1,0 +1,30 @@
+create extension if not exists pgtap with schema extensions;
+begin;
+select no_plan();
+select set_config('request.jwt.claim.sub','90000000-0000-4000-8000-000000000001',true);
+select set_config('request.jwt.claims','{"sub":"90000000-0000-4000-8000-000000000001","role":"authenticated"}',true);
+select set_config('t.one','{"provider":"onesignal","subscription_id":"11111111-2222-4333-8444-555555555555","extra":"dropped"}',true);
+update private.push_control set enabled=false,general_release=true;
+select throws_ok($q$select public.enable_all_notifications_v1(auth.uid(),'one-device',current_setting('t.one')::jsonb,'UTC')$q$,'PT403',null,'the pause also blocks OneSignal devices');
+update private.push_control set enabled=true;
+select throws_ok($q$select public.enable_all_notifications_v1(auth.uid(),'one-device','{"provider":"onesignal","subscription_id":"not-an-id"}','UTC')$q$,'PT422',null,'a malformed OneSignal id is rejected');
+select throws_ok($q$select public.enable_all_notifications_v1(auth.uid(),'one-device','{"provider":"other","subscription_id":"11111111-2222-4333-8444-555555555555"}','UTC')$q$,'PT422',null,'an unknown provider is rejected');
+select lives_ok($q$select public.enable_all_notifications_v1(auth.uid(),'one-device',current_setting('t.one')::jsonb,'UTC')$q$,'a OneSignal device registers');
+select is((select delivery_config from public.push_tokens where device_key='one-device'),'{"provider":"onesignal","subscription_id":"11111111-2222-4333-8444-555555555555"}'::jsonb,'only the needed fields are stored');
+insert into public.notifications(user_id,kind,title,body,event_key,category) values(auth.uid(),'announcement','Hello','Body','one-signal-test','announcement');
+select is((select count(*)::int from private.push_jobs j join public.push_tokens t on t.id=j.token_id where t.device_key='one-device'),1,'one delivery job per device');
+update private.notification_preferences set quiet_start=((now() at time zone 'UTC')::time+interval '2 hours')::time(0),quiet_end=((now() at time zone 'UTC')::time+interval '3 hours')::time(0),timezone='UTC' where user_id=auth.uid();
+select set_config('t.jobs',public.claim_push_jobs_v1(20)::text,true);
+select is((select public.authorize_push_job_v1((x->>'id')::uuid,(x->>'lease')::uuid)->'subscription'->>'subscription_id'
+ from jsonb_array_elements(current_setting('t.jobs')::jsonb) x join private.push_jobs j on j.id=(x->>'id')::uuid join public.push_tokens t on t.id=j.token_id where t.device_key='one-device'),
+ '11111111-2222-4333-8444-555555555555','the worker receives the OneSignal id');
+select set_config('t.web',jsonb_build_object('endpoint','https://fcm.googleapis.com/fcm/send/back-to-web','keys',jsonb_build_object('p256dh',repeat('A',87),'auth',repeat('B',22)))::text,true);
+select lives_ok($q$select public.enable_all_notifications_v1(auth.uid(),'one-device',current_setting('t.web')::jsonb,'UTC')$q$,'standard web push still registers');
+select is((select count(*)::int from public.push_tokens where device_key='one-device' and revoked_at is null),1,'changing provider replaces the device instead of adding one');
+select public.enable_all_notifications_v1(auth.uid(),'one-device',current_setting('t.one')::jsonb,'UTC');
+select set_config('request.jwt.claim.sub','90000000-0000-4000-8000-000000000002',true);
+select set_config('request.jwt.claims','{"sub":"90000000-0000-4000-8000-000000000002","role":"authenticated"}',true);
+select public.enable_all_notifications_v1(auth.uid(),'second-device',current_setting('t.one')::jsonb,'UTC');
+select ok((select revoked_at is not null and delivery_config='{}'::jsonb from public.push_tokens where device_key='one-device'),'a shared browser stops belonging to the previous account');
+select * from finish();
+rollback;

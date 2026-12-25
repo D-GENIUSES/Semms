@@ -19,9 +19,9 @@ import { normalizeNoteBlocks } from "@/lib/lesson-note-blocks";
 type CalloutTone = NonNullable<Extract<LessonBlock, { type: "callout" }>["tone"]>;
 
 const CALLOUT: Record<CalloutTone, { label: string; icon: typeof Info; box: string; iconClass: string }> = {
-  info: { label: "Note", icon: Info, box: "border-[#cfe3fb] bg-surface-tint", iconClass: "text-brand-primary" },
-  tip: { label: "Tip", icon: Lightbulb, box: "border-[#b8e0cc] bg-success-bg", iconClass: "text-success" },
-  warning: { label: "Warning", icon: AlertTriangle, box: "border-[#f0d9a8] bg-warning-bg", iconClass: "text-warning" },
+  info: { label: "Note", icon: Info, box: "border-line-blue bg-surface-tint", iconClass: "text-brand-primary" },
+  tip: { label: "Tip", icon: Lightbulb, box: "border-line-green bg-success-bg", iconClass: "text-success" },
+  warning: { label: "Warning", icon: AlertTriangle, box: "border-line-amber bg-warning-bg", iconClass: "text-warning" },
   example: { label: "Example", icon: NotebookPen, box: "border-line bg-surface-page", iconClass: "text-ink-muted" },
 };
 
@@ -133,7 +133,7 @@ function LessonCheckpoint({ block, actions }: { block: Checkpoint; actions?: { s
       <div className="flex flex-col gap-2">
         {shuffled.options.map((option, index) => <label key={index} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-control border border-line bg-surface-card p-3">
           <input type="radio" name={id} checked={selected === index} onChange={() => setSelected(index)} />
-          <span><MathText text={option} /></span>
+          <span>{String.fromCharCode(65 + index)}. <MathText text={option} /></span>
         </label>)}
       </div>
     </fieldset>
@@ -141,8 +141,8 @@ function LessonCheckpoint({ block, actions }: { block: Checkpoint; actions?: { s
     {!checked ? <Button className="mt-3" disabled={selected === null} onClick={() => setChecked(true)}>Check answer</Button> : null}
     <div aria-live="polite" role="status" className="mt-3">
       {checked ? <><p className="font-bold">{correct ? "Correct." : "Not quite."}</p>
-        <PracticeCorrection correction={block} options={shuffled.options.map((body, index) => ({ id: String(shuffled.order[index]), body }))} correctOptionId={String(block.correct_index)} selectedOptionId={selected === null ? null : String(shuffled.order[selected])} />
-        {!correct ? <><p className="mt-2">Correct answer: <MathText text={shuffled.options[shuffled.correctIndex] ?? "Unavailable"} /></p><Button className="mt-3" variant="outline" onClick={() => { setSelected(null); setChecked(false); }}>Try again</Button></> : null}
+        <PracticeCorrection correction={block} options={shuffled.options.map((body, index) => ({ id: String(shuffled.order[index]), body }))} correctOptionId={String(block.correct_index)} selectedOptionId={selected === null ? null : String(shuffled.order[selected])} report={actions?.source.kind === "checkpoint" ? actions.report : undefined} />
+        {!correct ? <><p className="mt-2">Correct answer: {String.fromCharCode(65 + shuffled.correctIndex)}. <MathText text={shuffled.options[shuffled.correctIndex] ?? "Unavailable"} /></p><Button className="mt-3" variant="outline" onClick={() => { setSelected(null); setChecked(false); }}>Try again</Button></> : null}
       </> : null}
     </div>
   </div>;
@@ -182,7 +182,7 @@ function LessonImage({ path, alt, caption }: { path: string; alt: string; captio
         alt={alt}
         loading="lazy"
         onError={() => setBroken(true)}
-        className="h-auto w-full rounded-control border border-line"
+        className="picture-card h-auto w-full rounded-control border border-line"
       />
     );
   }

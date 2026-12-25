@@ -44,7 +44,7 @@ interface PostgrestLikeError {
 
 /**
  * Parses the backend error convention:
- *   error.message = Semms code, error.details = JSON {code, message, retryable, field_errors?},
+ *   error.message = Senns code, error.details = JSON {code, message, retryable, field_errors?},
  *   error.code = "PTxxx" (transport detail only).
  */
 export function parseRpcError(error: unknown, status?: number): SemmsApiError {

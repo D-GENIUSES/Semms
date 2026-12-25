@@ -160,7 +160,7 @@ function ErrorsPanel({ result, kind }: { result: ImportResult; kind: Kind }) {
           size="sm"
           onClick={() =>
             downloadText(
-              `semms-${kind}-import-errors.csv`,
+              `senns-${kind}-import-errors.csv`,
               toCsv([["row", "field", "message"], ...result.errors.map((e) => [e.row, e.field, e.message])]),
             )
           }
@@ -310,8 +310,8 @@ export default function AdminImportPage() {
   };
 
   const downloadTemplate = () => {
-    if (kind === "questions") downloadText("semms-questions-template.csv", toCsv([QUESTION_HEADERS, QUESTION_EXAMPLE]));
-    else downloadText("semms-lessons-template.json", `${JSON.stringify(LESSON_TEMPLATE, null, 2)}\n`, "application/json;charset=utf-8");
+    if (kind === "questions") downloadText("senns-questions-template.csv", toCsv([QUESTION_HEADERS, QUESTION_EXAMPLE]));
+    else downloadText("senns-lessons-template.json", `${JSON.stringify(LESSON_TEMPLATE, null, 2)}\n`, "application/json;charset=utf-8");
   };
 
   const validRows = current ? current.result.row_count - new Set(current.result.errors.map((e) => e.row)).size : 0;

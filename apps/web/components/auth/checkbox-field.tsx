@@ -10,14 +10,14 @@ export const CheckboxField = React.forwardRef<
   const errorId = error ? `${id}-error` : undefined;
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <div className="flex items-start gap-3">
+      <div className="flex items-center gap-3">
         <input
           ref={ref}
           id={id}
           type="checkbox"
           aria-invalid={error ? true : undefined}
           aria-describedby={[hintId, errorId].filter(Boolean).join(" ") || undefined}
-          className="mt-3 size-5 shrink-0 accent-brand-primary"
+          className="check-box"
           {...props}
         />
         <label htmlFor={id} className="flex min-h-11 flex-1 items-center py-2 text-ink">
@@ -25,12 +25,12 @@ export const CheckboxField = React.forwardRef<
         </label>
       </div>
       {hint ? (
-        <p id={hintId} className="pl-8 text-sm text-ink-muted">
+        <p id={hintId} className="pl-9 text-sm text-ink-muted">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className="pl-8 text-sm font-medium text-danger">
+        <p id={errorId} className="pl-9 text-sm font-medium text-danger">
           {error}
         </p>
       ) : null}

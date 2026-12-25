@@ -1,4 +1,4 @@
-# SEMMS
+# SENNS
 
 A university learning platform that connects each student's academic curriculum with lessons, assessments, and competitive learning. This monorepo contains the web application, shared packages, and the database schema and access rules.
 
@@ -35,7 +35,7 @@ The web application imports shared packages through `@semms/*`. SQL migrations d
 ## Repository layout
 
 ```text
-SEMMS/
+senns/
 ├── .github/                 # CI workflows and collaboration templates
 ├── apps/
 │   └── web/
@@ -80,8 +80,8 @@ Use the pnpm version declared by the repository. If your installation includes C
 ### Installation
 
 ```bash
-git clone https://github.com/D-GENIUSES/Semms.git
-cd Semms
+git clone https://github.com/JDH-Studio/senns.git
+cd senns
 pnpm install --frozen-lockfile
 ```
 

@@ -25,9 +25,9 @@ function escape(value: string) {
 
 function confirmation(token: string, type: string, next: string) {
   const retryUrl = `/auth/confirm?${new URLSearchParams({ token_hash: token, type, next })}`;
-  return new NextResponse(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Confirm your email · Semms</title><style>
+  return new NextResponse(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Confirm your email · Senns</title><style>
   *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f6f8f5;color:#182230;font:16px/1.6 system-ui,sans-serif}main{width:100%;max-width:440px;padding:32px;background:white;border:1px solid #dde5df;border-radius:20px}h1{font-size:28px;line-height:1.2}p{color:#526057}a{display:block;text-align:center;text-decoration:none;width:100%;padding:14px;border:0;border-radius:10px;background:#176749;color:white;font:inherit;font-weight:650;cursor:pointer}.brand{font-weight:750;color:#176749}
-  </style></head><body><main><div class="brand">Semms</div><h1>Connection interrupted</h1><p>We could not connect to the verification service. Please try again.</p><a href="${escape(retryUrl)}">Try again</a></main></body></html>`, {
+  </style></head><body><main><div class="brand">Senns</div><h1>Connection interrupted</h1><p>We could not connect to the verification service. Please try again.</p><a href="${escape(retryUrl)}">Try again</a></main></body></html>`, {
     status: 503,
     headers: { ...headers, "Content-Type": "text/html; charset=utf-8", "Retry-After": "5" },
   });
@@ -55,7 +55,7 @@ export async function GET(request: NextRequest) {
   const next = safeNext(params.get("next"), "/auth/continue");
   const nonce = crypto.randomUUID();
   // Mail previews can fetch this page without spending the one-use token.
-  return new NextResponse(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signing in · Semms</title><form method="post" action="/auth/confirm"><input type="hidden" name="token_hash" value="${escape(token)}"><input type="hidden" name="type" value="${escape(type)}"><input type="hidden" name="next" value="${escape(next)}"><noscript><button>Continue to Semms</button></noscript></form><script nonce="${nonce}">function enter(){if(document.visibilityState==="visible"){document.removeEventListener("visibilitychange",enter);document.forms[0].submit()}}document.addEventListener("visibilitychange",enter);enter()</script></html>`, {
+  return new NextResponse(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signing in · Senns</title><form method="post" action="/auth/confirm"><input type="hidden" name="token_hash" value="${escape(token)}"><input type="hidden" name="type" value="${escape(type)}"><input type="hidden" name="next" value="${escape(next)}"><noscript><button>Continue to Senns</button></noscript></form><script nonce="${nonce}">function enter(){if(document.visibilityState==="visible"){document.removeEventListener("visibilitychange",enter);document.forms[0].submit()}}document.addEventListener("visibilitychange",enter);enter()</script></html>`, {
     headers: { ...headers, "Content-Type": "text/html; charset=utf-8", "Referrer-Policy": "origin", "Content-Security-Policy": `default-src 'none'; script-src 'nonce-${nonce}'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'` },
   });
 }

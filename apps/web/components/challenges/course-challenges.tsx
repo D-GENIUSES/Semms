@@ -1,12 +1,19 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Trophy } from "lucide-react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
+import { formatDateTime } from "@semms/core";
 import type { ChallengeDetail, ChallengeRosterRow } from "@semms/core";
 import { challengeApi, challengeError } from "@/lib/challenge-api";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
+import { AnswerReview } from "@/components/attempt/answer-review";
 import { MathText } from "@/components/math/math-text";
+import { ScreenBar } from "@/components/shell/screen-bar";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Group, IconLead, Row, RowValue, Screen, StatusPill } from "@/components/ui/list";
+import { LoadingState } from "@/components/ui/states";
 import { Input } from "@/components/ui/input";
 
 export const api = () => challengeApi(getBrowserSupabase());
@@ -14,18 +21,16 @@ export const api = () => challengeApi(getBrowserSupabase());
 export function Failure({ error, retry }: { error: unknown; retry?: () => void }) {
   if (!error) return null;
   return (
-    <div role="alert" className="rounded-control border border-danger p-3 text-sm">
-      <p>{challengeError(error)}</p>
-      {retry ? <Button type="button" variant="secondary" size="sm" className="mt-2" onClick={retry}>Retry / refresh</Button> : null}
-    </div>
+    <Alert tone="error" role="alert" action={retry ? <Button type="button" variant="outline" size="sm" onClick={retry}>Try again</Button> : undefined}>{challengeError(error)}</Alert>
   );
 }
 
 export function Paging({ offset, hasMore, change }: { offset: number; hasMore: boolean; change: (offset: number) => void }) {
+  if (!offset && !hasMore) return null;
   return (
-    <div className="flex flex-wrap gap-2">
-      <Button type="button" variant="secondary" size="sm" disabled={!offset} onClick={() => change(Math.max(0, offset - 20))}>Previous</Button>
-      <Button type="button" variant="secondary" size="sm" disabled={!hasMore} onClick={() => change(offset + 20)}>Next</Button>
+    <div className="flex flex-wrap justify-center gap-3 py-2">
+      <Button type="button" variant="outline" size="sm" disabled={!offset} onClick={() => change(Math.max(0, offset - 20))}>Previous</Button>
+      <Button type="button" variant="outline" size="sm" disabled={!hasMore} onClick={() => change(offset + 20)}>Next</Button>
     </div>
   );
 }
@@ -40,67 +45,36 @@ function statusLabel(r: ChallengeRosterRow, challenge: string | null) {
 export function CourseChallenges({ offering, workspace = false }: { offering: string; workspace?: boolean }) {
   const [offset, setOffset] = useState(0);
   const query = useQuery({ staleTime: 0, queryKey: ["course-challenges", offering, offset], queryFn: () => api().list(offering, offset), refetchInterval: 15000 });
+  const teacher = query.data?.teacher;
+  const state = (value: string) => value === "active" ? <StatusPill tone="blue">Open now</StatusPill> : value === "upcoming" ? <StatusPill tone="amber">Scheduled</StatusPill> : <StatusPill><span className="capitalize">{value}</span></StatusPill>;
   return (
-    <section className="min-w-0 space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        {!workspace ? <h1 className="text-lg font-bold tracking-tight sm:text-xl">Course challenges</h1> : <p className="text-sm font-semibold text-ink">Challenges</p>}
-        {query.data?.teacher ? (
-          <Button asChild size="sm"><Link href={`/lecturer/courses/${offering}/challenges/new`}>Create</Link></Button>
-        ) : null}
-      </div>
+    <Screen narrow={!workspace}>
+      {!workspace && query.data ? <ScreenBar title="Course challenges" back={teacher ? `/lecturer/courses/${offering}/content` : `/study/courses/${offering}`} /> : null}
       <Failure error={query.error} retry={() => void query.refetch()} />
-      {query.isPending ? <p role="status" className="text-sm text-ink-muted">Loading challenges…</p> : null}
-      {query.data ? (
-        <>
-          {!workspace ? (
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-              <p className="text-ink-muted">{query.data.course.code} · {query.data.course.title}</p>
-              <Link
-                className="inline-flex min-h-9 items-center text-sm font-semibold text-brand-primary underline-offset-2 hover:underline"
-                href={query.data.teacher ? `/lecturer/courses/${offering}/content` : `/study/courses/${offering}`}
-              >
-                Back to course
-              </Link>
-              {query.data.teacher ? (
-                <Link className="inline-flex min-h-9 items-center text-sm font-semibold text-ink-muted underline-offset-2 hover:underline" href={`/lecturer/courses/${offering}/students`}>
-                  Students
-                </Link>
-              ) : null}
-            </div>
-          ) : null}
-          {!query.data.items.length ? <p className="text-sm text-ink-muted">No challenges on this page.</p> : null}
-          <ul className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface-card">
-            {query.data.items.map((c) => (
-              <li key={c.id} className="flex min-w-0 flex-wrap items-center justify-between gap-2 px-3.5 py-3 break-words sm:px-4">
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold">{c.title}</p>
-                  <p className="mt-0.5 text-xs capitalize text-ink-muted">{c.state} · {c.question_count} questions · {c.duration_minutes} min</p>
-                  <p className="text-xs text-ink-muted">{c.starts_at ? new Date(c.starts_at).toLocaleString() : "Unpublished draft"}</p>
-                </div>
-                <Button asChild variant="secondary" size="sm"><Link href={`/challenges/${c.id}`}>Open</Link></Button>
-              </li>
-            ))}
-          </ul>
-          <Paging offset={offset} hasMore={query.data.items.length === 20} change={setOffset} />
-        </>
-      ) : null}
-    </section>
+      {query.isPending ? <LoadingState variant="list" label="Loading challenges…" /> : null}
+      {query.data ? <>
+        <Group title={workspace ? "Challenges" : query.data.course.code} action={teacher ? <Link href={`/lecturer/courses/${offering}/challenges/new`}>Create</Link> : null} note={query.data.items.length ? undefined : "No challenges here yet."}>
+          {query.data.items.map((c) => <Row key={c.id} href={`/challenges/${c.id}`} lead={<IconLead icon={Trophy} tone="amber" />} title={c.title} sub={`${c.question_count} questions, ${c.duration_minutes} min${c.starts_at ? `. ${formatDateTime(c.starts_at)}` : ""}`} trail={state(c.state)} />)}
+        </Group>
+        <Paging offset={offset} hasMore={query.data.items.length === 20} change={setOffset} />
+      </> : null}
+    </Screen>
   );
 }
 
 export function QuestionReview({ detail }: { detail: ChallengeDetail }) {
   return (
-    <div className="space-y-2">
-      <p className="text-sm font-semibold">Score: {detail.attempt?.score ?? 0}/{detail.challenge.question_count}</p>
-      {detail.questions.map((q, i) => (
-        <article key={i} className="rounded-control border border-line p-3 text-sm break-words">
+    <Group title="Your result" action={<RowValue strong>{detail.attempt?.score ?? 0} of {detail.challenge.question_count}</RowValue>}>
+      {detail.questions.map((q, i) => {
+        const chosen = detail.attempt?.answers[String(i)];
+        const right = chosen !== undefined && chosen === q.correct;
+        return <article key={i} className="result-question">
           <h3 className="font-semibold">{i + 1}. <MathText text={q.prompt} /></h3>
-          <p className="mt-1 text-ink-muted">Your answer: <MathText text={q.options[detail.attempt?.answers[String(i)] ?? -1] ?? "Not answered"} /></p>
-          <p className="text-ink-muted">Correct: <MathText text={q.options[q.correct ?? -1] ?? ""} /></p>
-          {q.explanation ? <p className="mt-1"><MathText text={q.explanation} /></p> : null}
-        </article>
-      ))}
-    </div>
+          <p className={right ? "text-success" : chosen === undefined ? "text-ink-muted" : "text-danger"}>{right ? "Correct" : chosen === undefined ? "Not answered" : "Not quite"}</p>
+          <AnswerReview options={q.options} correct={q.correct} selected={chosen} explanation={q.explanation} optionExplanations={q.option_explanations} report={{ targetType: "technical", reference: `challenge “${detail.challenge.title}”, question “${q.prompt.slice(0, 160)}”` }} />
+        </article>;
+      })}
+    </Group>
   );
 }
 

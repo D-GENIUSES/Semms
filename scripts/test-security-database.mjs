@@ -13,14 +13,15 @@ try {
 await db.exec(`
 create role anon; create role authenticated; create role service_role bypassrls;
 create schema auth; create schema extensions; create schema realtime; create schema storage;
-create table auth.users (instance_id uuid,id uuid primary key,aud text,role text,email text,encrypted_password text,email_confirmed_at timestamptz,last_sign_in_at timestamptz,banned_until timestamptz,deleted_at timestamptz,raw_app_meta_data jsonb,raw_user_meta_data jsonb,created_at timestamptz,updated_at timestamptz,confirmation_token text,recovery_token text,email_change_token_new text,email_change text);
+create schema cron; create function cron.schedule(text,text,text) returns bigint language sql as $$select 1::bigint$$;
+create table auth.users (instance_id uuid,id uuid primary key,aud text,role text,email text,encrypted_password text,email_confirmed_at timestamptz,raw_app_meta_data jsonb,raw_user_meta_data jsonb,created_at timestamptz,last_sign_in_at timestamptz,is_anonymous boolean default false,banned_until timestamptz,deleted_at timestamptz,updated_at timestamptz,confirmation_token text,recovery_token text,email_change_token_new text,email_change text);
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
 grant usage on schema auth to anon,authenticated,service_role;
 grant execute on function auth.uid() to anon,authenticated,service_role;
 create function realtime.send(jsonb,text,text,boolean) returns void language sql as $$ select $$;
 `);
 for (const name of fs.readdirSync(path.join(root,'supabase/migrations')).sort()) {
-  if(name.includes('_jobs.sql')) continue;
+  if(name.includes('_jobs.sql') && !name.includes('engagement_reminder')) continue;
   if(process.argv.includes('--base-only') && /mastery_xp|welcome_xp_leaderboards/.test(name)) continue;
   stage = name;
   await db.exec(fs.readFileSync(path.join(root,'supabase/migrations',name),'utf8'));
@@ -40,6 +41,8 @@ create function extensions.no_plan() returns text language sql as $$ select 'pla
 create function extensions.finish() returns setof text language sql as $$ select 'done'::text $$;
 create function extensions.ok(value boolean,label text) returns text language sql as $$ select case when value is true then 'ok: ' else 'FAIL: ' end || label $$;
 create function extensions.is(actual anycompatible,expected anycompatible,label text) returns text language sql as $$ select case when actual is not distinct from expected then 'ok: ' || label else 'FAIL: ' || label || ' actual=' || coalesce(actual::text,'NULL') || ' expected=' || coalesce(expected::text,'NULL') end $$;
+create function extensions.pass(label text) returns text language sql as $$ select 'ok: ' || label $$;
+create function extensions.hasnt_function(s text,f text,label text) returns text language sql as $$ select extensions.ok(not exists(select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname=s and p.proname=f),label) $$;
 create function extensions.lives_ok(statement text,label text) returns text language plpgsql as $$ begin execute statement; return 'ok: '||label; exception when others then return 'FAIL: '||label||' '||sqlerrm; end $$;
 create function extensions.throws_ok(statement text,expected_code text,expected_message text,label text) returns text language plpgsql as $$ begin execute statement; return 'FAIL: '||label||' (did not throw)'; exception when others then return case when sqlstate=expected_code and (expected_message is null or sqlerrm=expected_message) then 'ok: '||label else 'FAIL: '||label||' '||sqlstate||' '||sqlerrm end; end $$;
 create function extensions.fk_ok(s text,t text,cols text[],rs text,rt text,rcols text[],label text) returns text language sql as $$
@@ -47,7 +50,7 @@ create function extensions.fk_ok(s text,t text,cols text[],rs text,rt text,rcols
     and array(select a.attname::text from unnest(c.conkey) with ordinality k(n,i) join pg_attribute a on a.attrelid=c.conrelid and a.attnum=k.n order by k.i)=cols
     and array(select a.attname::text from unnest(c.confkey) with ordinality k(n,i) join pg_attribute a on a.attrelid=c.confrelid and a.attnum=k.n order by k.i)=rcols),label)
 $$;
-grant execute on function extensions.no_plan(),extensions.finish(),extensions.ok(boolean,text),extensions.is(anycompatible,anycompatible,text),extensions.lives_ok(text,text),extensions.throws_ok(text,text,text,text),extensions.fk_ok(text,text,text[],text,text,text[],text) to authenticated,anon;
+grant execute on function extensions.no_plan(),extensions.pass(text),extensions.hasnt_function(text,text,text),extensions.finish(),extensions.ok(boolean,text),extensions.is(anycompatible,anycompatible,text),extensions.lives_ok(text,text),extensions.throws_ok(text,text,text,text),extensions.fk_ok(text,text,text[],text,text,text[],text) to authenticated,anon;
 `);
 let passed=0,failed=0;
 for(const name of fs.readdirSync(path.join(root,'supabase/tests/database')).sort()) {
@@ -55,7 +58,7 @@ for(const name of fs.readdirSync(path.join(root,'supabase/tests/database')).sort
   stage=name;
   let script=fs.readFileSync(path.join(root,'supabase/tests/database',name),'utf8').replace(/create extension if not exists pgtap with schema extensions;/g,'');
   script=script.replace(/\\ir\s+([^\r\n]+)/g, (_match,file) => fs.readFileSync(path.resolve(root,'supabase/tests/database',file.trim()),'utf8'));
-  if (!name.endsWith('.test.sql')) script='begin;\n'+fs.readFileSync(path.join(root,'supabase/tests/helpers/legal-fixtures.inc'),'utf8')+'\n'+script+'\nrollback;';
+  if (!name.endsWith('.test.sql') && !script.includes('add_legal_fixture_metadata')) script='begin;\n'+fs.readFileSync(path.join(root,'supabase/tests/helpers/legal-fixtures.inc'),'utf8')+'\n'+script+'\nrollback;';
   const results=await db.exec(script);
   for(const r of results) for(const row of r.rows) for(const value of Object.values(row)) {
     if(typeof value==='string' && value.startsWith('ok: ')) passed++;
@@ -63,7 +66,7 @@ for(const name of fs.readdirSync(path.join(root,'supabase/tests/database')).sort
   }
   console.log('Test file completed:',name);
 }
-fs.writeFileSync('.security-verification/database.json',JSON.stringify({environment:'local PGlite PostgreSQL compatibility checks',passed,failed,live_deployment:'pending'},null,2)); console.log(JSON.stringify({passed,failed}));
+fs.mkdirSync('.security-verification',{recursive:true}); fs.writeFileSync('.security-verification/database.json',JSON.stringify({environment:'local PGlite PostgreSQL compatibility checks',passed,failed,live_deployment:'pending'},null,2)); console.log(JSON.stringify({passed,failed}));
 if(failed) process.exitCode=1;
 } catch(e) {
 console.error('Failed during',stage,':', e.message, e.detail??'', e.where??'');

@@ -1,6 +1,8 @@
 "use client";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { AdminPageHeader, AdminErrorState } from "@/components/admin/shared";
+import { UsagePanel } from "@/components/admin/usage-panel";
 import { useEditorialContext } from "@/components/admin/editorial-data";
 import { LoadingState } from "@/components/ui/states";
 import { Button } from "@/components/ui/button";
@@ -52,26 +54,6 @@ export default function AdminOverviewPage() {
         />
       ) : (
         <div className="admin-stack">
-          <section className="admin-panel">
-            <h2>Attention needed</h2>
-            <ul className="admin-attention">
-              {tasks.map((t) => (
-                <li key={t.href}>
-                  <Link href={t.href}>
-                    <span>{t.label}</span>
-                    <strong
-                      className={
-                        t.count ? "text-brand-primary" : "text-ink-muted"
-                      }
-                    >
-                      {t.count}
-                    </strong>
-                    <span aria-hidden>→</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
           <section aria-label="Platform summary" className="admin-metrics">
             {[
               ["Users", c!.users, "/admin/users"],
@@ -89,10 +71,30 @@ export default function AdminOverviewPage() {
               </Link>
             ))}
           </section>
+          <section className="admin-panel">
+            <h2>Waiting for you</h2>
+            <ul className="admin-attention">
+              {tasks.map((t) => (
+                <li key={t.href}>
+                  <Link href={t.href}>
+                    <span>{t.label}</span>
+                    <strong
+                      className={
+                        t.count ? "text-brand-primary" : "text-ink-muted"
+                      }
+                    >
+                      {t.count}
+                    </strong>
+                    <ChevronRight size={18} className="text-ink-muted" aria-hidden />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
           <section className="admin-panel admin-stack">
             <h2>Content workflow</h2>
             <p className="text-sm text-ink-muted">
-              Import sources → Correct drafts → Review and approve → Publish.
+              Import sources, correct the drafts, review and approve, then publish.
             </p>
             <div className="admin-link-list">
               <Link href="/admin/import">Import content</Link>
@@ -101,6 +103,7 @@ export default function AdminOverviewPage() {
               <Link href="/admin/audit">Audit log</Link>
             </div>
           </section>
+          <UsagePanel />
         </div>
       )}
     </>

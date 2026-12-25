@@ -100,14 +100,6 @@ export function QuizStudentStatus({
     );
   }
 
-  if (state === "open") {
-    return (
-      <p className="text-xs text-ink-muted" role="status">
-        {meta} · submit before {formatDateTime(closesAt)}
-      </p>
-    );
-  }
-
   if (state === "cancelled") {
     return (
       <Alert tone="error" title="Cancelled" role="status">

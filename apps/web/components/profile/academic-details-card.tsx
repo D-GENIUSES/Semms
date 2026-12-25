@@ -5,8 +5,8 @@ import type { Profile } from "@semms/api";
 import { COPY, NIGERIAN_UNIVERSITIES, SEMESTER_LABELS, type RegistrationAcademicInput } from "@semms/core";
 import { ChangeLimitNotice } from "@/components/onboarding/change-limit-notice";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { FooterBar, Group, Row, RowValue } from "@/components/ui/list";
 
 function RequestChangeDialog() {
   return (
@@ -31,52 +31,28 @@ function RequestChangeDialog() {
 }
 
 export function AcademicDetailsCard({ academic, registration = null }: { academic: Profile["academic"]; registration?: RegistrationAcademicInput | null }) {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Academic details</CardTitle>
-      </CardHeader>
-      <CardContent>
-        {academic ? (
-          <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
-            {[
-              ["University", academic.university.name],
-              ["Faculty", academic.faculty.name],
-              ["Department", academic.department.name],
-              ["Level", academic.level.label],
-              ["Academic period", academic.academic_period.label],
-              ["Semester", academic.semester.label],
-            ].map(([k, v]) => (
-              <div key={k} className="flex flex-col">
-                <dt className="text-sm text-ink-muted">{k}</dt>
-                <dd className="font-semibold text-ink">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : registration ? (
-          <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
-            {[
-              ["University", NIGERIAN_UNIVERSITIES.find((item) => item.value === registration.universitySlug)?.label],
-              ["Faculty", registration.faculty],
-              ["Department", registration.department],
-              ["Current semester", SEMESTER_LABELS[registration.currentSemester]],
-            ].map(([label, value]) => <div key={label} className="flex flex-col"><dt className="text-sm text-ink-muted">{label}</dt><dd className="font-semibold text-ink">{value}</dd></div>)}
-          </dl>
-        ) : (
-          <p className="text-ink-muted">You haven&apos;t added your academic details yet.</p>
-        )}
-      </CardContent>
-      <CardFooter>
-        {!academic ? (
-          <Button asChild>
-            <Link href="/onboarding">{registration ? "Find courses" : "Add academic details"}</Link>
-          </Button>
-        ) : academic.self_change_used_this_period ? (
-          <ChangeLimitNotice className="w-full" />
-        ) : (
-          <RequestChangeDialog />
-        )}
-      </CardFooter>
-    </Card>
-  );
+  const details: [string, string | undefined][] = academic ? [
+    ["University", academic.university.name],
+    ["Faculty", academic.faculty.name],
+    ["Department", academic.department.name],
+    ["Level", academic.level.label],
+    ["Academic period", academic.academic_period.label],
+    ["Semester", academic.semester.label],
+  ] : registration ? [
+    ["University", NIGERIAN_UNIVERSITIES.find((item) => item.value === registration.universitySlug)?.label],
+    ["Faculty", registration.faculty],
+    ["Department", registration.department],
+    ["Current semester", SEMESTER_LABELS[registration.currentSemester]],
+  ] : [];
+
+  return <>
+    <Group title={details.length ? undefined : "Academic details"} note={details.length ? undefined : "You haven't added your academic details yet."}>
+      {details.map(([label, value]) => <Row key={label} className="detail-row" title={label} trail={<RowValue>{value}</RowValue>} />)}
+    </Group>
+    {!academic
+      ? <FooterBar><Button asChild><Link href="/onboarding">{registration ? "Find courses" : "Add academic details"}</Link></Button></FooterBar>
+      : academic.self_change_used_this_period
+        ? <Group padded><ChangeLimitNotice className="w-full" /></Group>
+        : <FooterBar><RequestChangeDialog /></FooterBar>}
+  </>;
 }

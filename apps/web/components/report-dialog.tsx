@@ -24,6 +24,7 @@ export function ReportDialog({
   controlledOpen,
   onControlledOpenChange,
   onCloseAutoFocus,
+  aboutExplanation = false,
 }: {
   targetType: ReportTargetType;
   targetId?: string | null;
@@ -33,6 +34,8 @@ export function ReportDialog({
   controlledOpen?: boolean;
   onControlledOpenChange?: (open: boolean) => void;
   onCloseAutoFocus?: (event: Event) => void;
+  /** Reports the teaching text itself, so there is no category to choose. */
+  aboutExplanation?: boolean;
 }) {
   const [localOpen, setLocalOpen] = useState(false);
   const id = useId();
@@ -42,7 +45,7 @@ export function ReportDialog({
   const analytics = useAnalytics();
   const form = useForm<ReportInput>({
     resolver: zodResolver(reportSchema),
-    defaultValues: { category: undefined as unknown as ReportInput["category"], note: "" },
+    defaultValues: { category: aboutExplanation ? "incorrect" : (undefined as unknown as ReportInput["category"]), note: "" },
   });
 
   function changeOpen(open: boolean) {
@@ -69,7 +72,7 @@ export function ReportDialog({
     <Dialog open={controlledOpen ?? localOpen} onOpenChange={changeOpen}>
       {controlledOpen === undefined ? (
         <DialogTrigger asChild>
-          <Button variant="ghost" size="sm">
+          <Button type="button" variant="ghost" size="sm" className={aboutExplanation ? "-ml-3 self-start text-ink-muted" : undefined}>
             <Flag className="size-4" aria-hidden />
             {triggerLabel}
           </Button>
@@ -88,8 +91,8 @@ export function ReportDialog({
           </>
         ) : (
           <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-            <DialogDescription>Tell us what&apos;s wrong. Please don&apos;t include personal information.</DialogDescription>
-            <Field id={`${id}-category`} label="What's wrong?" error={form.formState.errors.category?.message}>
+            <DialogDescription>{aboutExplanation ? "Tell us which part is wrong and what you think it should say. Someone will check it against the course notes." : "Tell us what's wrong. Please don't include personal information."}</DialogDescription>
+            {aboutExplanation ? null : <Field id={`${id}-category`} label="What's wrong?" error={form.formState.errors.category?.message}>
               <NativeSelect {...form.register("category")} defaultValue="">
                 <option value="" disabled>
                   Choose a category
@@ -100,11 +103,11 @@ export function ReportDialog({
                   </option>
                 ))}
               </NativeSelect>
-            </Field>
-            <Field id={`${id}-note`} label="Details" error={form.formState.errors.note?.message}>
+            </Field>}
+            <Field id={`${id}-note`} label={aboutExplanation ? "What is wrong with it?" : "Details"} error={form.formState.errors.note?.message}>
               <Textarea maxLength={noteLimit} {...form.register("note")} />
             </Field>
-            {reference ? <p className="break-words text-xs text-ink-muted">Question reference: {reference}</p> : null}
+            {reference && !aboutExplanation ? <p className="break-words text-xs text-ink-muted">Question reference: {reference}</p> : null}
             <InlineError error={report.error} />
             <DialogFooter>
               <Button type="submit" loading={report.isPending}>

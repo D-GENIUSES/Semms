@@ -6,20 +6,30 @@ import { NativeSelect } from "@/components/ui/input";
 import { useEditorialContext } from "./editorial-data";
 import { MaterialUploadPage } from "@/components/materials/material-upload-page";
 import ContentImportTool from "./content-import-tool";
+import { CourseBundleImport } from "./course-bundle-import";
+import { ReteachList } from "./reteach-list";
+
+const methods = [
+  { id: "files", label: "Files" },
+  { id: "structured", label: "Lessons and questions" },
+  { id: "bundle", label: "Course bundle" },
+  { id: "again", label: "Rewrite past uploads" },
+] as const;
+
 export function AdminImports() {
   const p = useSearchParams();
   const router = useRouter();
   const context = useEditorialContext();
   const course = p.get("course") ?? "";
-  const structured = p.get("method") === "structured";
+  const method = methods.find((item) => item.id === p.get("method"))?.id ?? "files";
   return (
     <div className="admin-stack">
       <AdminPageHeader
-        title="Imports"
-        description="Upload sources or import structured content. All content is saved as drafts for review."
+        title="Uploads"
+        description="Every way to add course content is here. It is all saved as drafts for review."
       />
       <label className="max-w-md">
-        Course context
+        Course
         <NativeSelect
           value={course}
           onChange={(e) => {
@@ -36,22 +46,24 @@ export function AdminImports() {
           ))}
         </NativeSelect>
       </label>
-      <nav className="admin-tabs" aria-label="Import method">
-        <Link
-          aria-current={!structured ? "page" : undefined}
-          href={`/admin/import?course=${course}`}
-        >
-          Source upload
-        </Link>
-        <Link
-          aria-current={structured ? "page" : undefined}
-          href={`/admin/import?course=${course}&method=structured`}
-        >
-          Lessons and questions
-        </Link>
+      <nav className="admin-tabs" aria-label="What to upload">
+        {methods.map((item) => (
+          <Link
+            key={item.id}
+            aria-current={item.id === method ? "page" : undefined}
+            href={`/admin/import?course=${course}&method=${item.id}`}
+          >
+            {item.label}
+          </Link>
+        ))}
+        <Link href="/admin/past-questions">Past papers</Link>
       </nav>
-      {structured ? (
+      {method === "structured" ? (
         <ContentImportTool />
+      ) : method === "bundle" ? (
+        <CourseBundleImport />
+      ) : method === "again" ? (
+        <ReteachList />
       ) : (
         <MaterialUploadPage
           key={course}
@@ -63,22 +75,11 @@ export function AdminImports() {
           initialCourseId={course}
         />
       )}
-      <details className="admin-panel">
-        <summary>Advanced import tools</summary>
-        <div className="admin-link-list">
-          <Link href={`/admin/content-sync?course=${course}`}>
-            Validate and save a JSON course bundle
-          </Link>
-          <Link href={`/admin/reteach?course=${course}`}>
-            Regenerate lessons from past uploads
-          </Link>
-        </div>
-      </details>
       <Link
-        className="text-sm text-brand-primary"
+        className="inline-flex min-h-11 items-center self-start text-sm font-semibold text-brand-primary"
         href={`/admin/review?status=draft&course=${course}`}
       >
-        Continue to review queue →
+        Continue to the review queue
       </Link>
     </div>
   );

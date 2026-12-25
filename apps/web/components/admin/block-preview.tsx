@@ -11,7 +11,7 @@ const CALLOUT_LABEL: Record<string, string> = { info: "Note", tip: "Tip", warnin
 
 function Unsupported({ reason }: { reason: string }) {
   return (
-    <p className="flex items-start gap-2 rounded-control border border-[#f0d9a8] bg-warning-bg p-3 text-sm">
+    <p className="flex items-start gap-2 rounded-control border border-line-amber bg-warning-bg p-3 text-sm">
       <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
       {reason}
     </p>
@@ -72,7 +72,7 @@ function Block({ block }: { block: RawBlock }) {
     case "callout": {
       const tone = str(block.tone) || "info";
       return (
-        <aside className="rounded-control border border-[#cfe3fb] bg-surface-tint p-3">
+        <aside className="rounded-control border border-line-blue bg-surface-tint p-3">
           <p className="text-sm font-semibold text-brand-primary">
             {CALLOUT_LABEL[tone] ?? "Note"}
             {str(block.title) ? `: ${str(block.title)}` : ""}
@@ -83,7 +83,7 @@ function Block({ block }: { block: RawBlock }) {
     }
     case "code":
       return (
-        <pre className="overflow-x-auto rounded-control bg-[#11243c] p-3 text-sm text-ink-inverse">
+        <pre className="overflow-x-auto rounded-control bg-code p-3 text-sm text-ink-inverse">
           {str(block.language) ? <span className="mb-2 block text-xs uppercase opacity-75">{str(block.language)}</span> : null}
           <code>{str(block.code)}</code>
         </pre>

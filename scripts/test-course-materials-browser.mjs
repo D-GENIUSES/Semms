@@ -15,7 +15,7 @@ writeFileSync(path.join(fixture,'loader.cjs'),`const ts=require(${JSON.stringify
 writeFileSync(path.join(fixture,'entry.tsx'),`
 import React,{useState} from 'react';import{createRoot}from'react-dom/client';
 import{QueryClient,QueryClientProvider}from'@tanstack/react-query';
-import{LessonBlocks}from'@/components/lesson/blocks';import Admin from'@/app/admin/content-sync/page';
+import{LessonBlocks}from'@/components/lesson/blocks';import{CourseBundleImport as Admin}from'@/components/admin/course-bundle-import';
 import pack from '../cos-101.json';
 const client=new QueryClient({defaultOptions:{queries:{retry:false}}});
 function App(){const[index,setIndex]=useState(0);return <QueryClientProvider client={client}><main className="mx-auto max-w-3xl p-5"><button onClick={()=>setIndex(1)}>Next concept</button><h1 className="my-5 text-3xl font-bold">{pack.lessons[index].title}</h1><LessonBlocks blocks={pack.lessons[index].blocks}/><hr className="my-12"/><Admin/></main></QueryClientProvider>};

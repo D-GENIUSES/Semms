@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CourseCrumb, CourseFrame } from "@/components/public-course/course-frame";
+import { CourseFrame } from "@/components/public-course/course-frame";
+import { Button } from "@/components/ui/button";
+import { Group, Row } from "@/components/ui/list";
 import { publicCatalog, publicCourse } from "@/lib/public-courses/catalog";
 import { SITE_URL } from "@/lib/seo";
 import { socialMetadata } from "@/lib/social-preview";
@@ -29,19 +31,17 @@ export default async function PublicCoursePage({ params }: { params: Promise<{ o
   const course = publicCourse(offeringId);
   if (!course) notFound();
   return (
-    <CourseFrame>
-      <CourseCrumb course={course} />
-      <h1>{course.code}</h1>
-      <p>{course.title}. {course.description}</p>
-      <ul className="course-list">
-        {course.topics.map((topic) => (
-          <li key={topic.slug}>
-            <Link href={`/courses/${course.slug}/${topic.slug}`} className="course-row">
-              <span className="course-info"><strong>{topic.title}</strong><small>{topic.lessons.length} lessons · {topic.questions.length} practice questions</small></span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <CourseFrame title={course.code} back="/courses">
+      <Group>
+        <div className="course-intro">
+          <h1>{course.title}</h1>
+          <p>{course.description}</p>
+          <Button asChild block><Link href="/sign-up">Create account to save progress</Link></Button>
+        </div>
+      </Group>
+      <Group title="Topics">
+        {course.topics.map((topic) => <Row key={topic.slug} href={`/courses/${course.slug}/${topic.slug}`} title={topic.title} sub={`${topic.lessons.length} lessons, ${topic.questions.length} practice questions`} />)}
+      </Group>
     </CourseFrame>
   );
 }

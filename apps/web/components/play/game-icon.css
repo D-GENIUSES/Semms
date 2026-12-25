@@ -1,0 +1,29 @@
+/* Colours that belong to the games' own drawings and boards: the same in light and dark, like a real board or card. */
+:root {
+  --game-paper: #fdfbf6;
+  --game-sand: #f1e2c0;
+  --game-char: #33363a;
+  --game-blue: #2b72cf;
+  --game-green: #3c9862;
+  --game-green-dark: #24694a;
+  --game-red: #d14b3a;
+  --game-orange: #ec8436;
+  --game-yellow: #f0bb42;
+  --game-teal: #1f8586;
+  --game-pink: #dc7596;
+  --game-brown: #86593c;
+  --game-stone: #a3a8ae;
+  --game-wood: #b97a49;
+  --game-wood-dark: #7c4a28;
+  --game-seed: #dfe0d6;
+  --game-brick: #c47553;
+  --game-brick-dark: #94502f;
+  --game-lit: #ffd766;
+}
+.game-icon { display: block; width: 3.5rem; height: 3.5rem; flex: none; overflow: hidden; border-radius: 22%; }
+.game-icon[data-size="sm"] { width: 2.625rem; height: 2.625rem; }
+.game-icon[data-size="lg"] { width: 5.25rem; height: 5.25rem; }
+.game-icon svg { display: block; width: 100%; height: 100%; }
+.game-icon text { font-family: var(--font-sans); font-weight: 700; text-anchor: middle; }
+.game-icon-letters { font-size: 14px; }
+.game-icon-numbers { font-size: 19px; }

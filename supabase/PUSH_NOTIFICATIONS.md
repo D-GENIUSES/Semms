@@ -41,6 +41,24 @@ backoff and Retry-After. Accepted means accepted by the provider, not delivered.
 at-least-once; repeated visible notifications share a stable tag. Revoked devices suppress already
 accepted messages through local IndexedDB state. There is no silent-push or background inbox cache.
 
+## Delivery through OneSignal
+
+Senns still decides who gets what and when. OneSignal only carries the message to the device, and gets a
+subscription ID, the notification text and its link: no name, email or account ID.
+
+- Browser: `NEXT_PUBLIC_ONESIGNAL_APP_ID` (public) switches a build to OneSignal. Without it, the app keeps
+  its own Web Push. The setting is read at build time, so redeploy after changing it.
+- Worker: `push-delivery` needs the secrets `ONESIGNAL_APP_ID`, `ONESIGNAL_API_KEY` (secret App API key) and
+  `PUSH_SITE_URL` (for example `https://scholau.com`). A device uses exactly one provider, so nothing is sent twice.
+  Keep the VAPID secrets until no active device still uses the old way.
+- Order: migration `20261225002000_onesignal_push.sql`, then the function and its secrets, then the web setting.
+- `private.push_control` stays the only delivery switch. While it is off, devices are not registered or moved.
+- When it is on, a device that already allowed notifications moves by itself on its next visit, without a new prompt.
+- OneSignal's worker is `/push/onesignal/OneSignalSDKWorker.js` with its own scope. `/push-sw.js` keeps offline opening.
+- In OneSignal choose Web, then Custom Code. The Site URL must be the exact live address. A OneSignal app serves
+  one address, so create it for the final domain and use a separate app for localhost.
+- With OneSignal the phone or computer plays its own notification sound; the Senns chime is not used for push.
+
 ## Deploy with delivery disabled
 
 1. Apply migrations `20261017001100_web_push.sql`, `20261017001200_push_jobs.sql` and

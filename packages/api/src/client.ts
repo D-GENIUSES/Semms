@@ -33,7 +33,7 @@ export function clientHeaders(platform: "web" | "ios" | "android", build?: numbe
 type Keyed<A> = A & { requestKey: string };
 
 /**
- * Typed adapter over the Semms RPC surface. Receives an injected Supabase client (browser, SSR or
+ * Typed adapter over the Senns RPC surface. Receives an injected Supabase client (browser, SSR or
  * Expo). One function per granted RPC. Mutations require a request key (see `newRequestKey`).
  */
 export function createSemmsApi(supabase: AnySupabaseClient, options: SemmsApiOptions = {}) {
@@ -75,8 +75,28 @@ export function createSemmsApi(supabase: AnySupabaseClient, options: SemmsApiOpt
     retryPastPaperImport: (id: string) => rpc<void>("admin_retry_past_import_v1", { p_id: id }),
     listPastPapers: (offeringId: string) => rpc<(Omit<import("@semms/core").PastPaper, "questions"> & { questionCount: number })[]>("list_past_papers_v1", { p_offering_id: offeringId }),
     openPastPaper: (offeringId: string, paperId: string) => rpc<import("@semms/core").PastPaper>("open_past_paper_v1", { p_offering_id: offeringId, p_paper_id: paperId }),
+    finishPastPaper: (input: { offeringId: string; paperId: string; revision: number }) => rpc<import("@semms/core").PastPaper>("finish_past_paper_v1", { p_offering_id: input.offeringId, p_paper_id: input.paperId, p_revision: input.revision }),
     recordPastPaperActivity: (a: { completionId: string; offeringId: string; paperId: string; answered: number; revision?: number }) =>
       rpc<{ streak: T.Streak }>(a.revision ? "record_past_paper_activity_v2" : "record_past_paper_activity_v1", { p_completion_id: a.completionId, p_offering_id: a.offeringId, p_paper_id: a.paperId, p_answered: a.answered, ...(a.revision ? { p_revision: a.revision } : {}) }),
+    /** Sends wrong answers to My mistakes. Answers are keyed by question id. */
+    recordPastPaperAnswers: (a: { offeringId: string; paperId: string; revision: number; answers: Record<string, string | number> }) =>
+      rpc<{ checked: number }>("record_past_paper_answers_v1", { p_offering_id: a.offeringId, p_paper_id: a.paperId, p_revision: a.revision, p_answers: a.answers }),
+    syncMyItems: <D,>(kind: T.StudentItemKind, scope: string, items: T.StudentItem<D>[]) =>
+      rpc<{ items: T.StudentItem<D>[] }>("sync_my_items_v1", { p_kind: kind, p_scope: scope, p_items: items }),
+    createSharedQuiz: (a: { offeringId: string; lessonIds: string[]; questionCount: number; title: string; requestKey: string }) =>
+      rpc<T.SharedQuiz>("create_shared_quiz_v1", { p_offering_id: a.offeringId, p_lesson_ids: a.lessonIds, p_question_count: a.questionCount, p_title: a.title, p_request_key: a.requestKey }),
+    getSharedQuiz: (id: string) => rpc<T.SharedQuiz>("get_shared_quiz_v1", { p_id: id }),
+    submitSharedQuiz: (id: string, answers: Record<string, string>) => rpc<T.SharedQuiz>("submit_shared_quiz_v1", { p_id: id, p_answers: answers }),
+    listMySharedQuizzes: () => rpc<{ items: T.SharedQuizRow[] }>("list_my_shared_quizzes_v1"),
+    listAssignments: (offeringId: string) => rpc<{ items: T.CourseAssignment[]; teacher: boolean }>("list_light_assignments_v1", { p_offering_id: offeringId }),
+    listMyAssignments: () => rpc<{ items: T.CourseAssignment[] }>("list_my_assignments_v1"),
+    createWrittenAssignment: (a: { offeringId: string; title: string; instructions: string; dueAt: string }) =>
+      rpc<{ id: string }>("create_written_assignment_v1", { p_offering_id: a.offeringId, p_title: a.title, p_instructions: a.instructions, p_due_at: a.dueAt }),
+    submitAssignmentWork: (assignmentId: string, body: string) => rpc<T.CourseAssignment>("submit_assignment_work_v1", { p_assignment_id: assignmentId, p_body: body }),
+    listAssignmentWork: (assignmentId: string) => rpc<{ items: T.AssignmentWork[] }>("list_assignment_work_v1", { p_assignment_id: assignmentId }),
+    replyAssignmentWork: (a: { assignmentId: string; studentId: string; feedback: string }) =>
+      rpc<{ saved: boolean }>("reply_assignment_work_v1", { p_assignment_id: a.assignmentId, p_student_id: a.studentId, p_feedback: a.feedback }),
+    recordUsage: (events: Record<string, number>) => rpc<null>("record_usage_v1", { p_events: events }),
     getPuzzleLibrary: () => rpc<import("@semms/core").PuzzleLibrary>("get_puzzle_library_v1"),
     savePuzzleRun: (a: { id: string; levelId: string; moves: number[] }) =>
       rpc<import("@semms/core").PuzzleRun>("save_puzzle_run_v1", { p_id: a.id, p_level_id: a.levelId, p_moves: a.moves }),
@@ -182,6 +202,14 @@ export function createSemmsApi(supabase: AnySupabaseClient, options: SemmsApiOpt
         p_request_key: a.requestKey,
       }),
     /** Owner view of an attempt (active or finalized) according to the feedback policy. */
+    getMyMistakes: () => rpc<T.MyMistakes>("get_my_mistakes_v1"),
+    checkMyMistake: (a: Keyed<{ questionVersionId: string; optionId?: string; textAnswer?: string }>) =>
+      rpc<T.MistakeCheckResult>("check_my_mistake_v1", {
+        p_question_version_id: a.questionVersionId,
+        p_option_id: a.optionId ?? null,
+        p_text_answer: a.textAnswer ?? null,
+        p_request_key: a.requestKey,
+      }),
     resolvePracticeNotes: (references: T.PracticeNoteReference[]) => rpc<T.PracticeNotesResult>("resolve_practice_notes_v1", { p_references: references }),
     getAttempt: (attemptId: string) => rpc<T.Attempt>("get_attempt_result_v1", { p_attempt_id: attemptId }),
 
@@ -274,6 +302,10 @@ export function createSemmsApi(supabase: AnySupabaseClient, options: SemmsApiOpt
     getNotificationSettings: () => rpc<T.NotificationSettingsResult>("get_notification_preferences_v1"),
     updateNotificationPreferences: (preferences: T.NotificationPreferences) =>
       rpc<T.NotificationSettingsResult>("update_notification_preferences_v1", { p_preferences: preferences }),
+    getMyAnnouncements: () => rpc<T.MyAnnouncements>("get_my_announcements_v1"),
+    /** Every announcement when no id is given. */
+    markAnnouncementRead: (announcementId?: string) =>
+      rpc<T.Envelope & { marked: number }>("mark_my_announcements_read_v1", { p_announcement_id: announcementId ?? null }),
     getAnnouncementAudiences: () => rpc<T.AnnouncementAudienceResult>("get_announcement_audiences_v1"),
     previewAnnouncement: (a: { audience: T.AnnouncementInput["audience"]; audienceId: string | null }) =>
       rpc<T.Envelope & { recipient_count: number }>("preview_announcement_v1", { p_audience: a.audience, p_audience_id: a.audienceId }),
@@ -353,6 +385,8 @@ export function createSemmsApi(supabase: AnySupabaseClient, options: SemmsApiOpt
       editorialList: (filters: T.EditorialFilters) => rpc<{ items: T.EditorialRow[]; total: number }>("admin_editorial_list_v1", { p_filters: filters }),
       editorialItem: (type: T.EditorialType, id: string) => rpc<T.EditorialDetail>("admin_editorial_item_v1", { p_type: type, p_id: id }),
       editorialMutate: (a: Keyed<{ type: T.EditorialType; id: string; revision: number; action: T.EditorialAction; data: Record<string, unknown> }>) => rpc<T.EditorialDetail>("admin_editorial_mutate_v1", { p_type: a.type, p_id: a.id, p_revision: a.revision, p_action: a.action, p_data: a.data, p_request_key: a.requestKey }),
+      savePracticeCorrection: (a: Keyed<{ versionId: string; options: { id: string; body: string; explanation: string }[]; references: T.PracticeNoteReference[] }>) =>
+        rpc<unknown>("admin_save_practice_correction_v1", { p_version: a.versionId, p_options: a.options, p_references: a.references, p_request_key: a.requestKey }),
       editorialBulkPublish: (a: Keyed<{ type: T.EditorialType; items: { id: string; revision: number }[] }>) => rpc<T.EditorialBulkResult>("admin_editorial_bulk_publish_v1", { p_type: a.type, p_items: a.items, p_request_key: a.requestKey }),
       savedView: (a: { id?: string; name: string; filters: T.EditorialFilters; remove?: boolean }) => rpc<{ id: string }>("admin_saved_view_v1", { p_id: a.id ?? null, p_name: a.name, p_filters: a.filters, p_delete: a.remove ?? false }),
       publish: (a: Keyed<{ entityType: AdminEntityType; id: string }>) =>
@@ -364,6 +398,7 @@ export function createSemmsApi(supabase: AnySupabaseClient, options: SemmsApiOpt
           p_reason: a.reason,
           p_request_key: a.requestKey,
         }),
+      usage: (days: number) => rpc<T.UsageSummary>("admin_usage_v1", { p_days: days }),
       getQuestion: (questionVersionId: string) =>
         rpc<T.AdminQuestion>("admin_get_question_v1", { p_question_version_id: questionVersionId }),
       importQuestions: (a: { rows: Record<string, unknown>[]; dryRun: boolean; requestKey?: string }) =>

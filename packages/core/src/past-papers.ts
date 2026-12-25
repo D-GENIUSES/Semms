@@ -26,6 +26,8 @@ export type PaperQuestion = QuestionBase & (
 );
 export type PastPaper = {
   revision?: number;
+  /** The answers are not in this copy; finishing the paper returns them. */
+  answersWithheld?: boolean;
   semester?: string;
   yearUnknownConfirmed?: boolean;
   classificationConfirmed?: boolean;

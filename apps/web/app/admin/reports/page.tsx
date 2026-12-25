@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
 import { CheckCircle2, CircleDot, Clock, XCircle } from "lucide-react";
 import { useId, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -148,6 +149,7 @@ export default function AdminReportsPage() {
         <span className="flex flex-col">
           <span className="font-semibold">{humanize(r.target_type)}</span>
           <CopyableId id={r.target_id} short />
+          {r.target_type === "question" && r.target_id ? <Link className="text-sm font-semibold text-brand-primary underline" href={`/admin/review?type=question_version&status=published&entity=question_version&selected=${encodeURIComponent(r.target_id)}`}>Open question</Link> : null}
         </span>
       ),
     },

@@ -32,7 +32,7 @@ set local role authenticated;
 select lives_ok($$select public.get_course_topic_mastery_v1(current_setting('r.offering')::uuid)$$,
   'enrolled student can read course mastery');
 select throws_ok($$select public.can_submit_student_material_v1(current_setting('r.offering')::uuid)$$,
-  'PT403','FORBIDDEN','enrollment alone does not grant staff upload access');
+  'PT403','FORBIDDEN','enrollment alone does not grant upload access');
 select throws_ok($$select public.get_lecturer_topic_heatmap_v1(current_setting('r.offering')::uuid)$$,
   'PT403','FORBIDDEN','student cannot inspect class outcomes');
 select throws_ok($$select public.create_light_assignment_v1(current_setting('r.offering')::uuid,'Unauthorized',
@@ -184,20 +184,18 @@ select throws_ok($$select public.get_practice_hint_v1(current_setting('r.attempt
   current_setting('r.question')::uuid,1)$$,'PT403','FORBIDDEN','finished practice cannot reveal hints');
 reset role;
 
--- Both old submission signatures are retired, even with a server receipt.
+-- Enrolment alone never opens uploads; assigned uploaders are covered in 59_assigned_material_uploaders.
 select pg_temp.login(current_setting('r.student')::uuid);
 set local role authenticated;
-select ok(not has_function_privilege(current_user,
- 'public.submit_student_material_v1(uuid,text,text,text,text,bigint,text)','execute'),
- 'student cannot invoke the retired upload endpoint');
+select hasnt_function('public','submit_student_material_v1','the retired upload endpoints are gone');
 select throws_ok($$select public.register_student_material_upload_v1(current_setting('r.student')::uuid,
  current_setting('r.offering')::uuid,repeat('a',64),'course-materials/'||repeat('a',64)||'.pdf','application/pdf',100)$$,
  '42501',null,'student cannot issue an upload receipt');
 reset role;
 set local role service_role;
-select lives_ok($$select public.register_student_material_upload_v1(current_setting('r.student')::uuid,
+select throws_ok($$select public.register_student_material_upload_v1(current_setting('r.student')::uuid,
  current_setting('r.offering')::uuid,repeat('a',64),'course-materials/'||repeat('a',64)||'.pdf','application/pdf',100)$$,
- 'trusted upload server issues a receipt');
+ 'PT403','FORBIDDEN','the upload server cannot issue a receipt for an unassigned account');
 reset role;
 -- Historical submissions still need owner-only downloads and staff review.
 select set_config('r.material',gen_random_uuid()::text,true);
@@ -205,9 +203,6 @@ insert into private.student_material_submissions(id,offering_id,student_id,filen
 values(current_setting('r.material')::uuid,current_setting('r.offering')::uuid,current_setting('r.student')::uuid,
  'source.pdf',repeat('a',64),'course-materials/'||repeat('a',64)||'.pdf','application/pdf',100);
 set local role authenticated;
-select ok(not has_function_privilege(current_user,
- 'public.submit_student_material_v1(uuid,text,text,text,text,bigint,text,uuid,uuid,text)','execute'),
- 'even a receipt does not restore the scoped submission endpoint');
 select is(public.get_student_material_source_v1(current_setting('r.material')::uuid)->>'filename',
  'source.pdf','uploader can retrieve a historical source');
 select throws_ok($$select public.review_student_material_v1(current_setting('r.material')::uuid,'approved','')$$,

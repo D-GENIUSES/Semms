@@ -1,4 +1,4 @@
-# Supabase CLI configuration for Semms (local development).
+# Supabase CLI configuration for Senns (local development).
 # Hosted projects are configured in the dashboard / via `supabase link` + `supabase config push`.
 
 project_id = "semms"
@@ -80,11 +80,11 @@ otp_expiry = 600
 otp_length = 6
 
 [auth.email.template.confirmation]
-subject = "Your Semms verification code"
+subject = "Your Senns verification code"
 content_path = "./supabase/templates/confirmation.html"
 
 [auth.email.template.recovery]
-subject = "Reset your Semms password"
+subject = "Reset your Senns password"
 content_path = "./supabase/templates/recovery.html"
 
 [auth.sms]

@@ -1,8 +1,7 @@
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { CourseNavigation } from "@/components/lecturer/course-navigation";
+import { BackButton } from "@/components/shell/screen-bar";
 import { ServiceUnavailable } from "@/components/service-unavailable";
 import { lecturerApi } from "@/lib/lecturer-api";
 import { requireSession } from "@/lib/session";
@@ -37,16 +36,15 @@ export default async function LecturerCourseLayout({ params, children }: {
   }
 
   return (
-    <div className="mx-auto max-w-4xl">
-      <header className="mb-4">
-        <Link href="/lecturer" className="mb-2 inline-flex min-h-9 items-center gap-1.5 rounded-control text-xs font-semibold text-ink-muted hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-brand-primary">
-          <ArrowLeft className="size-3.5" aria-hidden /> Courses
-        </Link>
-        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <p className="text-xs font-semibold text-brand-primary">{course.code}</p>
-          <h1 className="wrap-break-word text-lg font-bold tracking-tight sm:text-xl">{course.title}</h1>
+    <div>
+      <header className="workspace-course">
+        <div className="workspace-heading">
+          <BackButton href="/lecturer" label="My courses" />
+          <div className="min-w-0">
+            <h1>{course.title}</h1>
+            <p>{course.code}, {course.department}, {course.semester}, {course.period}</p>
+          </div>
         </div>
-        <p className="mb-3 mt-0.5 text-xs text-ink-muted">{course.department} · {course.period} · {course.semester}</p>
         <CourseNavigation offeringId={offeringId} />
       </header>
       {children}

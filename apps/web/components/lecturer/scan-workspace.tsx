@@ -91,10 +91,10 @@ export function LecturerScanWorkspace({ courses }: { courses: LecturerOffering[]
       streamRef.current = stream; setCameraOpen(true);
     } catch (cause) {
       const name = cause instanceof DOMException ? cause.name : "";
-      if (name === "NotAllowedError" || name === "PermissionDeniedError") setCameraError("Camera permission was denied. Allow camera access for Semms in your browser or device settings, then select Open camera again.");
+      if (name === "NotAllowedError" || name === "PermissionDeniedError") setCameraError("Camera permission was denied. Allow camera access for Senns in your browser or device settings, then select Open camera again.");
       else if (name === "NotFoundError" || name === "DevicesNotFoundError") setCameraError("No camera was found on this device. Use Take photo / choose file instead.");
       else if (name === "NotReadableError" || name === "TrackStartError") setCameraError("The camera is being used by another app. Close that app and select Open camera again.");
-      else if (!window.isSecureContext) setCameraError("Camera access requires a secure connection. Open Semms using HTTPS or localhost.");
+      else if (!window.isSecureContext) setCameraError("Camera access requires a secure connection. Open Senns using HTTPS or localhost.");
       else setCameraError("The browser could not open the camera. Check camera permissions or use Take photo / choose file below.");
     }
   }
@@ -194,7 +194,7 @@ export function LecturerScanWorkspace({ courses }: { courses: LecturerOffering[]
         sheets.push(`<Worksheet ss:Name="${xmlEscape(name)}"><Table>${worksheetRows}</Table></Worksheet>`);
       }
       const workbook = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="Header"><Font ss:Bold="1"/></Style></Styles>${sheets.join("")}</Workbook>`;
-      downloadBlob(new Blob([workbook], { type: "application/vnd.ms-excel;charset=utf-8" }), `semms-scan-${new Date().toISOString().slice(0, 10)}.xls`);
+      downloadBlob(new Blob([workbook], { type: "application/vnd.ms-excel;charset=utf-8" }), `senns-scan-${new Date().toISOString().slice(0, 10)}.xls`);
     } catch { setScanError("Excel export could not be created. Please try again."); }
     finally { setExporting(false); }
   }
@@ -204,8 +204,8 @@ export function LecturerScanWorkspace({ courses }: { courses: LecturerOffering[]
     setExporting(true);
     try {
       const sections = departments.map(([department, records]) => `<h2>${htmlEscape(department)}</h2><table><thead><tr><th>Student name</th><th>Matriculation number</th><th>Score</th></tr></thead><tbody>${records.map(record => `<tr><td>${htmlEscape(record.student_name)}</td><td>${htmlEscape(record.matric_number)}</td><td>${htmlEscape(record.score)}</td></tr>`).join("")}</tbody></table>`).join("");
-      const document = `<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,sans-serif}h1{font-size:20pt}h2{margin-top:24pt}table{border-collapse:collapse;width:100%;margin-bottom:18pt}th,td{border:1px solid #8793a4;padding:6pt;text-align:left}th{background:#eaf2ff}</style></head><body><h1>${htmlEscape(currentCourse?.code ?? "Course")} · ${htmlEscape(currentCourse?.title ?? "Exam results")}</h1>${sections}</body></html>`;
-      downloadBlob(new Blob([document], { type: "application/msword;charset=utf-8" }), `semms-scan-${new Date().toISOString().slice(0, 10)}.doc`);
+      const document = `<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Arial,sans-serif}h1{font-size:20pt}h2{margin-top:24pt}table{border-collapse:collapse;width:100%;margin-bottom:18pt}th,td{border:1px solid #5b6168;padding:6pt;text-align:left}th{background:#e8f1fe}</style></head><body><h1>${htmlEscape(currentCourse?.code ?? "Course")} · ${htmlEscape(currentCourse?.title ?? "Exam results")}</h1>${sections}</body></html>`;
+      downloadBlob(new Blob([document], { type: "application/msword;charset=utf-8" }), `senns-scan-${new Date().toISOString().slice(0, 10)}.doc`);
     } catch { setScanError("Word export could not be created. Please try again."); }
     finally { setExporting(false); }
   }

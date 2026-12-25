@@ -47,7 +47,7 @@ the new `checkpoint` block. Then generate private bundles:
 python scripts/build-course-material-bundles.py --intake ../materials/computer-science
 ```
 
-Sign in as an existing administrator and open `/admin/content-sync`. Upload one
+Sign in as an existing administrator and open `/admin/import?method=bundle`. Upload one
 JSON from `.content-sync/`, expand the lessons, review their explanations and
 checks, validate storage, save drafts and publish the reviewed content. Test the
 result with an enrolled student, including wrong-answer feedback and an assessment.

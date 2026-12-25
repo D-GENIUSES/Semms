@@ -28,6 +28,8 @@ type QuestionType = "mcq" | "written" | "fill_blank" | "oral";
 /** Heuristic: published teaching text below this may not support 20 distinct MCQs. */
 export const QUIZ_GEN_MIN_CHARS_FOR_20 = 1200;
 export const QUIZ_GEN_VERY_THIN_CHARS = 300;
+/** Explaining every option roughly doubles the output, so very large sets skip it to finish within the request limit. */
+export const QUIZ_GEN_MAX_WITH_OPTION_REASONS = 60;
 
 export function assessQuizTopicSources(
   sources: Array<Pick<QuizTopicSource, "text" | "lesson_title">>,
@@ -54,7 +56,11 @@ const generatedQuizSchema = z.object({
     if (value && typeof value === "object" && !Array.isArray(value) && !("type" in value)) return { ...value, type: "mcq" };
     return value;
   }, z.discriminatedUnion("type", [
-    extractedQuizQuestionSchema.extend({ type: z.literal("mcq") }),
+    extractedQuizQuestionSchema.extend({ type: z.literal("mcq"), option_explanations: z.array(standaloneQuestionText.min(1).max(4000)).optional() })
+      // A list that doesn't line up with the options could explain the wrong one, so drop it and keep the question.
+      .transform(({ option_explanations: reasons, ...q }) => reasons?.length === q.options.length
+        ? { ...q, option_explanations: Object.fromEntries(reasons.map((reason, index) => [String(index), reason])) as Record<string, string> }
+        : q),
     z.object({ type: z.literal("written"), prompt: standaloneQuestionText.min(1).max(2000), expected_answer: standaloneQuestionText.min(1).max(4000), explanation: standaloneQuestionText.max(4000).optional() }),
     z.object({ type: z.literal("fill_blank"), prompt: standaloneQuestionText.min(1).max(2000), expected_answer: standaloneQuestionText.min(1).max(1000), explanation: standaloneQuestionText.max(4000).optional() }),
     z.object({ type: z.literal("oral"), prompt: standaloneQuestionText.min(1).max(2000), expected_answer: standaloneQuestionText.min(1).max(4000), explanation: standaloneQuestionText.max(4000).optional() }),
@@ -81,8 +87,9 @@ export function buildQuizFromTopicsPrompt(input: QuizGenerateFromTopicsInput): s
     : "Balance coverage across the listed sources when possible.";
 
   const questionTypes = input.questionTypes ?? ["mcq"];
+  const explainOptions = questionTypes.includes("mcq") && input.questionCount <= QUIZ_GEN_MAX_WITH_OPTION_REASONS;
   const typeInstructions: Record<QuestionType, string> = {
-    mcq: 'For "mcq", include 2–6 options and a zero-based "correct" index.',
+    mcq: `For "mcq", include 2–6 options and a zero-based "correct" index.${explainOptions ? ' Add "option_explanations": one string per option, in the same order as "options".' : ""}`,
     fill_blank: 'For "fill_blank", provide a clear blank in the prompt and a concise "expected_answer".',
     written: 'For "written", ask a theory question and provide a concise model "expected_answer".',
     oral: 'For "oral", ask a prompt suitable for a spoken response and provide a concise model "expected_answer".',
@@ -90,13 +97,16 @@ export function buildQuizFromTopicsPrompt(input: QuizGenerateFromTopicsInput): s
 
   return [
     `You write new quiz questions for the university course ${input.courseCode}.`,
-    `Use only these question types: ${questionTypes.join(", ")}. Include a varied mix of the selected types across the requested questions. Return JSON only: { "questions": [{ "type", "prompt", "options" (MCQ only), "correct" (MCQ only, zero-based index), "expected_answer" (non-MCQ only), "explanation" }] }.`,
+    `Use only these question types: ${questionTypes.join(", ")}. Include a varied mix of the selected types across the requested questions. Return JSON only: { "questions": [{ "type", "prompt", "options" (MCQ only), "correct" (MCQ only, zero-based index),${explainOptions ? ' "option_explanations" (MCQ only),' : ""} "expected_answer" (non-MCQ only), "explanation" }] }.`,
     ...questionTypes.map((type) => typeInstructions[type]),
     `Create exactly ${input.questionCount} questions.`,
     "Ground every question only in the supplied source text. Do not invent syllabus topics that are absent.",
     coverageLine,
     STANDALONE_QUESTION_RULE,
     ...(questionTypes.includes("mcq") ? ["Prefer four options for MCQs. Exactly one option must be correct."] : []),
+    ...(explainOptions ? [
+      "Each option explanation gives the actual reason, in one or two sentences: the fact, rule or calculation that makes that option right or wrong for this question. For a wrong option, say what it really is or the mistake it comes from. Never write only that an option is correct or incorrect, and never refer to options by letter, because the order is shuffled.",
+    ] : []),
     "Give concise model answers for non-MCQ questions, grounded in the source text. Written theory prompts require a complete written response.",
     "Explanations must be short and teaching-focused.",
     "Do not copy exam banks, checkpoints, or prior quiz wording verbatim. Write fresh stems and distractors.",

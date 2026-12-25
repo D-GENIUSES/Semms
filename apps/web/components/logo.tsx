@@ -12,7 +12,7 @@ export function LogoMark({ className, title }: { className?: string; title?: str
       height={36}
       unoptimized
       priority
-      className={cn("size-9", className)}
+      className={cn("logo-mark size-9", className)}
     />
   );
 }
@@ -21,19 +21,19 @@ export function Logo({ className, compact, variant = "color" }: { className?: st
   if (compact) {
     return (
       <span className={cn("inline-flex items-center", className)}>
-        <LogoMark title="Semms" />
+        <LogoMark title="Senns" />
       </span>
     );
   }
   return (
     <Image
-      src={variant === "white" ? "/brand/semms-logo-white.svg" : "/brand/semms-logo-full.svg"}
-      alt="Semms"
-      width={137}
+      src={variant === "white" ? "/brand/senns-logo-full-dark.svg" : "/brand/semms-logo-full.svg"}
+      alt="Senns"
+      width={112}
       height={36}
       unoptimized
       priority
-      className={cn("h-9 w-auto", className)}
+      className={cn(variant === "color" && "logo-full", "h-9 w-auto", className)}
     />
   );
 }

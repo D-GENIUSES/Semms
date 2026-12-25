@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useAcceptBattle, useBattleInvitations, useDeclineBattleInvitation } from "@semms/api/react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { playerName } from "./outcome";
 
 export function BattleChallengeAlert() {
   const invitations = useBattleInvitations();
@@ -50,7 +51,7 @@ export function BattleChallengeAlert() {
     <Dialog open={Boolean(invite)} onOpenChange={(open) => { if (!open) setAlerted(null); }}>
       {invite ? <DialogContent>
         <DialogTitle>Battle invitation</DialogTitle>
-        <DialogDescription>{invite.display_name} invited you to a 1v1 battle in {invite.courses.join(" + ")} ({invite.round_count} questions).</DialogDescription>
+        <DialogDescription>{playerName(invite, "A classmate")} invited you to a 1v1 battle in {invite.courses.join(" + ")} ({invite.round_count} questions).</DialogDescription>
         {accept.error || decline.error ? <p role="alert" className="text-sm text-destructive">{(accept.error || decline.error)?.message || "Could not respond. Please try again."}</p> : null}
         <div className="flex flex-wrap justify-end gap-2">
           <Button variant="outline" disabled={accept.isPending || decline.isPending} onClick={declineInvite}>Decline</Button>

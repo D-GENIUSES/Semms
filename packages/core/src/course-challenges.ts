@@ -5,6 +5,8 @@ export interface CourseChallenge {
 }
 export interface ChallengeQuestion {
   source_version_id?: string | null; prompt: string; options: string[]; correct?: number; explanation?: string;
+  /** Why each option is right or wrong, keyed by its position in `options`. */
+  option_explanations?: Record<string, string>;
 }
 export interface ChallengeDraft { starts_at?: string | null; title: string; instructions: string; duration_minutes: number; questions: ChallengeQuestion[] }
 export interface ChallengeAttempt { answers: Record<string, number>; revision: number; submitted_at: string | null; score: number | null }

@@ -12,14 +12,15 @@ try {
 await db.exec(`
 create role anon; create role authenticated; create role service_role bypassrls;
 create schema auth; create schema extensions; create schema realtime; create schema storage;
-create table auth.users (instance_id uuid,id uuid primary key,aud text,role text,email text,encrypted_password text,email_confirmed_at timestamptz,raw_app_meta_data jsonb,raw_user_meta_data jsonb,created_at timestamptz,last_sign_in_at timestamptz,updated_at timestamptz,confirmation_token text,recovery_token text,email_change_token_new text,email_change text);
+create schema cron; create function cron.schedule(text,text,text) returns bigint language sql as $$select 1::bigint$$;
+create table auth.users (instance_id uuid,id uuid primary key,aud text,role text,email text,encrypted_password text,email_confirmed_at timestamptz,raw_app_meta_data jsonb,raw_user_meta_data jsonb,created_at timestamptz,last_sign_in_at timestamptz,is_anonymous boolean default false,banned_until timestamptz,deleted_at timestamptz,updated_at timestamptz,confirmation_token text,recovery_token text,email_change_token_new text,email_change text);
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
 grant usage on schema auth to anon,authenticated,service_role;
 grant execute on function auth.uid() to anon,authenticated,service_role;
 create function realtime.send(jsonb,text,text,boolean) returns void language sql as $$ select $$;
 `);
 for (const name of fs.readdirSync(path.join(root,'supabase/migrations')).sort()) {
-  if(name.includes('_jobs.sql')) continue;
+  if(name.includes('_jobs.sql') && !name.includes('engagement_reminder')) continue;
   if(process.argv.includes('--base-only') && /mastery_xp|welcome_xp_leaderboards/.test(name)) continue;
   stage = name;
   await db.exec(fs.readFileSync(path.join(root,'supabase/migrations',name),'utf8'));
@@ -29,10 +30,10 @@ for (const name of fs.readdirSync(path.join(root,'supabase/migrations')).sort())
 const admin='90000000-0000-4000-8000-000000000001';
 const student='90000000-0000-4000-8000-000000000002';
 const target='90000000-0000-4000-8000-000000000003';
-await db.exec(`insert into auth.users(id,email,raw_user_meta_data) values
+await db.exec(`insert into auth.users(id,email,raw_user_meta_data,email_confirmed_at) select id::uuid,email,data::jsonb,now() from (values
 ('${admin}','admin@xp.test','{"display_name":"XP Admin","terms_accepted":true,"terms_version":"2026-10-19-draft-1","privacy_version":"2026-10-19-draft-1","age_declaration":"adult"}'),
 ('${student}','student@xp.test','{"display_name":"XP Student","terms_accepted":true,"terms_version":"2026-10-19-draft-1","privacy_version":"2026-10-19-draft-1","age_declaration":"adult"}'),
-('${target}','target@xp.test','{"display_name":"XP Target","terms_accepted":true,"terms_version":"2026-10-19-draft-1","privacy_version":"2026-10-19-draft-1","age_declaration":"adult"}');
+('${target}','target@xp.test','{"display_name":"XP Target","terms_accepted":true,"terms_version":"2026-10-19-draft-1","privacy_version":"2026-10-19-draft-1","age_declaration":"adult"}')) as v(id,email,data);
 insert into public.user_roles(user_id,role) values('${admin}','admin') on conflict do nothing;`);
 const assert=(await import('node:assert/strict')).default;
 await db.exec(`select set_config('request.jwt.claim.sub','${admin}',false); set role authenticated;`);

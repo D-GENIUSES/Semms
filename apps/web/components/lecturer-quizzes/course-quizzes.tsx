@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { Download, Plus } from "lucide-react";
+import { ClipboardCheck, Download } from "lucide-react";
 import { qk } from "@semms/api";
 import { shouldRetry } from "@semms/api/react";
 import type { LecturerQuizList } from "@semms/api";
 import type { LecturerQuiz, LecturerQuizExport, LecturerQuizRosterRow } from "@semms/core";
+import { Group, IconLead, Row } from "@/components/ui/list";
+import { LoadingState } from "@/components/ui/states";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/misc";
-import { EmptyState } from "@/components/ui/states";
 import { Failure, Paging } from "@/components/challenges/course-challenges";
 import { downloadText } from "@/components/admin/csv";
 import {
@@ -22,7 +23,7 @@ import {
 } from "@/lib/lecturer-quiz-results-export";
 import { lecturerQuizApi, type QuizIntegrityFlag } from "@/lib/lecturer-quiz-api";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
-import { formatQuizWindow, QuizStateBadge, studentClassQuizCta } from "./quiz-ui";
+import { formatQuizWindow, QuizStateBadge } from "./quiz-ui";
 import { useMemo, useState } from "react";
 
 const ROSTER_PAGE = 50;
@@ -93,56 +94,37 @@ export function CourseQuizzes({
   const studentHref = (id: string) => `/course-quizzes/${id}`;
 
   return (
-    <div className="min-w-0 space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="min-w-0">
-          {lecturer ? (
-            <p className="text-sm text-ink-muted">Timed class quizzes with live results.</p>
-          ) : compact ? null : (
-            <>
-              {list.data?.course ? <p className="text-xs font-semibold text-brand-primary">{list.data.course.code} · {list.data.course.title}</p> : null}
-              <h2 className="text-xl font-bold tracking-tight sm:text-[1.35rem]">Class quizzes</h2>
-              <p className="mt-0.5 text-xs text-ink-muted sm:text-sm">Scheduled forms with timer and shuffled options.</p>
-            </>
-          )}
-        </div>
-        {lecturer ? (
-          <Button asChild size="sm"><Link href={`${base}/new`}><Plus className="size-4" aria-hidden /> Create</Link></Button>
-        ) : null}
-      </div>
+    <div className="flex min-w-0 flex-col gap-3">
       <Failure error={list.error} retry={() => void list.refetch()} />
-      {list.isPending && <p role="status">Loading quizzes…</p>}
-      {list.isSuccess && !list.data.items.length ? (
-        lecturer ? (
-          <EmptyState
-            title="No class quizzes yet"
-            description="Set the schedule, add questions, and publish to enrolled students."
-            action={<Button asChild><Link href={`${base}/new`}>Create your first quiz</Link></Button>}
-          />
-        ) : <p className="text-sm text-ink-muted">Your lecturer has not published a quiz for this course yet.</p>
-      ) : null}
-      <ul className={lecturer ? "divide-y divide-line overflow-hidden rounded-card border border-line bg-surface-card" : compact ? "grid gap-2" : "grid gap-3 sm:grid-cols-2"}>
-        {list.data?.items.map(q => (
-          <li key={q.id} className={lecturer
-            ? "flex min-w-0 flex-wrap items-center justify-between gap-2 px-3.5 py-3 break-words"
-            : compact ? "flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface-card p-3 break-words" : "flex min-w-0 flex-col justify-between gap-3 rounded-card border border-line bg-surface-card p-4 break-words"}>
-            <div className={lecturer ? "min-w-0 space-y-0.5" : compact ? "min-w-0 flex-1 space-y-1" : "space-y-2"}>
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className={lecturer ? "text-sm font-semibold" : compact ? "text-[13px] font-semibold" : "font-bold"}>{q.title}</h3>
-                <QuizStateBadge state={q.state} />
+      {list.isPending ? <LoadingState variant="list" label="Loading quizzes…" /> : null}
+      {list.isSuccess ? (
+        <Group
+          title={lecturer || compact ? "Class quizzes" : `Class quizzes${list.data.course ? `, ${list.data.course.code}` : ""}`}
+          action={lecturer ? <Link href={`${base}/new`}>Create quiz</Link> : undefined}
+          note={list.data.items.length ? undefined : lecturer ? "No quizzes yet. Set a time, add questions, and publish to your students." : "Your lecturer has not published a quiz for this course yet."}
+        >
+          {list.data.items.map(q => {
+            const lead = <IconLead icon={ClipboardCheck} tone={q.state === "open" ? "blue" : q.state === "upcoming" ? "amber" : "grey"} />;
+            const sub = `${q.question_count} questions, ${q.duration_minutes} min. ${formatQuizWindow(q.opens_at, q.closes_at)}`;
+            if (!lecturer) return <Row key={q.id} href={studentHref(q.id)} lead={lead} title={q.title} sub={sub} trail={<QuizStateBadge state={q.state} />} />;
+            return (
+              <div key={q.id} className="row row-wrap">
+                {lead}
+                <div className="row-copy">
+                  <h3 className="row-title">{q.title}</h3>
+                  <p className="row-sub">{sub}</p>
+                  {q.audience_mode === "selected_programmes" ? <p className="row-sub">For {q.audience_programmes?.join(", ") || "selected programmes"}</p> : null}
+                </div>
+                <div className="row-buttons">
+                  <QuizStateBadge state={q.state} />
+                  {q.state !== "draft" ? <Button asChild variant="ghost" size="sm"><Link href={`/course-quizzes/${q.id}?preview=1`}>Student view</Link></Button> : null}
+                  <Button asChild variant="outline" size="sm"><Link href={lecturerQuizHref(offering, q, base)}>{lecturerQuizCta(q)}</Link></Button>
+                </div>
               </div>
-              <p className="text-xs text-ink-muted">{q.question_count} questions · {q.duration_minutes} min · {q.max_attempts} attempt{q.max_attempts === 1 ? "" : "s"} · {formatQuizWindow(q.opens_at, q.closes_at)}</p>
-              {lecturer && q.audience_mode === "selected_programmes" ? <p className="text-xs text-ink-muted">Audience: {q.audience_programmes?.join(", ") || "Selected programmes"}</p> : null}
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Button asChild variant="secondary" size="sm"><Link href={lecturer ? lecturerQuizHref(offering, q, base) : studentHref(q.id)}>{lecturer ? lecturerQuizCta(q) : studentClassQuizCta(q.state)}</Link></Button>
-              {lecturer && q.state !== "draft" ? (
-                <Button asChild variant="outline" size="sm"><Link href={`/course-quizzes/${q.id}?preview=1`}>Student view</Link></Button>
-              ) : null}
-            </div>
-          </li>
-        ))}
-      </ul>
+            );
+          })}
+        </Group>
+      ) : null}
       <Paging offset={offset} hasMore={list.data?.items.length === 20} change={setOffset} />
     </div>
   );
@@ -172,7 +154,7 @@ function RosterFlags({
     return (
       <details className="min-w-0">
         <summary className="cursor-pointer whitespace-nowrap text-xs font-semibold text-warning">{total}</summary>
-        <ul className="mt-1 space-y-0.5 text-[11px] leading-snug text-ink-muted">
+        <ul className="mt-1 space-y-0.5 text-xs leading-snug text-ink-muted">
           {flags.map((flag) => (
             <li key={`${flag.attempt_number}:${flag.kind}`}>
               Attempt {flag.attempt_number} · {integrityLabels[flag.kind]} ×{flag.count}
@@ -336,7 +318,7 @@ export function QuizRoster({ offering, quizId }: { offering: string; quizId: str
             className="h-9"
           />
         </label>
-        <p className="text-[11px] leading-snug text-ink-muted sm:max-w-[14rem]">
+        <p className="text-xs leading-snug text-ink-muted sm:max-w-[14rem]">
           These flags show browser activity you may want to review. They do not change scores.
         </p>
       </div>
@@ -367,7 +349,7 @@ export function QuizRoster({ offering, quizId }: { offering: string; quizId: str
                   </span>
                 </div>
               </div>
-              <div className="mt-0.5 flex items-center justify-between gap-2 text-[11px] text-ink-muted">
+              <div className="mt-0.5 flex items-center justify-between gap-2 text-xs text-ink-muted">
                 <p className="min-w-0 truncate">{meta || "—"}</p>
                 <RosterFlags flags={flags} loading={integrity.isPending} unavailable={integrity.isError} />
               </div>
@@ -379,7 +361,7 @@ export function QuizRoster({ offering, quizId }: { offering: string; quizId: str
       {/* Desktop: slim table */}
       <div className="hidden overflow-x-auto rounded-card border border-line md:block">
         <table className="w-full min-w-[36rem] text-left text-sm">
-          <thead className="border-b border-line bg-surface-page text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+          <thead className="border-b border-line bg-surface-page text-xs font-semibold text-ink-muted">
             <tr>
               <th className="px-2.5 py-1.5 font-semibold">Student</th>
               <th className="px-2.5 py-1.5 font-semibold">Matric</th>

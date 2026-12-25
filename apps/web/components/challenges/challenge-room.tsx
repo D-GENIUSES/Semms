@@ -1,17 +1,23 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { Check } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
+import { formatDateTime } from "@semms/core";
 import type { ChallengeDetail } from "@semms/core";
 import { MathText } from "@/components/math/math-text";
+import { QuestionOptions } from "@/components/attempt/question-options";
+import { StageProgress } from "@/components/shell/focus-shell";
+import { ScreenActions, ScreenBar } from "@/components/shell/screen-bar";
 import { Button } from "@/components/ui/button";
+import { CenterStage, FooterBar, Group, Row, RowValue, Screen } from "@/components/ui/list";
+import { LoadingState } from "@/components/ui/states";
 import { ChallengeEditor } from "./challenge-editor";
 import { api, CourseRoster, Failure, QuestionReview, useChallengeClock } from "./course-challenges";
 export function ChallengeRoom({ id }: { id: string }) {
   const [actionError, setActionError] = useState<unknown>(null), [busy, setBusy] = useState(false);
   const query = useQuery({ staleTime: 0, queryKey: ["challenge", id], queryFn: () => api().detail(id), refetchInterval: busy ? false : 10000 });
   async function act(action: () => Promise<unknown>) { setBusy(true); setActionError(null); try { await action(); await query.refetch(); } catch (e) { setActionError(e); } finally { setBusy(false); } }
-  if (!query.data) return <><Failure error={query.error} retry={() => void query.refetch()} />{query.isPending && <p role="status">Loading challenge…</p>}</>;
+  if (!query.data) return <><Failure error={query.error} retry={() => void query.refetch()} />{query.isPending ? <LoadingState label="Loading challenge…" /> : null}</>;
   const d = query.data, c = d.challenge;
   if (d.teacher && c.state === "draft") return <ChallengeEditor key={c.id} offering={c.offering_id} initial={d} classroomId={c.classroom_id} />;
   const challengesHref = c.classroom_id
@@ -19,17 +25,37 @@ export function ChallengeRoom({ id }: { id: string }) {
     : d.teacher
     ? `/lecturer/courses/${c.offering_id}/challenges`
     : `/courses/${c.offering_id}/challenges`;
-  return <div className="space-y-4 min-w-0 break-words"><Link className="inline-flex min-h-9 items-center text-sm font-semibold text-brand-primary underline-offset-2 hover:underline" href={challengesHref}>{c.classroom_id ? "Back to classroom" : "Back to challenges"}</Link><h1 className="text-lg font-bold tracking-tight sm:text-xl">{c.title}</h1><p className="whitespace-pre-wrap text-sm">{c.instructions}</p><p className="text-xs capitalize text-ink-muted">{c.state} · {c.question_count} questions · {c.duration_minutes} minutes</p><p className="text-xs text-ink-muted">{c.starts_at && new Date(c.starts_at).toLocaleString()} – {c.ends_at && new Date(c.ends_at).toLocaleString()} ({Intl.DateTimeFormat().resolvedOptions().timeZone})</p>
+  const running = Boolean(d.attempt && !d.attempt.submitted_at && c.state === "active" && !d.teacher);
+  const schedule = [c.starts_at, c.ends_at].map(value => value ? formatDateTime(value) : "Not set");
+  return <Screen narrow={!d.teacher}>
+    <ScreenBar title={c.title} back={challengesHref} />
     <Failure error={actionError || query.error} retry={() => { setActionError(null); void query.refetch(); }} />
-    {c.state === "cancelled" ? <p role="status">This challenge was cancelled. There is no ranking.</p> : <>
-      {c.state === "upcoming" && <p role="status">The challenge will open automatically at the scheduled time.</p>}
-      {d.teacher ? <>{(c.state === "upcoming" || c.state === "active") && <Button disabled={busy} variant="secondary" onClick={() => { if (window.confirm("Cancel this challenge for everyone? No ranking will be produced.")) void act(() => api().cancel(id)); }}>Cancel challenge</Button>}<CourseRoster offering={c.offering_id} challenge={id} /></> : <>
-        {c.state === "active" && !d.attempt && <><p>One attempt. Ranking uses correct answers, then time from the common start. Late entry does not reset the timer. If your leaderboard identity is hidden, classmates see a participant alias; your lecturer still sees your name.</p><Button disabled={busy} onClick={() => void act(() => api().join(id))}>Join challenge</Button></>}
-        {d.attempt && c.state === "active" && <ChallengeAttemptView key={id} detail={d} refresh={() => void query.refetch()} />}
-        {c.state === "finished" && <>{d.attempt ? <QuestionReview detail={d} /> : <p>You did not participate.</p>}<CourseRoster offering={c.offering_id} challenge={id} teacher={false} /></>}
+    {running ? <ChallengeAttemptView key={id} detail={d} refresh={() => void query.refetch()} /> : <>
+      <Group title={<span className="capitalize">{c.state}</span>}>
+        <dl className="stat-strip">
+          <div><dt>questions</dt><dd>{c.question_count}</dd></div>
+          <div><dt>minutes</dt><dd>{c.duration_minutes}</dd></div>
+        </dl>
+        <Row className="detail-row" title="Opens" trail={<RowValue>{schedule[0]}</RowValue>} />
+        <Row className="detail-row" title="Closes" trail={<RowValue>{schedule[1]}</RowValue>} />
+        {c.instructions ? <p className="group-note whitespace-pre-wrap border-t border-line pt-4">{c.instructions}</p> : null}
+      </Group>
+      {c.state === "cancelled" ? <p role="status" className="screen-note">This challenge was cancelled. There is no ranking.</p> : <>
+        {c.state === "upcoming" ? <p role="status" className="screen-note">The challenge opens by itself at the time above.</p> : null}
+        {d.teacher ? <>
+          {c.state === "upcoming" || c.state === "active" ? <div className="screen-note"><Button disabled={busy} variant="danger-outline" onClick={() => { if (window.confirm("Cancel this challenge for everyone? No ranking will be produced.")) void act(() => api().cancel(id)); }}>Cancel challenge</Button></div> : null}
+          <CourseRoster offering={c.offering_id} challenge={id} />
+        </> : <>
+          {c.state === "active" && !d.attempt ? <>
+            <Group title="How it works" padded><ul className="rule-list"><li>You get one attempt.</li><li>Ranking uses correct answers, then time from the common start. Joining late does not reset the timer.</li><li>If you are hidden from leaderboards, classmates see a different name. Your lecturer still sees yours.</li></ul></Group>
+            <FooterBar><Button loading={busy} onClick={() => void act(() => api().join(id))}>Join challenge</Button></FooterBar>
+          </> : null}
+          {c.state === "active" && d.attempt ? <CenterStage><span className="stage-icon"><Check size={38} strokeWidth={2} aria-hidden /></span><h2>Answers sent</h2><p role="status">Results and ranking show here when the challenge closes.</p></CenterStage> : null}
+          {c.state === "finished" ? <>{d.attempt ? <QuestionReview detail={d} /> : <p className="screen-note">You did not take part.</p>}<CourseRoster offering={c.offering_id} challenge={id} teacher={false} /></> : null}
+        </>}
       </>}
     </>}
-  </div>;
+  </Screen>;
 }
 export function ChallengeAttemptView({ detail, refresh }: { detail: ChallengeDetail; refresh: () => void }) {
   const [attempt, setAttempt] = useState(detail.attempt!), [index, setIndex] = useState(0), [pending, setPending] = useState<{ question: number; option: number } | null>(null);
@@ -60,16 +86,36 @@ export function ChallengeAttemptView({ detail, refresh }: { detail: ChallengeDet
     active.current = true; setSubmitting(true); setError(null);
     try { const result = await api().submit(detail.challenge.id, attempt.revision); setAttempt(result.attempt!); refresh(); } catch (e) { setError(e); } finally { active.current = false; setSubmitting(false); }
   }
-  if (attempt.submitted_at) return <p role="status">Answers submitted. Results and ranking will appear when the challenge closes.</p>;
+  if (attempt.submitted_at) return <CenterStage><span className="stage-icon"><Check size={38} strokeWidth={2} aria-hidden /></span><h2>Answers sent</h2><p role="status">Results and ranking show here when the challenge closes.</p></CenterStage>;
   const q = detail.questions[index];
   if (!q) return null;
   const disabled = saving || submitting || !seconds;
-  return <section className="space-y-4 min-w-0" aria-label="Challenge attempt"><p role="timer" aria-label="Time remaining">Time remaining: {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</p>
-    <p role="status">{saving ? "Saving answer…" : pending ? "Answer not saved. Retry before the challenge closes." : "All changes saved."}</p>
-    <Failure error={error} />{Boolean(error) && <div className="flex flex-wrap gap-2">{pending && seconds > 0 && <Button disabled={disabled} onClick={() => void save(pending)}>Retry saving answer</Button>}<Button disabled={disabled} variant="secondary" onClick={() => void reload()}>Reload saved answers</Button></div>}
-    {!seconds && <p role="alert">Time is up. Only answers saved before closing count. Refresh to view results.</p>}
-    <fieldset disabled={disabled || Boolean(pending && error)} className="space-y-3 min-w-0"><legend className="font-bold whitespace-pre-wrap">Question {index + 1} of {detail.questions.length}: <MathText text={q.prompt} /></legend>{q.options.map((option, n) => <label key={n} className="flex items-start gap-3 rounded-lg border border-line p-3 min-h-11 cursor-pointer"><input className="mt-1 shrink-0" type="radio" name={`question-${index}`} value={n} checked={(pending?.question === index ? pending.option : attempt.answers[String(index)]) === n} onChange={() => void save({ question: index, option: n })} /><span className="min-w-0 break-words"><MathText text={option} /></span></label>)}</fieldset>
-    <div className="flex flex-wrap gap-2"><Button variant="secondary" disabled={!index || disabled || Boolean(pending)} onClick={() => setIndex(i => i - 1)}>Previous question</Button><Button variant="secondary" disabled={index === detail.questions.length - 1 || disabled || Boolean(pending)} onClick={() => setIndex(i => i + 1)}>Next question</Button></div>
-    <p>{Object.keys(attempt.answers).length}/{detail.questions.length} answered</p><Button disabled={disabled || Boolean(pending)} loading={submitting} onClick={() => void submit()}>Submit answers</Button>
-  </section>;
+  const last = index === detail.questions.length - 1;
+  return <>
+    <ScreenActions><span className={`stage-timer${seconds < 60 ? " is-low" : ""}`} role="timer" aria-label="Time remaining">{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</span></ScreenActions>
+    <StageProgress value={Object.keys(attempt.answers).length} max={detail.questions.length} label="Questions answered" />
+    <section className="stage" aria-label="Challenge attempt">
+      <p className="stage-count">Question {index + 1} of {detail.questions.length}</p>
+      <Failure error={error} />
+      {error ? <div className="flex flex-wrap gap-2">{pending && seconds > 0 ? <Button disabled={disabled} onClick={() => void save(pending)}>Retry saving answer</Button> : null}<Button disabled={disabled} variant="outline" onClick={() => void reload()}>Reload saved answers</Button></div> : null}
+      {!seconds ? <p role="alert">Time is up. Only answers saved before closing count. Refresh to view results.</p> : null}
+      <QuestionOptions
+        name={`question-${index}`}
+        legend={<span className="question-prompt whitespace-pre-wrap"><MathText text={q.prompt} /></span>}
+        options={q.options.map((body, n) => ({ id: String(n), label: String.fromCharCode(65 + n), body }))}
+        value={String((pending?.question === index ? pending.option : attempt.answers[String(index)]) ?? "")}
+        onChange={value => void save({ question: index, option: Number(value) })}
+        disabled={disabled || Boolean(pending && error)}
+      />
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p role="status" className="text-ink-muted">{saving ? "Saving answer…" : pending ? "Answer not saved. Retry before the challenge closes." : `${Object.keys(attempt.answers).length} of ${detail.questions.length} answered. All saved.`}</p>
+        {last ? null : <button type="button" className="text-action" disabled={disabled || Boolean(pending)} onClick={() => void submit()}>Submit now</button>}
+      </div>
+    </section>
+    <FooterBar>
+      <Button variant="outline" disabled={!index || disabled || Boolean(pending)} onClick={() => setIndex(i => i - 1)}>Previous</Button>
+      {last ? <Button disabled={disabled || Boolean(pending)} loading={submitting} onClick={() => void submit()}>Submit answers</Button>
+        : <Button disabled={disabled || Boolean(pending)} onClick={() => setIndex(i => i + 1)}>Next</Button>}
+    </FooterBar>
+  </>;
 }

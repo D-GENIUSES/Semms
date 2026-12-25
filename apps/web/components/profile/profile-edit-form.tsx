@@ -8,8 +8,8 @@ import { useUpdateProfile } from "@semms/api/react";
 import { fieldErrorMessage, type UpdateProfileInput, updateProfileSchema } from "@semms/core";
 import { CheckboxField } from "@/components/auth/checkbox-field";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field } from "@/components/ui/field";
+import { FooterBar, Group } from "@/components/ui/list";
 import { Input } from "@/components/ui/input";
 import { InlineError } from "@/components/ui/states";
 import { useState } from "react";
@@ -46,13 +46,10 @@ export function ProfileEditForm({ profile }: { profile: Profile }) {
   const nameFieldError = update.error?.field_errors?.username !== undefined;
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Edit profile</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="mb-6 border-b border-line pb-6"><ProfilePhotoEditor profile={profile} /></div>
-        <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+    <>
+      <Group title="Photo" padded><ProfilePhotoEditor profile={profile} /></Group>
+      <form onSubmit={onSubmit} noValidate className="screen-form">
+        <Group title="Your details" padded>
           <Field id="profile-display-name" label="Display name" hint="Your name or nickname, shown on your profile. 2–60 characters." error={errors.displayName?.message}>
             <Input autoComplete="name" maxLength={60} {...form.register("displayName", { onChange: () => update.reset() })} />
           </Field>
@@ -67,16 +64,10 @@ export function ProfileEditForm({ profile }: { profile: Profile }) {
             hint="Turn this off to hide your username and XP from rankings."
             {...form.register("leaderboardVisible", { onChange: () => update.reset() })} />
           {update.error && !nameFieldError ? <InlineError error={update.error} /> : null}
-          <div className="flex flex-wrap items-center gap-3">
-            <Button type="submit" loading={update.isPending} disabled={!isDirty}>
-              Save changes
-            </Button>
-            <p role="status" aria-live="polite" className="text-sm text-success">
-              {update.isSuccess && !isDirty ? "Saved" : null}
-            </p>
-          </div>
-        </form>
-      </CardContent>
-    </Card>
+          <p role="status" aria-live="polite" className="text-sm text-success empty:hidden">{update.isSuccess && !isDirty ? "Saved" : null}</p>
+        </Group>
+        <FooterBar><Button type="submit" loading={update.isPending} disabled={!isDirty}>Save changes</Button></FooterBar>
+      </form>
+    </>
   );
 }

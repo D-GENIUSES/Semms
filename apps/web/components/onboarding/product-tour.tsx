@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/button";
 import styles from "./product-tour.module.css";
 
 const steps = [
-  { target: '[data-tour="home"]', title: "Welcome to Semms", text: "Your courses and daily plan live here. Let’s take a quick look." },
+  { target: '[data-tour="home"]', title: "Welcome to Senns", text: "Your next lesson and your day live here. Let’s take a quick look." },
   { target: '[data-tour="course"]', title: "Start with a course", text: "Open a course to find your lessons and learning materials.", empty: "Tap Browse courses to choose your courses and start learning." },
-  { target: '[data-tour="practice"]', title: "Put it into practice", text: "Use flashcards, quizzes, mock exams and past questions to check what you know.", empty: "Once you choose a course, its available practice tools appear here." },
+  { target: 'nav[aria-label="Main"] a[href="/study"]', title: "Put it into practice", text: "Study has all your courses, with quizzes, mock exams, past questions and flashcards." },
   { target: '#plan-your-day', title: "Make a little plan", text: "Add your timetable, a task or a countdown for your next exam." },
   { target: 'nav[aria-label="Main"] a[href="/battles"]', title: "Learn through play", text: "Find study battles and games in Play. You’re ready to explore." },
 ] as const;

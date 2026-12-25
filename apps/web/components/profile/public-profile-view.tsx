@@ -1,47 +1,42 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Award, Check, Search, UserPlus } from "lucide-react";
-import { AppStarIcon } from "@/components/icons/app-chrome-icons";
-import { type ReactNode, useId, useState } from "react";
+import { Check, Search, Swords, Trophy, UserPlus } from "lucide-react";
+import { type ReactNode, useState } from "react";
 import { type PublicProfile, isApiError } from "@semms/api";
 import { useFriendAction, useFriends, useProfile, usePublicProfile, useSearchFriends } from "@semms/api/react";
 import { formatNumber, XP_BADGES } from "@semms/core";
 import { Avatar } from "@/components/ui/avatar";
 import { OnlineAvatar } from "@/components/ui/online-avatar";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { ErrorState, InlineError, LoadingState } from "@/components/ui/states";
+import { Group, IconLead, Row, RowValue, Screen } from "@/components/ui/list";
+import { EmptyState, ErrorState, InlineError, LoadingState } from "@/components/ui/states";
 
 export function PeopleSearch({ initialQuery = "" }: { initialQuery?: string }) {
   const [input, setInput] = useState(initialQuery);
   const [query, setQuery] = useState(initialQuery.trim().replace(/^@/, ""));
   const results = useSearchFriends(query);
-  return <div className="public-profile-page">
-    <header className="public-profile-page-head"><h1>Find people</h1><p>Search by name or username.</p></header>
-    <Card className="public-profile-search-card"><CardContent className="pt-6">
-      <form onSubmit={event => { event.preventDefault(); setQuery(input.trim().replace(/^@/, "")); }} className="flex flex-wrap items-end gap-3">
-        <label className="min-w-0 flex-1 text-sm font-semibold">Name or username<Input value={input} onChange={event => setInput(event.target.value)} placeholder="Name or username" minLength={3} maxLength={60} required type="search" /></label>
-        <Button type="submit" loading={results.isFetching}><Search className="size-4" aria-hidden />Search</Button>
-      </form><p className="mt-3 text-xs text-ink-muted">Enter at least 3 characters.</p>
-    </CardContent></Card>
-    {results.isFetching ? <LoadingState label="Finding people…" /> : results.isError ? <ErrorState error={results.error} onRetry={() => void results.refetch()} /> : query.length >= 3 && results.isSuccess ? <section aria-label="People" aria-live="polite">
-      <p className="mb-3 text-sm text-ink-muted">{results.data.people.length ? `${results.data.people.length} people found` : "No people found. Try a different name or username."}</p>
-      <ul className="grid gap-3 sm:grid-cols-2">{results.data.people.map(person => <li key={person.user_id}>
-        <Link href={`/people/${person.user_id}`} className="public-profile-person-link">
-          <Avatar name={person.display_name} path={person.avatar_path} publicProfile size={56} />
-          <div className="min-w-0"><h2 className="break-words font-bold">{person.display_name}</h2>{person.username ? <p className="break-all text-sm text-ink-muted">@{person.username}</p> : null}</div>
-        </Link>
-      </li>)}</ul>
-    </section> : <div className="public-profile-empty"><h2>Search for someone</h2><p>Enter a name or username to find classmates.</p></div>}
-  </div>;
+  return <Screen narrow>
+    <Group>
+      <form role="search" onSubmit={event => { event.preventDefault(); setQuery(input.trim().replace(/^@/, "")); }}>
+        <label className="search-line"><span className="sr-only">Name or username</span><Search size={18} aria-hidden /><Input value={input} onChange={event => setInput(event.target.value)} placeholder="Search by name or username" minLength={3} maxLength={60} required type="search" enterKeyHint="search" /></label>
+      </form>
+    </Group>
+    {results.isFetching ? <LoadingState label="Finding people…" /> : results.isError ? <ErrorState error={results.error} onRetry={() => void results.refetch()} /> : query.length >= 3 && results.isSuccess ? <div aria-live="polite">
+      {results.data.people.length
+        ? <Group title={`${results.data.people.length} ${results.data.people.length === 1 ? "person" : "people"} found`}>{results.data.people.map(person => <Row key={person.user_id} href={`/people/${person.user_id}`} lead={<Avatar name={person.display_name} path={person.avatar_path} publicProfile size={40} />} title={person.display_name} sub={person.username ? `@${person.username}` : undefined} />)}</Group>
+        : <Group><EmptyState title="No people found" description="Try a different name or username." /></Group>}
+    </div> : <Group><EmptyState title="Find your classmates" description="Enter at least 3 letters of a name or username." /></Group>}
+  </Screen>;
 }
 
 export function PublicProfileView({ userId }: { userId: string }) {
   const profile = usePublicProfile(userId);
   if (profile.isPending) return <LoadingState label="Loading public profile…" />;
-  if (profile.isError) return <div className="public-profile-page"><Link href="/people" className="public-profile-back"><ArrowLeft className="size-4" aria-hidden />Find people</Link>{isApiError(profile.error, "NOT_FOUND") ? <Card className="public-profile-unavailable"><CardContent className="py-10 text-center"><h1 className="text-xl font-bold">Profile unavailable</h1><p className="mt-2 text-ink-muted">This profile is no longer available to view.</p></CardContent></Card> : <ErrorState error={profile.error} onRetry={() => void profile.refetch()} />}</div>;
+  if (profile.isError) return isApiError(profile.error, "NOT_FOUND")
+    ? <Screen narrow><EmptyState title="Profile unavailable" description="This profile is no longer available to view." /></Screen>
+    : <ErrorState error={profile.error} onRetry={() => void profile.refetch()} />;
   return <PublicProfileContent profile={profile.data} actions={<ProfileFriendAction userId={profile.data.id} />} />;
 }
 
@@ -51,15 +46,15 @@ function ProfileFriendAction({ userId }: { userId: string }) {
   const action = useFriendAction();
   const person = friends.data?.people.find(item => item.user_id === userId);
   const ready = viewer.isSuccess && friends.isSuccess;
-  if (viewer.data?.id === userId) return <Button asChild size="sm" variant="outline"><Link href="/profile">Edit profile</Link></Button>;
-  return <div className="flex flex-col gap-2">
-    <div className="flex flex-wrap gap-2">
-      {person?.state === "accepted" ? <span className="inline-flex min-h-10 items-center gap-2 rounded-full border border-brand-primary/25 bg-surface-tint px-4 text-sm font-semibold text-brand-primary"><Check size={16} aria-hidden />Friends</span>
+  if (viewer.data?.id === userId) return <Button asChild variant="outline"><Link href="/profile">Edit profile</Link></Button>;
+  return <div className="public-actions">
+    <div className="row-buttons">
+      {person?.state === "accepted" ? <><Button variant="outline" disabled className="opacity-100"><Check size={18} aria-hidden />Friends</Button><Button asChild><Link href={`/battles?friend=${userId}`}><Swords size={18} aria-hidden />Battle</Link></Button></>
         : person?.state === "blocked" ? <span className="text-sm text-ink-muted">Unavailable</span>
         : person?.state === "pending" ? <>
-          {person.incoming ? <Button size="sm" loading={action.isPending} onClick={() => action.mutate({ userId, action: "accept" })}>Accept request</Button> : null}
-          <Button size="sm" variant="outline" loading={action.isPending} onClick={() => action.mutate({ userId, action: person.incoming ? "decline" : "cancel" })}>{person.incoming ? "Decline" : "Cancel request"}</Button>
-        </> : <Button size="sm" disabled={!ready} loading={action.isPending} onClick={() => action.mutate({ userId, action: "request" })}><UserPlus size={16} aria-hidden />Add friend</Button>}
+          {person.incoming ? <Button loading={action.isPending} onClick={() => action.mutate({ userId, action: "accept" })}>Accept request</Button> : null}
+          <Button variant="outline" loading={action.isPending} onClick={() => action.mutate({ userId, action: person.incoming ? "decline" : "cancel" })}>{person.incoming ? "Decline" : "Cancel request"}</Button>
+        </> : <Button disabled={!ready} loading={action.isPending} onClick={() => action.mutate({ userId, action: "request" })}><UserPlus size={16} aria-hidden />Add friend</Button>}
     </div>
     <InlineError error={action.error ?? viewer.error ?? friends.error} />
     {action.isSuccess ? <p role="status" className="text-xs text-ink-muted">{action.variables?.action === "request" ? "Friend request sent" : "Friendship updated"}</p> : null}
@@ -68,110 +63,29 @@ function ProfileFriendAction({ userId }: { userId: string }) {
 
 /** Uses only the existing public-profile allowlist; no private progress is requested. */
 export function PublicProfileContent({ profile: p, actions }: { profile: PublicProfile; actions?: ReactNode }) {
-  const [section, setSection] = useState<"progress" | "about">("progress");
-  const id = useId();
   const academic = [["University", p.university], ["Faculty", p.faculty], ["Department", p.department], ["Level", p.level]].filter(([, value]) => value);
-  const academicSummary = [p.university, p.department, p.level].filter(Boolean).join(" · ");
   const joined = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "Africa/Lagos" }).format(new Date(p.joined_at));
-  return (
-    <div className="public-profile-page public-profile-detail">
-      <Link href="/people" className="public-profile-back">
-        <ArrowLeft className="size-4" aria-hidden />
-        Find people
-      </Link>
-      <header className="public-profile-hero">
-        <div className="public-profile-hero-row">
-          <OnlineAvatar name={p.display_name} path={p.avatar_path} size={72} online={p.online} variant="profile" />
-          <div className="public-profile-hero-copy">
-            <h1>{p.display_name}</h1>
-            {p.username ? <p className="public-profile-username">@{p.username}</p> : null}
-            {section === "progress" && academicSummary ? <p className="public-profile-academic-summary">{academicSummary}</p> : null}
-          </div>
-        </div>
-        {actions ? <div className="public-profile-actions">{actions}</div> : null}
-      </header>
-
-      <div role="tablist" aria-label="Profile sections" className="public-profile-tabs">
-        {(["progress", "about"] as const).map((value) => (
-          <button
-            key={value}
-            id={`${id}-${value}-tab`}
-            type="button"
-            role="tab"
-            aria-selected={section === value}
-            aria-controls={`${id}-${value}`}
-            tabIndex={section === value ? 0 : -1}
-            onClick={() => setSection(value)}
-            onKeyDown={(event) => {
-              const key = event.key;
-              if (key !== "ArrowLeft" && key !== "ArrowRight" && key !== "Home" && key !== "End") return;
-              event.preventDefault();
-              const next = key === "Home" ? "progress" : key === "End" ? "about" : value === "progress" ? "about" : "progress";
-              setSection(next);
-              document.getElementById(`${id}-${next}-tab`)?.focus();
-            }}
-            className="public-profile-tab"
-          >
-            {value === "progress" ? "Progress" : "About"}
-          </button>
-        ))}
+  return <Screen narrow>
+    <Group>
+      <div className="public-head">
+        <OnlineAvatar name={p.display_name} path={p.avatar_path} size={96} online={p.online} variant="profile" />
+        <h2>{p.display_name}</h2>
+        {p.username ? <p>@{p.username}</p> : null}
+        {p.department || p.level ? <p>{[p.department, p.level].filter(Boolean).join(", ")}</p> : null}
+        {actions}
       </div>
-
-      <section id={`${id}-progress`} role="tabpanel" aria-labelledby={`${id}-progress-tab`} hidden={section !== "progress"} tabIndex={0}>
-        <div className="public-profile-body">
-          <div className="public-profile-stat-grid">
-            {p.xp_total !== null ? (
-              <div className="public-profile-stat">
-                <div className="profile-stat-icon" aria-hidden><AppStarIcon className="size-5" /></div>
-                <div><strong>{formatNumber(p.xp_total)}</strong><p>Total XP</p></div>
-              </div>
-            ) : null}
-            <div className="public-profile-stat">
-              <div className="profile-stat-icon" data-tone="purple"><Award className="size-5" aria-hidden /></div>
-              <div><strong>{p.badges.length}</strong><p>Badges</p></div>
-            </div>
-          </div>
-          <Card className="public-profile-milestones">
-            <CardHeader><CardTitle>Learning milestones</CardTitle></CardHeader>
-            <CardContent>
-              {p.badges.length ? (
-                <ul className="public-profile-badge-list">
-                  {p.badges.map((code) => (
-                    <li key={code}>
-                      <Award className="size-4 shrink-0 text-brand-primary" aria-hidden />
-                      <span>{XP_BADGES[code]?.title ?? "Badge"}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-sm text-ink-muted">No badges yet.</p>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      <section id={`${id}-about`} role="tabpanel" aria-labelledby={`${id}-about-tab`} hidden={section !== "about"} tabIndex={0}>
-        <Card className="public-profile-about">
-          <CardHeader><CardTitle>Academic profile</CardTitle></CardHeader>
-          <CardContent>
-            {academic.length ? (
-              <dl className="public-profile-about-grid">
-                {academic.map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            ) : (
-              <p className="text-sm text-ink-muted">No academic information shared yet.</p>
-            )}
-            <p className="public-profile-joined">Joined {joined}</p>
-          </CardContent>
-        </Card>
-      </section>
-      <p className="public-profile-disclaimer">Only information this person has chosen to share is shown.</p>
-    </div>
-  );
+      <dl className="stat-strip">
+        {p.xp_total !== null ? <div><dt>XP</dt><dd>{formatNumber(p.xp_total)}</dd></div> : null}
+        <div><dt>{p.badges.length === 1 ? "badge" : "badges"}</dt><dd>{p.badges.length}</dd></div>
+      </dl>
+    </Group>
+    <Group title="Badges" note={p.badges.length ? undefined : "No badges yet."}>
+      {p.badges.map(code => <Row key={code} lead={<IconLead icon={Trophy} tone="amber" />} title={XP_BADGES[code]?.title ?? "Badge"} />)}
+    </Group>
+    <Group title="Studies">
+      {academic.map(([label, value]) => <Row key={label} className="detail-row" title={label} trail={<RowValue>{value}</RowValue>} />)}
+      <Row className="detail-row" title="Joined" trail={<RowValue>{joined}</RowValue>} />
+    </Group>
+    <p className="screen-note text-center">Only information this person has chosen to share is shown.</p>
+  </Screen>;
 }

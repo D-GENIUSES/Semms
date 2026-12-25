@@ -4,10 +4,12 @@ import { RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { reportError } from "@/lib/report-error";
 
 export default function LecturerError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     console.error("[semms]", error.digest ?? "lecturer-ui", error);
+    reportError(error);
   }, [error]);
 
   return (

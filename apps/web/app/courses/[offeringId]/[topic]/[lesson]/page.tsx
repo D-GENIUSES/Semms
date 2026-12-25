@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LessonBlocks } from "@/components/lesson/blocks";
-import { CourseCrumb, CourseFrame } from "@/components/public-course/course-frame";
+import { curatedVideosForLesson } from "@/components/lesson/curated-video-library";
+import { ClipList } from "@/components/lesson/lesson-clips";
+import { CourseFrame } from "@/components/public-course/course-frame";
+import { Group } from "@/components/ui/list";
 import { publicCatalog, publicLesson } from "@/lib/public-courses/catalog";
 import { SITE_URL } from "@/lib/seo";
 import { socialMetadata } from "@/lib/social-preview";
@@ -29,13 +32,16 @@ export default async function PublicLessonPage({ params }: { params: Promise<{ o
   const { offeringId, topic, lesson: lessonSlug } = await params;
   const found = publicLesson(offeringId, topic, lessonSlug);
   if (!found) notFound();
+  const videos = curatedVideosForLesson(found.lesson.title);
   return (
-    <CourseFrame>
-      <CourseCrumb course={found.course} topic={found.topic} lesson={found.lesson.title} />
-      <p className="content-label">{found.course.code} lesson</p>
-      <h1>{found.lesson.title}</h1>
-      <p>{found.lesson.objective}</p>
-      <LessonBlocks blocks={found.lesson.blocks as LessonBlock[]} source={{ kind: "catalog-checkpoint", course: found.course.slug, courseCode: found.course.code, topic: found.topic.slug, lesson: found.lesson.slug }} />
+    <CourseFrame title={found.topic.title} back={`/courses/${found.course.slug}/${found.topic.slug}`}>
+      <Group>
+        <div className="course-intro"><p>{found.course.code}</p><h1>{found.lesson.title}</h1><p>{found.lesson.objective}</p></div>
+        <div className="public-lesson">
+          <LessonBlocks blocks={found.lesson.blocks as LessonBlock[]} source={{ kind: "catalog-checkpoint", course: found.course.slug, courseCode: found.course.code, topic: found.topic.slug, lesson: found.lesson.slug }} />
+        </div>
+      </Group>
+      {videos.length ? <Group title="Video lessons"><ClipList videos={videos} /></Group> : null}
     </CourseFrame>
   );
 }

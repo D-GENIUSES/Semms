@@ -11,9 +11,8 @@ import { Field } from "@/components/ui/field";
 import { Input, PasswordInput } from "@/components/ui/input";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
 import { lecturerApi } from "@/lib/lecturer-api";
-import { AuthSteps } from "./auth-steps";
 import { GoogleSignIn } from "./google-sign-in";
-import { AuthHeading } from "./auth-heading";
+import { AuthHeading, AuthOr, AuthScreen } from "./auth-heading";
 import { authErrorMessage } from "./auth-errors";
 import { LecturerApplicationFields } from "./lecturer-application-fields";
 import { RegistrationLegal, useRegistrationLegal } from "./registration-legal";
@@ -43,12 +42,10 @@ export function LecturerSignUpForm() {
     } catch { setError("Lecturer applications are temporarily unavailable. Please try again later. You have not been registered as a student."); }
   });
 
-  return <>
-    <Link href="/sign-up" className="auth-options-back">← Account options</Link>
-    <AuthSteps current={step} labels={["Account", "Teaching details"]} />
-    <AuthHeading title={step === 0 ? "Apply as a lecturer" : "Your teaching details"} description={step === 0 ? "Create your sign-in details, then tell us about your teaching role." : "An administrator will review your affiliation and requested courses."} />
-    
-    {step === 0 ? <div className="mb-4"><GoogleSignIn mode="sign-up" signupRole="lecturer" label="Apply with Google" /></div> : null}
+  return <AuthScreen top title="Apply as a lecturer" back="/sign-up" onBack={step === 1 && !form.formState.isSubmitting ? () => { setError(null); setStep(0); } : undefined}>
+    <p className="auth-step">Step {step + 1} of 2</p>
+    <AuthHeading title={step === 0 ? "Create your sign-in" : "Your teaching details"} description={step === 0 ? "Then tell us about your teaching role." : "An administrator will review your affiliation and requested courses."} />
+    {step === 0 ? <><GoogleSignIn mode="sign-up" signupRole="lecturer" label="Continue with Google" /><AuthOr /></> : null}
     <FormProvider {...form}><form noValidate className="auth-form" onSubmit={event => {
       if (step === 0) { event.preventDefault(); const legalError = legal.validate(); if (legalError) { setError(legalError); return; } setError(null); void form.trigger(["email", "password"], { shouldFocus: true }).then(valid => { if (valid) setStep(1); }); }
       else void submit(event);
@@ -59,17 +56,16 @@ export function LecturerSignUpForm() {
       <Field id="lecturer-password" label="Password" hint="At least 8 characters." error={form.formState.errors.password?.message}><PasswordInput autoComplete="new-password" {...form.register("password")} /></Field>
       <p className="auth-form-note">After submission, confirm your email and wait for administrator approval. Confirming your email does not grant lecturer access.</p>
       <RegistrationLegal legal={legal} />
-      <Button block type="submit" disabled={legal.loading}>Continue</Button>
+      <Button block type="submit" disabled={legal.loading}>Next</Button>
       </Fragment> : null}
       <div hidden={step !== 1}>
       <LecturerApplicationFields nativeAcademicSelects />
       <div className="mt-4 grid gap-3">
       <p className="text-sm text-ink-muted">Your acceptance of the <Link href="/terms" className="underline">Terms of Use</Link> applies to this application. Read the <Link href="/privacy" className="underline">Privacy Policy</Link>. Administrators review your details.</p>
-      <Button block type="submit" loading={form.formState.isSubmitting}>Submit lecturer application</Button>
-      <Button type="button" variant="ghost" disabled={form.formState.isSubmitting} onClick={() => { setError(null); setStep(0); }}>Back to account details</Button>
+      <Button block type="submit" loading={form.formState.isSubmitting}>Submit application</Button>
       </div>
       </div>
-      <p className="text-center text-sm">Already applied? <Link href="/sign-in" className="text-brand-primary underline">Sign in to check your application</Link></p>
     </form></FormProvider>
-  </>;
+    <p className="auth-foot">Already applied? <Link href="/sign-in">Sign in to check</Link></p>
+  </AuthScreen>;
 }

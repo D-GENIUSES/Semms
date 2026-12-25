@@ -57,7 +57,7 @@ export const SearchSelect = forwardRef<HTMLInputElement, Props>(function SearchS
       <ul ref={listRef} id={`${id}-options`} role="listbox" aria-label="Matching options" className="max-h-52 overflow-y-auto overscroll-contain py-1">
         {visible.map((option, position) => <li key={option.value} id={`${id}-option-${position}`} role="option"
           aria-selected={option.value === value}
-          className={cn("flex min-h-11 cursor-pointer items-center gap-2 px-3 py-2 text-sm leading-snug", position === index ? "bg-blue-50 text-brand-primary" : "text-ink")}
+          className={cn("flex min-h-11 cursor-pointer items-center gap-2 px-3 py-2 text-sm leading-snug", position === index ? "bg-surface-tint text-brand-primary" : "text-ink")}
           onMouseDown={(event) => event.preventDefault()} onMouseEnter={() => setActive(position)} onClick={() => choose(option)}>
           <span className="min-w-0 flex-1">{option.label}</span>{option.value === value ? <Check className="size-4 shrink-0" aria-hidden /> : null}
         </li>)}

@@ -1,165 +1,60 @@
 "use client";
 
+import { AlarmClock, BookOpenCheck, Calculator, CalendarDays, ChevronRight, ClipboardCheck, ClipboardList, RotateCcw, UsersRound } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
-import {
-  BookOpenCheck,
-  Calculator,
-  CalendarDays,
-  CalendarRange,
-  ChevronDown,
-  ChevronRight,
-  ChevronUp,
-  ClipboardCheck,
-  ClipboardList,
-  Clock3,
-  HandHeart,
-  ListChecks,
-  Pencil,
-} from "lucide-react";
-import { useHomeSummary, useProfile } from "@semms/api/react";
+import { useHomeSummary, useMyMistakes, useProfile } from "@semms/api/react";
+import { Button } from "@/components/ui/button";
+import { CourseTile, Group, MiniProgress, Screen } from "@/components/ui/list";
+import { IntentLink } from "@/components/ui/intent-link";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 
+const tools = [
+  { href: "/study/tests", label: "Tests", icon: ClipboardList, tone: "blue" },
+  { href: "/study/mistakes", label: "My mistakes", icon: RotateCcw, tone: "pink" },
+  { href: "/study/shared-quizzes", label: "Shared quizzes", icon: UsersRound, tone: "teal" },
+  { href: "/study/panic", label: "Panic mode", icon: AlarmClock, tone: "amber" },
+  { href: "/timetable", label: "Timetable", icon: CalendarDays, tone: "teal" },
+  { href: "/study/assignments", label: "Assignments", icon: ClipboardCheck, tone: "amber" },
+  { href: "/classrooms", label: "Classrooms", icon: BookOpenCheck, tone: "blue" },
+  { href: "/study/cgpa", label: "CGPA", icon: Calculator, tone: "green" },
+] as const;
+
+/** Study tools, then the course list. What to do today lives on Home. */
 export default function StudyIndexPage() {
   const summary = useHomeSummary();
-  const profile = useProfile();
-  const [toolsOpen, setToolsOpen] = useState(true);
-  const courses = summary.data?.enrolled_courses ?? [];
-  const firstCourse = courses[0];
-  const academic = profile.data?.academic;
-  const level = academic?.level.label;
-  const levelNumber = level?.match(/\b(\d{3})\s*level\b/i);
-  const yearLabel = levelNumber
-    ? `Year ${Math.floor(Number(levelNumber[1]) / 100)}`
-    : level ?? "Academic year not set";
+  const academic = useProfile().data?.academic;
+  const due = useMyMistakes().data?.due_count ?? 0;
 
   if (summary.isPending) return <LoadingState label="Loading your courses" variant="course" />;
   if (summary.isError) return <ErrorState error={summary.error} title="Could not load your study page" />;
 
-  const tools = [
-    { label: "Timetable", icon: CalendarDays, href: "/timetable" },
-    { label: "Tasks", icon: ListChecks, href: "/home#plan-your-day" },
-    { label: "Calendar", icon: CalendarRange, href: "/home#plan-your-day" },
-    { label: "Countdown", icon: Clock3, href: "/home#plan-your-day" },
-    { label: "Contribute", icon: HandHeart, unavailable: true },
-    { label: "CGPA", icon: Calculator, unavailable: true },
-    {
-      label: "Assessments",
-      icon: ClipboardList,
-      href: firstCourse ? `/study/courses/${firstCourse.offering_id}/assessments` : undefined,
-      unavailable: !firstCourse,
-    },
-    {
-      label: "Assignment",
-      icon: ClipboardCheck,
-      href: firstCourse ? `/study/courses/${firstCourse.offering_id}` : undefined,
-      unavailable: !firstCourse,
-    },
-  ];
-
+  const courses = summary.data.enrolled_courses;
   return (
-    <div className="study-index">
-      <header className="study-page-heading">
-        <h1>Study</h1>
-      </header>
-
-      <section className="study-semester-card" aria-label="Current semester summary">
-        <div className="study-semester-heading">
-          <div>
-            <p className="study-semester-kicker">Current semester</p>
-            <h2>{yearLabel}</h2>
-            <p className="study-semester-name">{academic?.semester.label ?? "Semester not set"}</p>
-          </div>
-          <Link className="study-semester-change" href="/profile">
-            <Pencil size={15} aria-hidden />
-            Change Semester
-          </Link>
-        </div>
-        {profile.isError ? (
-          <p className="study-semester-error" role="status">Academic details are currently unavailable.</p>
-        ) : null}
-        <div className="study-semester-stats">
-          <div><strong>{courses.length}</strong><span>Courses</span></div>
-          <div><strong>—</strong><span>Units</span></div>
-          <div><strong>—</strong><span>Current GPA</span></div>
-        </div>
-      </section>
-
-      <section className="study-tools-panel">
-        <button
-          className="study-tools-heading"
-          type="button"
-          aria-expanded={toolsOpen}
-          onClick={() => setToolsOpen((open) => !open)}
-        >
-          <span>Study Tools</span>
-          {toolsOpen ? <ChevronUp size={19} aria-hidden /> : <ChevronDown size={19} aria-hidden />}
-        </button>
-        {toolsOpen ? (
-          <div className="study-tools-grid">
-            {tools.map(({ label, icon: Icon, href, unavailable }) => {
-              const content = (
-                <>
-                  <span className="study-tool-icon"><Icon size={22} strokeWidth={1.8} aria-hidden /></span>
-                  <span className="study-tool-label">{label}</span>
-                </>
-              );
-              return href && !unavailable ? (
-                <Link className="study-tool" href={href} key={label}>{content}</Link>
-              ) : (
-                <span
-                  className="study-tool study-tool-unavailable"
-                  aria-disabled="true"
-                  aria-label={`${label}, coming soon`}
-                  title="Coming soon"
-                  key={label}
-                >
-                  {content}
-                </span>
-              );
-            })}
-          </div>
-        ) : null}
-      </section>
-
-      <section className="study-courses-section">
-        <div className="study-courses-heading">
-          <h2>Your Courses</h2>
-          <div className="study-course-heading-actions">
-            <Link className="study-classrooms-link" href="/classrooms">
-              <BookOpenCheck size={14} aria-hidden />
-              Classrooms
-            </Link>
-            <Link className="study-edit-courses" href="/onboarding/courses">Edit Courses</Link>
-          </div>
-        </div>
-        {courses.length ? (
-          <div className="study-course-list">
-            {courses.map((course, index) => (
-              <Link
-                className="study-course-row"
-                href={`/study/courses/${course.offering_id}`}
-                key={course.offering_id}
-              >
-                <span className="study-course-number">{index + 1}</span>
-                <span className="study-course-copy">
-                  <span className="study-course-meta">
-                    <strong>{course.code}</strong>
-                    <span className="study-course-lessons">{course.lessons_total} lessons</span>
-                  </span>
-                  <span className="study-course-title">{course.title}</span>
-                </span>
-                <ChevronRight className="study-course-chevron" size={19} aria-hidden />
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <div className="study-empty-courses">
-            <p>No courses selected yet.</p>
-            <Link href="/onboarding/courses">Choose Courses</Link>
-          </div>
-        )}
-      </section>
-    </div>
+    <Screen className="study-screen">
+      <Group title="Study tools" className="study-tools">
+        <nav aria-label="Study tools">
+          {tools.map(({ href, label, icon: Icon, tone }) => <Link key={href} href={href}>
+            <span className="tool-icon" data-tone={tone}><Icon size={22} strokeWidth={1.8} aria-hidden /></span>
+            <span>{label}</span>
+            {href === "/study/mistakes" && due ? <b aria-label={`${due} ready`}>{due > 99 ? "99+" : due}</b> : null}
+          </Link>)}
+        </nav>
+      </Group>
+      <Group title="Your courses" action={<Link href="/onboarding/courses">Edit</Link>} note={academic ? `${academic.level.label}, ${academic.semester.label}` : undefined} className="study-courses">
+        {courses.length ? <ul>
+          {courses.map((course) => <li key={course.offering_id}>
+            <IntentLink href={`/study/courses/${course.offering_id}`} className="row course-line">
+              <CourseTile code={course.code} />
+              <span className="row-copy">
+                <span className="row-title"><span className="sr-only">{course.code}, </span>{course.title}</span>
+                <span className="row-sub">{course.lessons_total ? `${course.lessons_total} ${course.lessons_total === 1 ? "lesson" : "lessons"}` : "Lessons coming soon"}</span>
+              </span>
+              {course.lessons_total && course.lessons_completed ? <MiniProgress label={course.code} value={course.lessons_completed} max={course.lessons_total} /> : null}
+              <ChevronRight className="row-chevron" size={18} aria-hidden />
+            </IntentLink>
+          </li>)}
+        </ul> : <div className="group-body"><p className="text-ink-muted">No courses selected yet.</p><Button asChild><Link href="/onboarding/courses">Choose courses</Link></Button></div>}
+      </Group>
+    </Screen>
   );
 }

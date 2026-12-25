@@ -106,6 +106,17 @@ test("parseGeneratedTopicQuiz validates correct index and near-exact counts", ()
   }, 12));
 });
 
+test("each option's reason is requested and stored against its position", () => {
+  const input = { courseCode: "CSC 203", sources, questionCount: 12 };
+  assert.match(buildQuizFromTopicsPrompt(input), /option_explanations/);
+  assert.doesNotMatch(buildQuizFromTopicsPrompt({ ...input, questionCount: 200 }), /option_explanations/);
+  assert.doesNotMatch(buildQuizFromTopicsPrompt({ ...input, questionTypes: ["written"] }), /option_explanations/);
+
+  const question = { prompt: "What is 2 + 2?", options: ["3", "4"], correct: 1 };
+  const parse = (option_explanations: string[]) => parseGeneratedTopicQuiz({ questions: Array(10).fill({ ...question, option_explanations }) }, 10).questions[0]!;
+  assert.deepEqual((parse(["Three is one short.", "Two pairs make four."]) as { option_explanations?: unknown }).option_explanations, { "0": "Three is one short.", "1": "Two pairs make four." });
+  assert.equal("option_explanations" in parse(["Only one reason."]), false);
+});
 
 test("all generated question formats reject references to teaching materials", () => {
   for (const type of ["mcq", "written", "fill_blank", "oral"] as const) {

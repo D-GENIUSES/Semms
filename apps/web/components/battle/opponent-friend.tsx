@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { Check, UserPlus, Users } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import type { BattleParticipant } from "@semms/api";
 import { useFriendAction, useFriends } from "@semms/api/react";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { Row } from "@/components/ui/list";
 import { InlineError } from "@/components/ui/states";
+import { playerName } from "./outcome";
 
 export function BattleOpponentFriend({ opponent }: { opponent: BattleParticipant }) {
   const friends = useFriends();
@@ -15,25 +16,22 @@ export function BattleOpponentFriend({ opponent }: { opponent: BattleParticipant
   const client = useQueryClient();
   const person = friends.data?.people.find(person => person.user_id === opponent.user_id);
   if (!opponent.user_id || opponent.is_me || person?.state === "blocked") return null;
+  const name = playerName(opponent);
   const accepted = person?.state === "accepted";
   const incoming = person?.state === "pending" && person.incoming;
   const sent = person?.state === "pending" && !person.incoming;
-  return <section aria-label={`Connect with ${opponent.display_name}`} className="flex min-w-0 flex-col gap-4 rounded-2xl border border-blue-200 bg-blue-50 p-4 sm:flex-row sm:items-center sm:justify-between">
-    <div className="flex min-w-0 items-center gap-3">
-      <Avatar name={opponent.display_name} path={opponent.avatar_path} size={40} publicProfile />
-      <div className="min-w-0">
-        <Link href={`/people/${opponent.user_id}`} className="block truncate text-sm font-bold hover:underline" title={opponent.display_name}>{opponent.display_name}</Link>
-        <p className="text-xs text-ink-muted">Add them as a friend to challenge them again.</p>
-      </div>
-    </div>
-    <div className="flex shrink-0 flex-col gap-2">
-      <Button variant={accepted || sent ? "outline" : "primary"} disabled={friends.isPending || friends.isError || action.isPending || accepted || sent} loading={action.isPending} onClick={() => action.mutate({ userId: opponent.user_id!, action: incoming ? "accept" : "request" }, { onSuccess: state => client.setQueryData(["semms", "social", "friends"], state) })}>
-        {accepted ? <Users size={16} aria-hidden /> : sent ? <Check size={16} aria-hidden /> : <UserPlus size={16} aria-hidden />}
-        {friends.isPending ? "Checking friendship…" : accepted ? "Already friends" : sent ? "Request sent" : incoming ? "Accept friend request" : "Add friend"}
-      </Button>
-      <span role="status" className="sr-only">{accepted ? "You are friends" : sent ? "Friend request sent" : ""}</span>
-      <InlineError error={friends.error ?? action.error} />
-      {friends.isError ? <Button size="sm" variant="link" onClick={() => void friends.refetch()}>Retry friendship check</Button> : null}
-    </div>
+  return <section aria-label={`Connect with ${name}`} className="group-box">
+    <Row
+      lead={<Link href={`/people/${opponent.user_id}`} aria-label={`View ${name}`}><Avatar name={name} path={opponent.avatar_path} size={40} publicProfile /></Link>}
+      title={name}
+      sub={accepted ? "You are friends" : "Add them to battle again"}
+      trail={friends.isError
+        ? <Button size="sm" variant="outline" onClick={() => void friends.refetch()}>Try again</Button>
+        : <Button size="sm" variant={accepted || sent ? "outline" : "primary"} disabled={friends.isPending || action.isPending || accepted || sent} loading={action.isPending} onClick={() => action.mutate({ userId: opponent.user_id!, action: incoming ? "accept" : "request" }, { onSuccess: state => client.setQueryData(["semms", "social", "friends"], state) })}>
+          {friends.isPending ? "Checking…" : accepted ? "Friends" : sent ? "Request sent" : incoming ? "Accept" : "Add friend"}
+        </Button>}
+    />
+    <span role="status" className="sr-only">{accepted ? "You are friends" : sent ? "Friend request sent" : ""}</span>
+    <InlineError error={friends.error ?? action.error} />
   </section>;
 }

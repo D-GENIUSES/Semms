@@ -1,7 +1,11 @@
 import { createClient } from "npm:@supabase/supabase-js@2.117.3";
 // @deno-types="npm:@types/web-push@3.6.4"
 import webpush from "npm:web-push@3.6.7";
+import { oneSignalRequest, oneSignalResult, type PushPayload } from "./onesignal.ts";
 import { allowedEndpoint, retryAfterSeconds } from "./policy.ts";
+
+type WebPushSubscription = { endpoint: string; keys: { auth: string; p256dh: string } };
+type OneSignalSubscription = { provider: "onesignal"; subscription_id: string };
 
 // This function accepts a dedicated scheduler secret, never a user JWT.
 async function authorized(request: Request): Promise<boolean> {
@@ -19,6 +23,11 @@ Deno.serve(async (request: Request) => {
   const publicKey = Deno.env.get("PUSH_VAPID_PUBLIC_KEY");
   const privateKey = Deno.env.get("PUSH_VAPID_PRIVATE_KEY");
   const subject = Deno.env.get("PUSH_VAPID_SUBJECT");
+  const webPushReady = Boolean(publicKey && privateKey && subject);
+  const appId = Deno.env.get("ONESIGNAL_APP_ID");
+  const apiKey = Deno.env.get("ONESIGNAL_API_KEY");
+  const siteUrl = Deno.env.get("PUSH_SITE_URL");
+  const oneSignal = appId && apiKey && siteUrl ? { appId, apiKey, siteUrl } : null;
   if (!url || !key) return new Response("Worker configuration missing", { status: 503 });
   const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
   async function rpc<T>(name: string, args = {}): Promise<T> {
@@ -27,9 +36,9 @@ Deno.serve(async (request: Request) => {
     return data as T;
   }
   try {
-    // Always prepare inbox fan-out, even when VAPID is not configured or delivery is paused.
+    // Always prepare inbox fan-out, even when no provider is configured or delivery is paused.
     await rpc("prepare_push_batch_v1");
-    if (!publicKey || !privateKey || !subject) return new Response("Inbox prepared; delivery credentials missing", { status: 503 });
+    if (!webPushReady && !oneSignal) return new Response("Inbox prepared; delivery credentials missing", { status: 503 });
     const jobs = await rpc<Array<{ id: string; lease: string }>>("claim_push_jobs_v1", { p_limit: 20 });
     let accepted = 0;
     // Five concurrent requests, at most twenty attempts per invocation; each has a hard deadline.
@@ -37,23 +46,38 @@ Deno.serve(async (request: Request) => {
       await Promise.all(jobs.slice(offset, offset + 5).map(async (job) => {
         const args = { p_id: job.id, p_lease: job.lease };
         const delivery = await rpc<null | {
-          subscription: { endpoint: string; keys: { auth: string; p256dh: string } };
-          expires_at: string; payload: Record<string, unknown>;
+          subscription: WebPushSubscription | OneSignalSubscription;
+          expires_at: string; payload: PushPayload;
         }>("authorize_push_job_v1", args);
         if (!delivery) return;
         let code = 400;
         let retry: number | null = null;
-        if (allowedEndpoint(delivery.subscription.endpoint)) {
+        const ttl = Math.max(0, Math.floor((Date.parse(delivery.expires_at) - Date.now()) / 1000));
+        if (ttl === 0) { await rpc("finish_push_job_v1", { ...args, p_code: 400 }); return; }
+        const { subscription } = delivery;
+        if ("provider" in subscription) {
+          code = 0; // Not configured or unreachable: keep the job and try again later.
+          if (oneSignal) {
+            try {
+              const message = oneSignalRequest(oneSignal, job.id, subscription.subscription_id, delivery.payload, Math.min(ttl, 86400));
+              const response = await fetch(message.url, {
+                method: "POST", headers: message.headers, body: JSON.stringify(message.body),
+                redirect: "error", signal: AbortSignal.timeout(10_000),
+              });
+              ({ code, retry } = oneSignalResult(response.status, response.headers.get("retry-after"), await response.json().catch(() => null)));
+            } catch { code = 0; }
+          }
+        } else if (!webPushReady) {
+          code = 0;
+        } else if (allowedEndpoint(subscription.endpoint)) {
           try {
-            const ttl = Math.max(0, Math.floor((Date.parse(delivery.expires_at) - Date.now()) / 1000));
-            if (ttl === 0) { await rpc("finish_push_job_v1", { ...args, p_code: 400 }); return; }
             // Generate encrypted RFC8291 payload/VAPID headers with the maintained Web Push library.
             // fetch redirect:error prevents a provider redirect from reaching an unapproved host.
-            const details = webpush.generateRequestDetails(delivery.subscription, JSON.stringify(delivery.payload), {
+            const details = webpush.generateRequestDetails(subscription, JSON.stringify(delivery.payload), {
               TTL: Math.min(ttl, 86400), urgency: "high",
-              vapidDetails: { subject, publicKey, privateKey },
+              vapidDetails: { subject: subject!, publicKey: publicKey!, privateKey: privateKey! },
             });
-            const response = await fetch(delivery.subscription.endpoint, {
+            const response = await fetch(subscription.endpoint, {
               method: "POST", headers: details.headers,
               body: details.body ? new Uint8Array(details.body).buffer : undefined,
               redirect: "error", signal: AbortSignal.timeout(10_000),

@@ -7,7 +7,7 @@ import { useSemmsApi } from "@semms/api/react";
 import { Button } from "@/components/ui/button";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 
-const field = "mt-1 block min-h-11 w-full rounded-control border border-line bg-surface-card px-3";
+const field = "mt-1 block min-h-11 w-full rounded-control border border-line-strong bg-surface-card px-3";
 
 export function Announcements({ admin = false }: { admin?: boolean }) {
   const api = useSemmsApi();

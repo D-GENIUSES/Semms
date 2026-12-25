@@ -5,12 +5,12 @@ export const BRAND_PREVIEW = {
   url: `${SITE_URL}/opengraph-image?v=2`,
   width: 1200,
   height: 630,
-  alt: "Semms: Study. Compete. Rise.",
+  alt: "Senns: Study. Compete. Rise.",
 };
 
 export function socialMetadata(title: string, description: string, path: string, image = BRAND_PREVIEW): Pick<Metadata, "openGraph" | "twitter"> {
   return {
-    openGraph: { type: "website", siteName: "Semms", title, description, url: `${SITE_URL}${path}`, images: [image] },
+    openGraph: { type: "website", siteName: "Senns", title, description, url: `${SITE_URL}${path}`, images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }

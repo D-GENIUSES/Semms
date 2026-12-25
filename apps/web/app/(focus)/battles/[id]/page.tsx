@@ -114,6 +114,8 @@ export default function BattlePage() {
 
   const disconnected = !online || status === "reconnecting" || status === "closed" || (status === "connecting" && graceOver);
 
+  const playing = battle?.participants.length === 2 && (battle.state === "countdown" || battle.state === "active");
+
   let body: ReactNode;
   if (q.isPending) {
     body = <LoadingState variant="battle" label="Loading battle…" />;
@@ -162,14 +164,13 @@ export default function BattlePage() {
   }
 
   return (
-    <div className="battle-experience flex min-w-0 flex-col gap-3 sm:gap-4">
-      <h1 className="sr-only">{battle?.course ? `${battle.course.code} battle` : "Battle"}</h1>
+    <>
       <BattleTopBar battle={battle} live={live} onLeave={() => setLeaveOpen(true)} connection={live && (disconnected || q.isError || slowRequest) ? <ReconnectBanner offline={!online} delayed={slowRequest} onRefresh={() => void refetch()} refreshing={q.isFetching} /> : null} />
-
-      {battle && battle.participants.length === 2 ? (
-        <BattleScoreboard battle={battle} preview={!live} result={<BattleRoundResultStrip result={battle.latest_round_result} />} footer={live && battle.state !== "waiting" ? <BattleReactionBar battle={battle} /> : null} />
+      {battle && playing ? (
+        <BattleScoreboard battle={battle} result={<BattleRoundResultStrip result={battle.latest_round_result} />} footer={<BattleReactionBar battle={battle} />} />
       ) : null}
       {body}
+      {battle?.state === "ready" ? <BattleReactionBar battle={battle} /> : null}
       <LeaveBattleDialog
         open={leaveOpen}
         onOpenChange={(o) => {
@@ -180,6 +181,6 @@ export default function BattlePage() {
         loading={forfeit.isPending}
         error={forfeit.error}
       />
-    </div>
+    </>
   );
 }

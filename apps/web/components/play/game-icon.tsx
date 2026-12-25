@@ -1,31 +1,72 @@
-import { useId } from "react";
+import type { ReactNode } from "react";
+import type { PuzzleGame } from "@semms/core";
+import "./game-icon.css";
 
-/** Small object illustrations, drawn specifically for the three games. */
-export function GameIcon({ game }: { game: "arrows" | "pairs" | "battles" }) {
-  const id = useId().replace(/:/g, "");
-  return <span className={`play-game-icon play-game-icon--${game}`} aria-hidden="true">
-    <svg viewBox="0 0 72 72" fill="none" focusable="false">
-      <defs>
-        <linearGradient id={`${id}-paper`} x1="14" y1="12" x2="55" y2="62" gradientUnits="userSpaceOnUse"><stop stopColor="#fff"/><stop offset="1" stopColor="#dce5ee"/></linearGradient>
-        <linearGradient id={`${id}-metal`} x1="21" y1="15" x2="48" y2="47" gradientUnits="userSpaceOnUse"><stop stopColor="#f8fcff"/><stop offset=".45" stopColor="#c7d8e4"/><stop offset=".5" stopColor="#8da4b8"/><stop offset="1" stopColor="#eef5fa"/></linearGradient>
-        <linearGradient id={`${id}-blue`} x1="16" y1="17" x2="52" y2="56" gradientUnits="userSpaceOnUse"><stop stopColor="#4e86af"/><stop offset="1" stopColor="#234866"/></linearGradient>
-      </defs>
-      <ellipse cx="36" cy="61" rx="23" ry="4" fill="#243849" opacity=".12"/>
-      {game === "arrows" ? <>
-        <rect x="12" y="13" width="48" height="45" rx="11" fill="#b8c8d3"/>
-        <rect x="12" y="10" width="48" height="45" rx="11" fill={`url(#${id}-paper)`} stroke="#fff"/>
-        <g fill="#c6d3dc">{[23,35,47].flatMap(x => [21,33,45].map(y => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.4"/>))}</g>
-        <path d="M23 44V33H46V21M39 27l7-7 7 7" stroke="#163c56" strokeOpacity=".15" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" transform="translate(0 2)"/>
-        <path d="M23 44V33H46V21M39 27l7-7 7 7" stroke="#366b8c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
-      </> : game === "pairs" ? <>
-        <g transform="rotate(-14 29 37)"><rect x="13" y="15" width="31" height="43" rx="6" fill="#b5c6d3"/><rect x="13" y="12" width="31" height="43" rx="6" fill={`url(#${id}-blue)`} stroke="#7396af"/><rect x="17" y="16" width="23" height="35" rx="3" stroke="#c0d7e7" strokeOpacity=".5"/><path d="m28.5 25 7 8.5-7 8.5-7-8.5Z" fill="#d4e5ef"/></g>
-        <g transform="rotate(12 45 39)"><rect x="29" y="19" width="31" height="43" rx="6" fill="#b9c5ce"/><rect x="29" y="16" width="31" height="43" rx="6" fill={`url(#${id}-paper)`} stroke="#fff"/><path d="m44.5 27 8 10-8 10-8-10Z" fill="#c17857"/><path d="m44.5 27 8 10h-8Z" fill="#dda98b"/></g>
-      </> : <>
-        <path d="M36 13 56 21v15c0 13-11 22-20 27-9-5-20-14-20-27V21Z" fill="#233c51" opacity=".12"/>
-        <path d="m36 10 19 8v15c0 13-10 22-19 27-9-5-19-14-19-27V18Z" fill={`url(#${id}-blue)`} stroke="#6d8fa6"/>
-        <path d="m36 15 14 6v12c0 10-7 18-14 22-7-4-14-12-14-22V21Z" stroke="#c9dbe7" strokeOpacity=".35"/>
-        <g strokeLinejoin="round"><path d="m23 17 6 2 20 27-4 3-20-26Z" fill={`url(#${id}-metal)`} stroke="#8196a7" strokeWidth=".7"/><path d="m49 17-6 2-20 27 4 3 20-26Z" fill={`url(#${id}-metal)`} stroke="#8196a7" strokeWidth=".7"/><path d="m21 43 9 7m12 0 9-7" stroke="#d7b475" strokeWidth="4" strokeLinecap="round"/><path d="m25 49-4 5m26-5 4 5" stroke="#b6864d" strokeWidth="4" strokeLinecap="round"/></g>
-      </>}
-    </svg>
-  </span>;
+const seeds = (x: number, y: number, count: number) => [[0, 0], [-4, 2.5], [4, 2], [-1, -4.5], [1, 5]].slice(0, count).map(([dx, dy], i) => (
+  <ellipse key={`${x}-${y}-${i}`} cx={x + dx!} cy={y + dy!} rx="2.7" ry="2.2" fill="var(--game-seed)" transform={`rotate(${i * 50} ${x + dx!} ${y + dy!})`} />
+));
+
+/** Each picture is a close-up of that game's own board, in flat colours. */
+const pictures: Record<PuzzleGame | "battle", ReactNode> = {
+  battle: <>
+    <path d="M0 0h64v64H0z" fill="var(--game-blue)" />
+    <path d="M44 0h20v64H20z" fill="var(--game-orange)" />
+    <path d="M38 5 15 36h14l-5 23 25-33H34z" fill="var(--game-paper)" />
+  </>,
+  pairs: <>
+    <path d="M0 0h64v64H0z" fill="var(--game-green)" />
+    <g transform="rotate(-10 20 36)"><rect x="6" y="13" width="28" height="40" rx="4" fill="var(--game-green-dark)" /><path d="m20 24 7 9-7 9-7-9z" fill="var(--game-green)" /></g>
+    <g transform="rotate(9 42 36)"><rect x="28" y="14" width="28" height="40" rx="4" fill="var(--game-paper)" /><path d="m42 23 3.4 7.2 7.8 1-5.7 5.5 1.4 7.8-6.9-3.8-6.9 3.8 1.4-7.8-5.7-5.5 7.8-1z" fill="var(--game-red)" /></g>
+  </>,
+  arrows: <>
+    <path d="M0 0h64v64H0z" fill="var(--game-yellow)" />
+    <g fill="none" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M12 53V33h20V13" stroke="var(--game-char)" />
+      <path d="m22 21 10-10 10 10" stroke="var(--game-char)" />
+      <path d="M29 51h22V31" stroke="var(--game-paper)" />
+      <path d="m44 37 7-7 7 7" stroke="var(--game-paper)" />
+    </g>
+  </>,
+  ayo: <>
+    <path d="M0 0h64v64H0z" fill="var(--game-wood)" />
+    <path d="M0 30.5h64v3H0z" fill="var(--game-wood-dark)" />
+    {[-1, 21, 43, 65].flatMap(x => [15, 49].map(y => <circle key={`${x}-${y}`} cx={x} cy={y} r="9.6" fill="var(--game-wood-dark)" />))}
+    {seeds(21, 15, 3)}{seeds(43, 15, 5)}{seeds(21, 49, 5)}{seeds(43, 49, 2)}
+  </>,
+  pour: <>
+    <path d="M0 0h64v64H0z" fill="var(--game-teal)" />
+    {[[9, ["--game-yellow", "--game-red", "--game-yellow"]], [36, ["--game-red", "--game-red"]]].map(([x, layers]) => <g key={x as number}>
+      <path d={`M${x} 9h19v36a9.5 9.5 0 0 1-19 0z`} fill="var(--game-paper)" />
+      {(layers as string[]).map((colour, i) => i === 0
+        ? <path key={i} d={`M${(x as number) + 3} 42h13v3a6.5 6.5 0 0 1-13 0z`} fill={`var(${colour})`} />
+        : <path key={i} d={`M${(x as number) + 3} ${42 - i * 10}h13v10.4h-13z`} fill={`var(${colour})`} />)}
+      <rect x={(x as number) - 3} y="7" width="25" height="5" rx="2.5" fill="var(--game-paper)" />
+    </g>)}
+  </>,
+  lights: <>
+    <path d="M0 0h64v64H0z" fill="var(--game-brick)" />
+    {[[8, 9, 1], [35, 9, 0], [8, 37, 0], [35, 37, 1]].map(([x, y, on]) => <g key={`${x}-${y}`}>
+      <rect x={x} y={y} width="21" height="19" rx="1.5" fill={on ? "var(--game-lit)" : "var(--game-char)"} />
+      <path d={`M${x! + 10.5} ${y}v19M${x} ${y! + 9.5}h21`} stroke="var(--game-brick)" strokeWidth="2" />
+      <path d={`M${x! - 2} ${y! + 20.5}h25`} stroke="var(--game-brick-dark)" strokeWidth="3" />
+    </g>)}
+  </>,
+  words: <>
+    <path d="M0 0h64v64H0z" fill="var(--game-sand)" />
+    <path d="M12 13 52 52" stroke="var(--game-orange)" strokeWidth="17" strokeLinecap="round" />
+    <g className="game-icon-letters" fill="var(--game-char)">
+      {[["F", 12, 13], ["E", 32, 13], ["T", 52, 13], ["K", 12, 32.5], ["U", 32, 32.5], ["A", 52, 32.5], ["O", 12, 52], ["S", 32, 52], ["N", 52, 52]].map(([letter, x, y]) => <text key={`${x}-${y}`} x={x} y={y} dy=".36em" fill={x === 12 && y === 13 || x === 32 && y === 32.5 || x === 52 && y === 52 ? "var(--game-paper)" : undefined}>{letter}</text>)}
+    </g>
+  </>,
+  target: <>
+    <path d="M0 0h64v64H0z" fill="var(--game-pink)" />
+    <rect x="7" y="8" width="25" height="25" rx="4" fill="var(--game-paper)" />
+    <rect x="32" y="31" width="25" height="25" rx="4" fill="var(--game-char)" />
+    <g className="game-icon-numbers"><text x="19.5" y="20.5" dy=".36em" fill="var(--game-char)">6</text><text x="44.5" y="43.5" dy=".36em" fill="var(--game-paper)">4</text></g>
+    <path d="m40 13 11 11m0-11L40 24M13 40h13M13 47h13" stroke="var(--game-paper)" strokeWidth="4" strokeLinecap="round" />
+  </>,
+};
+
+export function GameIcon({ game, size = "md" }: { game: PuzzleGame | "battle"; size?: "sm" | "md" | "lg" }) {
+  return <span className="game-icon" data-size={size} aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false">{pictures[game]}</svg></span>;
 }

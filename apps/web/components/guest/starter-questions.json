@@ -13,7 +13,13 @@
     ],
     "correct": 0,
     "explanation": "The newton is the unit of force. Mass is measured in kilograms, energy in joules, and power in watts.",
-    "sourceReference": "General knowledge: units of measurement"
+    "sourceReference": "General knowledge: units of measurement",
+    "option_explanations": {
+      "0": "The newton is the unit of force. Mass is measured in kilograms, energy in joules, and power in watts.",
+      "1": "Energy is measured in joules.",
+      "2": "Power is measured in watts.",
+      "3": "Mass is measured in kilograms."
+    }
   },
   {
     "id": "guest-starter-mars",
@@ -29,7 +35,13 @@
     ],
     "correct": 1,
     "explanation": "Mars looks reddish because iron oxide on its surface gives it a rust-like colour.",
-    "sourceReference": "Sample lesson: Why is Mars called the Red Planet?"
+    "sourceReference": "Sample lesson: Why is Mars called the Red Planet?",
+    "option_explanations": {
+      "0": "Venus looks bright and yellowish white.",
+      "1": "Mars looks reddish because iron oxide on its surface gives it a rust-like colour.",
+      "2": "Jupiter has brown and white bands.",
+      "3": "Earth looks blue because of its oceans."
+    }
   },
   {
     "id": "guest-starter-triangle",
@@ -45,7 +57,13 @@
     ],
     "correct": 2,
     "explanation": "A triangle always has three straight sides and three corners, whatever its size or orientation.",
-    "sourceReference": "Sample lesson: What makes a triangle a triangle?"
+    "sourceReference": "Sample lesson: What makes a triangle a triangle?",
+    "option_explanations": {
+      "0": "Two straight sides cannot close a shape.",
+      "1": "A shape with four sides is a quadrilateral.",
+      "2": "A triangle always has three straight sides and three corners, whatever its size or orientation.",
+      "3": "A shape with five sides is a pentagon."
+    }
   },
   {
     "id": "guest-starter-ocean",
@@ -61,7 +79,13 @@
     ],
     "correct": 3,
     "explanation": "The Pacific is the largest of Earth's five named oceans.",
-    "sourceReference": "Sample lesson: Earth's oceans"
+    "sourceReference": "Sample lesson: Earth's oceans",
+    "option_explanations": {
+      "0": "The Atlantic is the second largest.",
+      "1": "The Indian is the third largest.",
+      "2": "The Arctic is the smallest.",
+      "3": "The Pacific is the largest of Earth's five named oceans."
+    }
   },
   {
     "id": "guest-starter-addition",
@@ -77,6 +101,12 @@
     ],
     "correct": 1,
     "explanation": "Adding five to seven gives twelve: 7 + 5 = 12.",
-    "sourceReference": "General knowledge: basic addition"
+    "sourceReference": "General knowledge: basic addition",
+    "option_explanations": {
+      "0": "10 is 5 + 5.",
+      "1": "Adding five to seven gives twelve: 7 + 5 = 12.",
+      "2": "14 is 7 + 7.",
+      "3": "15 is 7 + 8."
+    }
   }
 ]

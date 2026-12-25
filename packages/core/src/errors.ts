@@ -1,4 +1,4 @@
-/** Stable Semms error codes (see supabase/migrations/*_rpc_foundation.sql). */
+/** Stable Senns error codes (see supabase/migrations/*_rpc_foundation.sql). */
 export const ERROR_CODES = [
   "UNAUTHENTICATED",
   "FORBIDDEN",
@@ -50,13 +50,13 @@ export const ERROR_COPY: Record<ErrorCode, string> = {
   STALE_REVISION: "Your data is out of date. We refreshed it. Please try again.",
   BATTLE_FULL: "This battle can no longer be joined.",
   QUEUE_EXPIRED: "This invitation or queue entry has expired.",
-  VERSION_UNSUPPORTED: "Please refresh to get the latest version of Semms.",
+  VERSION_UNSUPPORTED: "Please refresh to get the latest version of Senns.",
   RATE_LIMITED: "Too many requests. Please wait a moment and try again.",
   VALIDATION_FAILED: "Some details need fixing.",
   NOT_FOUND: "We couldn't find that.",
   SLOT_BUSY: "You already have a live battle or queue entry.",
   INVALID_STATE: "That action isn't available right now.",
-  MAINTENANCE: "Semms is under maintenance. Please try again soon.",
+  MAINTENANCE: "Senns is under maintenance. Please try again soon.",
   NETWORK: "You're offline or the connection dropped. Please retry.",
   UNKNOWN: "Something went wrong. Please try again.",
 };

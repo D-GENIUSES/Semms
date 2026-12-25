@@ -1,16 +1,17 @@
 "use client";
 
-import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowLeft, ChevronRight, FileQuestion } from "lucide-react";
+import { FileText } from "lucide-react";
 import { useMemo } from "react";
 import { useCourseOverview, usePastPapers } from "@semms/api/react";
 import { pastPaperCourseKey, pastPaperSession } from "@semms/core";
-import styles from "./past-questions.module.css";
+import { Button } from "@/components/ui/button";
+import { Group, IconLead, Row, RowValue, Screen } from "@/components/ui/list";
+import { EmptyState } from "@/components/ui/states";
 
 
 type PastPaper = Omit<import("@semms/core").PastPaper, "questions"> & { questionCount: number };
-type PaperRow = { key: string; title: string; href: string };
+type PaperRow = { key: string; title: string; href: string; year?: string; count: number };
 const titleCollator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 
 export default function PastQuestionsPage() {
@@ -24,7 +25,7 @@ export default function PastQuestionsPage() {
   const practiceSets: PastPaper[] = [];
   for (const paper of coursePapers) {
     const year = pastPaperSession(paper.year || paper.title);
-    const row = { key: paper.id, title: paper.title, href: `/study/courses/${offeringId}/past-questions/${paper.id}` };
+    const row: PaperRow = { key: paper.id, title: paper.title, href: `/study/courses/${offeringId}/past-questions/${paper.id}`, year: year?.label, count: paper.questionCount };
     if (paper.kind === "past" && year) years.set(year.label, { start: year.start, rows: [...(years.get(year.label)?.rows ?? []), row] });
     else if (paper.kind === "past") undatedPast.push(row);
     else practiceSets.push(paper);
@@ -34,32 +35,30 @@ export default function PastQuestionsPage() {
   practiceSets.sort((a, b) => titleCollator.compare(a.title, b.title));
   const hasContent = yearGroups.length > 0 || undatedPast.length > 0 || practiceSets.length > 0;
 
-  return <main className={styles.page}>
-    <header className={styles.header}>
-      <Link className={styles.back} href={`/study/courses/${offeringId}`} aria-label="Back to course"><ArrowLeft size={22} aria-hidden="true" /></Link>
-      <h1>{courseCode ? `${courseCode} Past Questions` : "Past Questions"}</h1>
-    </header>
-    {(overview.isPending || library.isPending) ? <p className={styles.message} role="status">Loading past questions…</p> : null}
-    {(overview.isError || library.isError) ? <div className={styles.message} role="status"><p>Past questions could not be loaded.</p><button type="button" onClick={() => { void overview.refetch(); void library.refetch(); }}>Try again</button></div> : null}
-    {!overview.isPending && !overview.isError && !library.isPending && !library.isError && hasContent ? <div className={styles.groups}>
-      {yearGroups.map(group => <section className={styles.paperSection} key={group.year} aria-labelledby={`year-${group.year}`}>
-        <h2 id={`year-${group.year}`}>{group.year}</h2><ul className={styles.list}>{group.rows.map(row => <PaperRow key={row.key} row={row} />)}</ul>
-      </section>)}
-      {undatedPast.length ? <PaperSection title="Past Questions" rows={undatedPast} offeringId={offeringId} /> : null}
-      {practiceSets.length ? <PaperSection title="Practice" rows={practiceSets.map(paper => ({ key: paper.id, title: paper.title, href: `/study/courses/${offeringId}/past-questions/${paper.id}` }))} offeringId={offeringId} /> : null}
-    </div> : null}
-    {!overview.isPending && !overview.isError && !library.isPending && !library.isError && !hasContent ? <div className={styles.empty}><FileQuestion size={27} aria-hidden="true" /><strong>No past questions published yet</strong><p>Question sets will appear here when they are available for this course.</p></div> : null}
-  </main>;
+  const pending = overview.isPending || library.isPending;
+  const failed = overview.isError || library.isError;
+  const total = coursePapers.length;
+
+  return <Screen narrow>
+    {overview.data ? <div className="course-head"><header className="course-band"><h2>{overview.data.course.title}</h2><p>{overview.data.course.code}{pending || failed ? "" : `, ${total} ${total === 1 ? "paper" : "papers"}`}</p></header></div> : null}
+    {pending ? <Group padded><p className="text-ink-muted" role="status">Loading past questions…</p></Group> : null}
+    {failed ? <Group padded><p role="status">Past questions could not be loaded.</p><Button variant="outline" onClick={() => { void overview.refetch(); void library.refetch(); }}>Try again</Button></Group> : null}
+    {!pending && !failed ? <>
+      {yearGroups.map((group) => <PaperGroup key={group.year} title={group.year} rows={group.rows} />)}
+      {undatedPast.length ? <PaperGroup title="Past questions" rows={undatedPast} /> : null}
+      {practiceSets.length ? <PaperGroup title="Practice" rows={practiceSets.map((paper) => ({ key: paper.id, title: paper.title, href: `/study/courses/${offeringId}/past-questions/${paper.id}`, count: paper.questionCount }))} /> : null}
+      {hasContent ? null : <EmptyState title="No past questions published yet" description="Question sets will appear here when they are available for this course." />}
+    </> : null}
+  </Screen>;
 }
 
-function PaperSection({ title, rows, offeringId }: { title: "Past Questions" | "Practice"; rows: PaperRow[]; offeringId: string }) {
-  return <section className={styles.paperSection} aria-labelledby={`group-${title.replaceAll(" ", "-")}`}><h2 id={`group-${title.replaceAll(" ", "-")}`}>{title}</h2><ul className={styles.list}>{rows.map(row => <PaperRow key={row.key} row={{ ...row, href: `/study/courses/${offeringId}/past-questions/${row.key}` }} />)}</ul></section>;
+function PaperGroup({ title, rows }: { title: string; rows: PaperRow[] }) {
+  return <Group title={title}><ul>{rows.map((row) => <li key={row.key}>
+    <Row href={row.href} lead={row.year ? <YearTile label={row.year} /> : <IconLead icon={FileText} tone="blue" />} title={row.title} sub={row.count ? `${row.count} ${row.count === 1 ? "question" : "questions"}` : undefined} trail={<RowValue strong>Start</RowValue>} />
+  </li>)}</ul></Group>;
 }
 
-function PaperRow({ row }: { row: PaperRow }) {
-  return <li><Link className={styles.card} href={row.href}>
-    <span className={styles.icon}><FileQuestion size={20} strokeWidth={1.6} aria-hidden="true" /></span>
-    <span className={styles.title}>{row.title}</span>
-    <ChevronRight className={styles.chevron} size={24} strokeWidth={1.7} aria-hidden="true" />
-  </Link></li>;
+function YearTile({ label }: { label: string }) {
+  const [first, second] = label.split("/");
+  return <span className="course-tile" data-tone="blue" aria-hidden><span>{first}</span>{second ? <span>{second}</span> : null}</span>;
 }

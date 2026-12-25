@@ -3,6 +3,11 @@ export const qk = {
   all: ["semms"] as const,
   puzzles: (userId: string) => ["semms", "puzzles", userId] as const,
   profile: () => ["semms", "profile"] as const,
+  mistakes: () => ["semms", "mistakes"] as const,
+  sharedQuizzes: () => ["semms", "shared-quizzes"] as const,
+  sharedQuiz: (id: string) => ["semms", "shared-quiz", id] as const,
+  /** Every course when no offering is given. */
+  assignments: (offeringId = "all") => ["semms", "assignments", offeringId] as const,
   home: () => ["semms", "home"] as const,
   catalog: () => ["semms", "catalog"] as const,
   onboarding: (u?: string | null, f?: string | null, p?: string | null) =>
@@ -17,6 +22,7 @@ export const qk = {
   lesson: (lessonId: string) => ["semms", "lesson", lessonId] as const,
   insights: () => ["semms", "insights"] as const,
   attempt: (attemptId: string) => ["semms", "attempt", attemptId] as const,
+  announcements: () => ["semms", "announcements"] as const,
   notifications: () => ["semms", "notifications"] as const,
   liveBattle: () => ["semms", "battle", "live"] as const,
   battle: (battleId: string) => ["semms", "battle", battleId] as const,

@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
     }
     // Source originals are staff review evidence. Students read the published
     // lessons in-app; never issue a storage URL from this student endpoint.
-    return reply("Read course materials inside Semms. Source downloads are not available.", 403);
+    return reply("Read course materials inside Senns. Source downloads are not available.", 403);
   } catch (error) {
     if (error instanceof Error && error.message === "INVALID_BEARER_TOKEN") return reply("Sign in to continue.", 401);
     return reply("Course material access is temporarily unavailable.", 503);

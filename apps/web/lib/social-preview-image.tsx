@@ -15,7 +15,7 @@ export async function socialPreviewImage(question?: { topic: string; prompt: str
         {/* ImageResponse renders an embedded official SVG without a network request. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={await logo} alt="" width={isQuestion ? 62 : 90} height={isQuestion ? 62 : 90} />
-        <span style={{ fontSize: isQuestion ? 38 : 58, fontWeight: 700, color: "#0866e8", letterSpacing: -2 }}>Semms</span>
+        <span style={{ fontSize: isQuestion ? 38 : 58, fontWeight: 700, color: "#0866e8", letterSpacing: -2 }}>Senns</span>
       </div>
       {isQuestion ? <div style={{ display: "flex", flexDirection: "column", marginTop: 30 }}>
         <div style={{ display: "flex", color: "#0866e8", fontSize: 23, marginBottom: 18 }}>{previewText(question!.topic, 64) || "Study challenge"}</div>

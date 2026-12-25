@@ -14,7 +14,8 @@ export function SplashGate({ children }: { children: ReactNode }) {
       if (document.documentElement.dataset.semmsLaunch === "cold") {
         const player = video.current;
         if (!player) return finishLaunch();
-        player.src = "/brand/splash-bounce-centered.mp4";
+        const dark = document.documentElement.dataset.theme === "dark";
+        player.src = dark ? "/brand/splash-bounce-centered-dark.mp4" : "/brand/splash-bounce-centered.mp4";
         void player.play().catch(finishLaunch);
       }
     }, 350);

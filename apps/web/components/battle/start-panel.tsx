@@ -1,18 +1,17 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Search } from "lucide-react";
+import { type ReactNode, useEffect, useState } from "react";
+import { Search, UserRound, Users } from "lucide-react";
 import type { FriendPerson, HomeSummary } from "@semms/api";
 import { useBattleSetup, useCreateDirectBattle, useFriends, useJoinQueue, useSearchFriends } from "@semms/api/react";
-import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Input, NativeSelect } from "@/components/ui/input";
-import { InlineError, LoadingState } from "@/components/ui/states";
+import { CourseTile, FooterBar, Group, IconLead, Row } from "@/components/ui/list";
+import { OnlineAvatar } from "@/components/ui/online-avatar";
+import { InlineError } from "@/components/ui/states";
 import { BattleActionError } from "./action-error";
 import { OpponentPickerOption, opponentBattleBusyLabel } from "./opponent-picker";
-import "./battle-lobby.css";
 
 type EnrolledCourse = HomeSummary["enrolled_courses"][number];
 
@@ -21,7 +20,7 @@ function challengeFriend(people: FriendPerson[] | undefined, friendId: string | 
   return people.find((person) => person.user_id === friendId && person.state === "accepted" && !person.battle_busy) ?? null;
 }
 
-export function BattleStartPanel({ initialOfferingId, initialFriendId }: { courses: EnrolledCourse[]; initialOfferingId: string | null; initialFriendId?: string | null }) {
+export function BattleStartPanel({ initialOfferingId, initialFriendId, rules }: { courses: EnrolledCourse[]; initialOfferingId: string | null; initialFriendId?: string | null; rules?: ReactNode }) {
   const router = useRouter();
   const friends = useFriends();
   const preset = challengeFriend(friends.data?.people, initialFriendId);
@@ -51,7 +50,7 @@ export function BattleStartPanel({ initialOfferingId, initialFriendId }: { cours
   const direct = useCreateDirectBattle();
   const queue = useJoinQueue();
   const courses = setup.data?.courses ?? [];
-  const fallback = courses.find(c => c.offering_id === initialOfferingId) ?? courses[0];
+  const fallback = courses.find(c => c.offering_id === initialOfferingId) ?? courses.find(c => c.available_questions >= 5) ?? courses[0];
   const selected = chosen === null ? fallback ? [fallback.offering_id] : [] : chosen.filter(id => courses.some(c => c.offering_id === id));
   const scope = selected.map(id => courses.find(c => c.offering_id === id)!);
   const count = mode === "random" ? 5 : questionCount;
@@ -76,229 +75,191 @@ export function BattleStartPanel({ initialOfferingId, initialFriendId }: { cours
   const candidates = normalizedInput.length >= 3
     ? normalizedInput === query ? search.data?.people ?? [] : []
     : normalizedInput.length === 0 ? friends.data?.people.filter(p => p.state === "accepted") ?? [] : [];
-  return (
-    <Card className="battle-setup-card shadow-none" aria-labelledby="battle-setup-heading">
-      <h2 id="battle-setup-heading" className="sr-only">New match</h2>
-      <CardContent className="battle-setup-fields p-0">
-        <div className="battle-setup-mode">
-          <fieldset disabled={busy} className="battle-mode-picker">
-            <legend className="mb-2 text-sm font-semibold">Match type</legend>
-            <div className="grid grid-cols-2 gap-2">
-              {([
-                { value: "random", label: "Quick match", description: "Random opponent" },
-                { value: "direct", label: "Challenge", description: "Pick opponent" },
-              ] as const).map(({ value, label, description }) => (
-                <label key={value} className="battle-mode-option">
-                  <input
-                    type="radio"
-                    name="battle-mode"
-                    value={value}
-                    checked={mode === value}
-                    onChange={() => {
-                      setMode(value);
-                      if (value === "random") setChosen(selected.slice(0, 1));
-                      clearError();
-                    }}
-                  />
-                  <span className="battle-mode-copy">
-                    <strong>{label}</strong>
-                    <span className="sr-only">{description}</span>
-                  </span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        </div>
-        <div className="battle-setup-subjects">
-          {setup.isPending ? <LoadingState label="Loading your subjects…" /> : null}
-          <InlineError error={setup.error} />
-          {setup.isSuccess && !courses.length ? (
-            <Alert title="No battle subjects yet">Your enrolled subjects will appear here when battle questions are published.</Alert>
-          ) : null}
-          <fieldset disabled={busy} className="battle-course-picker">
-            <legend className="mb-2 text-sm font-semibold">
-              {mode === "random" ? "Subject" : "Subjects"}{" "}
-              <span className="font-normal text-ink-muted">· {mode === "random" ? "Choose one" : `${selected.length}/3 selected`}</span>
-            </legend>
-            {courses.map((course) => (
-              <label key={course.offering_id} className="battle-course-option">
-                <input
-                  type={mode === "random" ? "radio" : "checkbox"}
-                  name="battle-subject"
-                  checked={selected.includes(course.offering_id)}
-                  disabled={mode === "direct" && !selected.includes(course.offering_id) && selected.length >= 3}
-                  onChange={() => toggle(course.offering_id)}
-                  className="size-4 accent-brand-primary"
-                />
-                <span className="battle-course-copy">
-                  <span className="battle-course-name"><strong>{course.code}</strong><span className="battle-course-title">{course.title}</span></span>
-                  <span className="battle-course-availability">{course.available_questions} questions</span>
-                </span>
-              </label>
-            ))}
-          </fieldset>
-        </div>
-        <div className={`battle-setup-opponent${mode === "direct" ? " battle-setup-opponent-direct" : ""}`}>
-          {mode === "direct" ? (
-            <div className="battle-opponent-search">
-              <h3 className="battle-opponent-heading">Opponent</h3>
-              {!opponent ? (
-                <>
-                  <form
-                    className="flex items-end gap-2"
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      setQuery(input.trim().replace(/^@/, ""));
-                      setOpponent(null);
-                      clearError();
-                    }}
-                  >
-                    <label className="min-w-0 flex-1 text-sm font-semibold">
-                      Opponent’s username
-                      <Input
-                        value={input}
-                        disabled={busy}
-                        onChange={(e) => {
-                          setInput(e.target.value);
-                          setOpponent(null);
-                          clearError();
-                        }}
-                        placeholder="Type a username…"
-                        aria-describedby="battle-search-hint"
-                        aria-controls="battle-opponent-results"
-                        autoComplete="off"
-                        minLength={3}
-                        maxLength={60}
-                        required
-                        type="search"
-                      />
-                    </label>
-                    <Button type="submit" variant="outline" disabled={busy} loading={search.isFetching}>
-                      <Search className="size-4" aria-hidden />
-                      <span className="sr-only">Search opponents</span>
-                    </Button>
-                  </form>
-                  <p id="battle-search-hint" className="text-xs text-ink-muted">3+ characters. Busy learners are marked.</p>
-                  <InlineError error={search.error ?? friends.error} />
-                  <div id="battle-opponent-results" className="battle-opponent-results max-h-52 overflow-y-auto" role="group" aria-label="Choose opponent" aria-busy={searching}>
-                    {searching ? <p role="status" className="text-xs text-ink-muted">Finding opponents…</p> : null}
-                    {normalizedInput.length === 0 && candidates.length ? <p className="text-xs font-semibold text-ink-muted">Your friends</p> : null}
-                    {normalizedInput.length >= 3 && candidates.length ? <p className="text-xs font-semibold text-ink-muted">Search results</p> : null}
-                    {normalizedInput.length === 0 && friends.isSuccess && !candidates.length ? (
-                      <p className="text-sm text-ink-muted">Find a learner by username to send a challenge.</p>
-                    ) : null}
-                    {candidates.map((person) => (
-                      <OpponentPickerOption
-                        key={person.user_id}
-                        person={person}
-                        selected={false}
-                        disabled={busy}
-                        onChoose={() => chooseOpponent(person)}
-                      />
-                    ))}
-                    {!searching && normalizedInput.length >= 3 && search.isSuccess && !candidates.length ? (
-                      <p role="status" className="text-sm text-ink-muted">No opponents found. Try another username.</p>
-                    ) : null}
-              </div>
-                </>
-              ) : null}
-              {opponent ? (
-                <div className="battle-selected-opponent" aria-live="polite">
-                  <p className="text-sm">
-                    Challenging <strong>@{opponent.username}</strong>
-                    {" · "}
-                    <span className={opponent.online ? "font-semibold text-success" : "text-ink-muted"}>
-                      {opponent.online ? "Online now" : "Offline"}
-                    </span>
-                  </p>
-                  <Button type="button" variant="ghost" className="battle-change-opponent" disabled={busy} onClick={() => {
-                    setOpponent(null);
-                    setInput("");
-                    setQuery("");
-                    clearError();
-                  }}>Change</Button>
-                  {opponentBusy ? (
-                    <p className="text-sm font-semibold text-warning" role="status">
-                      {opponentBattleBusyLabel(opponentBusy)}. Choose someone else to challenge.
-                    </p>
-                  ) : null}
-                  {shared.isPending ? <p className="text-xs text-ink-muted">Checking shared subjects…</p> : null}
-                  <InlineError error={shared.error} />
-                  {shared.isSuccess && !compatible ? (
-                    <p className="text-sm text-warning">This learner is not enrolled in all your selected subjects. Update your subjects or choose another opponent.</p>
-                  ) : null}
-                </div>
-              ) : null}
-              <label className="battle-question-count text-sm font-semibold">
-                Match length
-                <NativeSelect
-                  value={questionCount}
-                  disabled={busy}
-                  onChange={(e) => {
-                    setQuestionCount(Number(e.target.value));
-                    clearError();
-                  }}
-                >
-                  {[5, 10, 15, 20, 25, 30].map((n) => (
-                    <option key={n} value={n} disabled={!supportsCount(n)}>
-                      {n} questions{supportsCount(n) ? "" : " · not enough questions"}
-                    </option>
-                  ))}
-                </NativeSelect>
-              </label>
-            </div>
-          ) : null}
-        </div>
-        {setup.isSuccess && scope.length > 0 && !available ? (
-          <Alert title="More questions needed">Choose another subject or a smaller question set.</Alert>
-        ) : null}
-      </CardContent>
-      <div className="battle-setup-footer">
-        <div className="battle-setup-summary" aria-live="polite">
-          <span>{scope.length ? scope.map((course) => course.code).join(" + ") : "No subject selected"} {"\u00b7"} {count} questions</span>
-        </div>
-        {!busy && !ready ? (
-          <p id="battle-ready-hint" className="battle-ready-hint" role="status">
-            {setup.isPending
-              ? "Loading available subjects..."
-              : !scope.length
-                ? "Select a subject to continue."
-                : !available
-                  ? "Choose another subject or fewer questions."
-                  : mode === "direct" && opponentBusy
-                    ? `${opponentBattleBusyLabel(opponentBusy)}. Choose another opponent.`
-                    : mode === "direct" && !opponent
-                      ? "Choose an opponent to send your challenge."
-                      : shared.isPending
-                        ? "Checking shared subjects..."
-                        : shared.isError
-                          ? "Shared subjects could not be checked. Try again."
-                          : "Choose shared subjects or a different opponent."}
-          </p>
-        ) : null}
-        <Button
-          className="battle-create-button"
-          aria-describedby={!busy && !ready ? "battle-ready-hint" : undefined}
-          disabled={busy || !ready}
-          loading={busy}
-          onClick={() => {
-            if (mode === "random") {
-              queue.mutate(
-                { offeringId: selected[0]! },
-                { onSuccess: (ack) => router.push(ack.battle_id ? `/battles/${ack.battle_id}` : "/battles/queue") },
-              );
-            } else if (opponent) {
-              direct.mutate(
-                { offeringId: selected[0]!, offeringIds: selected, questionCount, friendId: opponent.user_id },
-                { onSuccess: (battle) => router.push(`/battles/${battle.battle_id}`) },
-              );
-            }
+  const hint = setup.isPending
+    ? "Loading available subjects..."
+    : !scope.length
+      ? "Select a course to continue."
+      : !available
+        ? "Choose another course or fewer questions."
+        : mode === "direct" && opponentBusy
+          ? `${opponentBattleBusyLabel(opponentBusy)}. Choose another opponent.`
+          : mode === "direct" && !opponent
+            ? "Choose an opponent to send your challenge."
+            : shared.isPending
+              ? "Checking shared courses..."
+              : shared.isError
+                ? "Shared courses could not be checked. Try again."
+                : "Choose courses you both take, or a different opponent.";
+  return <>
+    <Group title="Who do you want to play?">
+      <fieldset disabled={busy}>
+        <legend className="sr-only">Match type</legend>
+        {([
+          { value: "random", label: "Anyone online", description: "Five questions with a classmate who is ready", icon: Users, tone: "teal" },
+          { value: "direct", label: "Someone I choose", description: "Pick a friend or search a username", icon: UserRound, tone: "pink" },
+        ] as const).map(({ value, label, description, icon, tone }) => (
+          <label key={value} className="row check-row">
+            <IconLead icon={icon} tone={tone} />
+            <span className="row-copy"><span className="row-title">{label}</span><span className="row-sub">{description}</span></span>
+            <input
+              type="radio"
+              className="check-box"
+              name="battle-mode"
+              value={value}
+              checked={mode === value}
+              onChange={() => {
+                setMode(value);
+                if (value === "random") setChosen(selected.slice(0, 1));
+                clearError();
+              }}
+            />
+          </label>
+        ))}
+      </fieldset>
+    </Group>
+
+    {mode === "direct" ? <Group title="Opponent">
+      {!opponent ? <>
+        <form
+          className="group-body"
+          onSubmit={(e) => {
+            e.preventDefault();
+            setQuery(input.trim().replace(/^@/, ""));
+            setOpponent(null);
+            clearError();
           }}
         >
-          {mode === "random" ? "Find opponent" : "Send challenge"}
-        </Button>
-        <BattleActionError error={direct.error ?? queue.error} />
-      </div>
-    </Card>
-  );
+          <div className="flex gap-2">
+            <Input
+              value={input}
+              disabled={busy}
+              onChange={(e) => {
+                setInput(e.target.value);
+                setOpponent(null);
+                clearError();
+              }}
+              placeholder="Search a username"
+              aria-label="Opponent’s username"
+              aria-describedby="battle-search-hint"
+              aria-controls="battle-opponent-results"
+              autoComplete="off"
+              minLength={3}
+              maxLength={60}
+              required
+              type="search"
+            />
+            <Button type="submit" variant="outline" size="icon" aria-label="Search opponents" disabled={busy} loading={search.isFetching}>
+              <Search aria-hidden />
+            </Button>
+          </div>
+          <p id="battle-search-hint" className="sr-only">Type at least 3 letters.</p>
+          <InlineError error={search.error ?? friends.error} />
+        </form>
+        <div id="battle-opponent-results" className="max-h-80 overflow-y-auto" role="group" aria-label="Choose opponent" aria-busy={searching}>
+          {searching ? <p role="status" className="group-note">Finding opponents…</p> : null}
+          {normalizedInput.length === 0 && friends.isSuccess && !candidates.length ? (
+            <p className="group-note">Your friends show here. You can also search for any classmate by username.</p>
+          ) : null}
+          {candidates.map((person) => (
+            <OpponentPickerOption
+              key={person.user_id}
+              person={person}
+              selected={false}
+              disabled={busy}
+              onChoose={() => chooseOpponent(person)}
+            />
+          ))}
+          {!searching && normalizedInput.length >= 3 && search.isSuccess && !candidates.length ? (
+            <p role="status" className="group-note">No opponents found. Try another username.</p>
+          ) : null}
+        </div>
+      </> : <div aria-live="polite">
+        <Row
+          highlight
+          lead={<OnlineAvatar name={opponent.display_name} path={opponent.avatar_path} size={40} online={opponent.online} />}
+          title={opponent.display_name}
+          sub={opponent.online ? "Online now" : `@${opponent.username}`}
+          trail={<button type="button" className="text-action" disabled={busy} onClick={() => {
+            setOpponent(null);
+            setInput("");
+            setQuery("");
+            clearError();
+          }}>Change</button>}
+        />
+        {opponentBusy ? <p className="group-note pt-3" role="status">{opponentBattleBusyLabel(opponentBusy)}. Choose someone else to challenge.</p> : null}
+        <InlineError error={shared.error} />
+        {shared.isSuccess && !compatible ? (
+          <p className="group-note pt-3">They do not take all the courses you picked. Change your courses or choose someone else.</p>
+        ) : null}
+      </div>}
+    </Group> : null}
+
+    <Group title={mode === "random" ? "Course" : "Courses"} action={mode === "direct" ? <span className="row-value">{selected.length} of 3</span> : undefined}>
+      {setup.isPending ? <p role="status" className="group-note">Loading your courses…</p> : null}
+      <InlineError error={setup.error} />
+      {setup.isSuccess && !courses.length ? <p className="group-note">Your courses show here once battle questions are ready.</p> : null}
+      <fieldset disabled={busy}>
+        <legend className="sr-only">{mode === "random" ? "Choose one course" : "Choose up to 3 courses"}</legend>
+        {courses.map((course) => (
+          <label key={course.offering_id} className="row check-row">
+            <CourseTile code={course.code} />
+            <span className="row-copy"><span className="row-title">{course.title}</span><span className="row-sub">{course.available_questions} questions</span></span>
+            <input
+              type={mode === "random" ? "radio" : "checkbox"}
+              className="check-box"
+              name="battle-subject"
+              checked={selected.includes(course.offering_id)}
+              disabled={mode === "direct" && !selected.includes(course.offering_id) && selected.length >= 3}
+              onChange={() => toggle(course.offering_id)}
+            />
+          </label>
+        ))}
+      </fieldset>
+    </Group>
+
+    {mode === "direct" ? <Group padded>
+      <label className="grid gap-1.5 font-semibold">
+        Number of questions
+        <NativeSelect
+          value={questionCount}
+          disabled={busy}
+          onChange={(e) => {
+            setQuestionCount(Number(e.target.value));
+            clearError();
+          }}
+        >
+          {[5, 10, 15, 20, 25, 30].map((n) => (
+            <option key={n} value={n} disabled={!supportsCount(n)}>
+              {n} questions{supportsCount(n) ? "" : " (not enough yet)"}
+            </option>
+          ))}
+        </NativeSelect>
+      </label>
+    </Group> : null}
+    {rules}
+    <BattleActionError error={direct.error ?? queue.error} />
+    <FooterBar className="footer-stack">
+      {!busy && !ready ? <p id="battle-ready-hint" role="status">{hint}</p> : null}
+      <Button
+        aria-describedby={!busy && !ready ? "battle-ready-hint" : undefined}
+        disabled={busy || !ready}
+        loading={busy}
+        onClick={() => {
+          if (mode === "random") {
+            queue.mutate(
+              { offeringId: selected[0]! },
+              { onSuccess: (ack) => router.push(ack.battle_id ? `/battles/${ack.battle_id}` : "/battles/queue") },
+            );
+          } else if (opponent) {
+            direct.mutate(
+              { offeringId: selected[0]!, offeringIds: selected, questionCount, friendId: opponent.user_id },
+              { onSuccess: (battle) => router.push(`/battles/${battle.battle_id}`) },
+            );
+          }
+        }}
+      >
+        {mode === "random" ? "Find opponent" : "Send challenge"}
+      </Button>
+    </FooterBar>
+  </>;
 }

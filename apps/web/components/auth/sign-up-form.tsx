@@ -15,7 +15,7 @@ import { getBrowserSupabase } from "@/lib/supabase/browser";
 import { authErrorMessage } from "./auth-errors";
 import { UniversitySelect } from "./university-select";
 import { RegistrationStudyFields } from "./registration-study-fields";
-import { Headphones, ChevronLeft } from "lucide-react";
+import { AuthOr, AuthScreen } from "./auth-heading";
 import { GoogleSignIn } from "./google-sign-in";
 import { RegistrationLegal, useRegistrationLegal } from "./registration-legal";
 import { authHref, type AuthContext } from "./auth-navigation";
@@ -83,44 +83,35 @@ export function SignUpForm({ next, context }: { next?: string; context?: AuthCon
   });
 
 
-  return <>
-    <div className="mb-5 flex items-center justify-between gap-3">
-      <Link href={authHref("/sign-up", context)} aria-label="Back to account options" className="grid h-9 w-9 place-items-center rounded-full bg-surface-page"><ChevronLeft size={18} /></Link>
-      <h1 className="text-sm font-semibold">{step === "account" ? "Create Account" : "Study details"}</h1>
-      <Link href="/privacy#contact" className="fixed right-5 top-5 z-30 flex h-9 items-center gap-1.5 rounded-control border border-line bg-white px-2.5 text-xs sm:right-6 sm:top-6"><Headphones size={16} />Support</Link>
-    </div>
-    <div className="mb-6 h-1 overflow-hidden rounded-full bg-line" role="progressbar" aria-label="Registration progress" aria-valuemin={0} aria-valuemax={2} aria-valuenow={step === "account" ? 1 : 2}><div className={step === "account" ? "h-full w-1/2 bg-brand-primary" : "h-full w-full bg-brand-primary"} /></div>
-    <form noValidate className="auth-form !flex !flex-col min-h-[60svh] [&_input]:min-h-11 [&_label]:text-xs" onSubmit={(event) => {
+  return <AuthScreen top title={step === "account" ? "Create account" : "Your studies"} back={authHref("/sign-up", context)} onBack={step === "studies" && !isSubmitting ? () => { setError(null); setStep("account"); } : undefined}>
+    <p className="auth-step" role="progressbar" aria-label="Registration progress" aria-valuemin={0} aria-valuemax={2} aria-valuenow={step === "account" ? 1 : 2}>Step {step === "account" ? 1 : 2} of 2</p>
+    <form noValidate className="auth-form" onSubmit={(event) => {
       if (step === "account") { event.preventDefault(); void nextStep(); }
       else void createAccount(event);
     }}>
       {error ? <Alert tone="error" role="alert">{error}</Alert> : null}
       {step === "account" ? <>
-        <GoogleSignIn mode="sign-up" next={next} label="Sign up with Google" />
-        <div className="flex items-center gap-3 py-2 text-xs text-ink-muted"><span className="h-px flex-1 bg-line" />Or<span className="h-px flex-1 bg-line" /></div>
+        <GoogleSignIn mode="sign-up" next={next} label="Continue with Google" />
+        <AuthOr />
         <Field id="sign-up-email" label="Email" error={errors.email?.message}>
-          <Input type="email" autoComplete="email" inputMode="email" placeholder="Enter email address" {...form.register("email")} />
+          <Input type="email" autoComplete="email" inputMode="email" placeholder="you@example.com" {...form.register("email")} />
         </Field>
         <Field id="sign-up-password" label="Password" hint="At least 8 characters." error={errors.password?.message}>
-          <PasswordInput placeholder="Enter a password" autoComplete="new-password" {...form.register("password")} />
+          <PasswordInput autoComplete="new-password" {...form.register("password")} />
         </Field>
-        
-        <div className="mt-auto pt-5"><RegistrationLegal legal={legal} /></div>
-        <Button type="submit" block disabled={legal.loading}>Continue</Button>
+        <RegistrationLegal legal={legal} />
+        <Button type="submit" block disabled={legal.loading}>Next</Button>
       </> : <>
-        <div className="grid gap-3 [&_input]:min-h-9 [&_select]:min-h-9 [&_input]:text-sm [&_select]:text-sm [&_input]:placeholder:text-xs [&_label]:text-xs">
         <Controller control={form.control} name="universitySlug" render={({ field }) =>
           <UniversitySelect value={field.value} onChange={value => {
             field.onChange(value); form.setValue("faculty", ""); form.setValue("department", ""); form.setValue("catalogProfile", undefined);
           }} onBlur={field.onBlur} inputRef={field.ref} error={errors.universitySlug?.message} />
         } />
         <RegistrationStudyFields form={form} />
-        </div>
-        <p className="text-xs leading-relaxed text-ink-muted">Your acceptance of the <Link href="/terms" className="underline">Terms of Use</Link> applies to this registration. <Link href="/privacy" className="underline">Privacy Policy</Link>.</p>
+        <p className="text-ink-muted">By creating an account you accept the <Link href="/terms" className="text-brand-primary">Terms of Use</Link>. Read our <Link href="/privacy" className="text-brand-primary">Privacy Policy</Link>.</p>
         <Button type="submit" block loading={isSubmitting}>Create account</Button>
-        <Button type="button" variant="ghost" disabled={isSubmitting} onClick={() => { setError(null); setStep("account"); }}>Back</Button>
       </>}
-      <p className="text-center text-sm text-ink-muted">Already have an account? <Link href={authHref("/sign-in", context)} className="font-semibold text-brand-primary underline-offset-4 hover:underline">Sign in</Link></p>
     </form>
-  </>;
+    <p className="auth-foot">Already have an account? <Link href={authHref("/sign-in", context)}>Sign in</Link></p>
+  </AuthScreen>;
 }

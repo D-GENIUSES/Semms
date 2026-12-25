@@ -34,26 +34,32 @@ test("material rows open the lesson reader and expose completion, with no source
   const source = readFileSync(new URL("../app/(student)/study/courses/[offeringId]/materials/page.tsx", import.meta.url), "utf8");
   const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText;
   const icon = () => null;
+  const box = tag => ({ children, title }) => jsx.jsxs(tag, { children: [title, children] });
   const mocks = {
     "react/jsx-runtime": jsx, react: { use: value => value },
     "next/link": { __esModule: true, default: ({ children, ...props }) => jsx.jsx("a", { ...props, children }) },
-    "lucide-react": { ArrowLeft: icon, BookOpen: icon, Check: icon, ChevronRight: icon },
+    "lucide-react": { Check: props => jsx.jsx("svg", { "aria-label": props["aria-label"] }), FileText: icon },
+    "@/components/materials/material-upload-link": { MaterialUploadLink: icon },
+    "@/components/shell/screen-bar": { ScreenBar: box("h1") },
+    "@/components/ui/list": {
+      Group: box("section"), IconLead: icon, RowValue: box("span"), Screen: box("div"),
+      Row: ({ href, title, sub, trail }) => jsx.jsxs("a", { href, children: [title, sub, trail] }),
+    },
     "@semms/api/react": { useCourseOverview: () => ({ data: {
       offering_id: "course", course: { code: "COS 101" }, modules: [{ id: "topic", position: 1, title: "Computer systems", lessons: [
         { lesson_id: "lesson", position: 1, title: "Photo 2C — Computer components.pdf", state: "completed", estimated_minutes: 5 },
       ] }],
     } }) },
-    "@/components/ui/states": { ErrorState: icon, LoadingState: icon },
+    "@/components/ui/states": { EmptyState: icon, ErrorState: icon, LoadingState: icon },
     "@/lib/course-material-outline": { courseMaterialOutline },
-    "./materials.module.css": { __esModule: true, default: {} },
   };
   const exports = {};
   new Function("require", "exports", compiled)(id => { assert.ok(id in mocks, id); return mocks[id]; }, exports);
   const html = renderToStaticMarkup(jsx.jsx(exports.default, { params: { offeringId: "course" } }));
-  assert.match(html, /COS 101 Course Material/);
+  assert.match(html, /COS 101 material/);
   assert.match(html, /Computer systems/);
   assert.match(html, /href="\/study\/lessons\/lesson"/);
-  assert.match(html, /aria-valuenow="100"/);
+  assert.match(html, /aria-label="Completed"/);
   assert.match(html, /Computer components/);
   assert.doesNotMatch(html, /Photo 2C|\.pdf|download|api\/course-materials|signedUrl/i);
 });

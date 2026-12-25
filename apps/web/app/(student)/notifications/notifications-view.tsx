@@ -1,14 +1,14 @@
 "use client";
 
-import { ChevronRight } from "lucide-react";
+import { Bell } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import type { Notification } from "@semms/api";
 import { useClearNotifications, useMarkNotificationRead, useNotifications } from "@semms/api/react";
 import { formatDateTime, formatRelative } from "@semms/core";
-import { Button } from "@/components/ui/button";
 import { EmptyState, ErrorState, InlineError, LoadingState } from "@/components/ui/states";
-import { cn } from "@/lib/utils";
+import { Group, IconLead, Row, Screen } from "@/components/ui/list";
+import { ScreenActions } from "@/components/shell/screen-bar";
 import { InvitationsPanel } from "@/components/battle/invitations-panel";
 
 function internalTarget(target: string | null): string | null {
@@ -18,27 +18,15 @@ function internalTarget(target: string | null): string | null {
 function NotificationItem({ item, onOpen }: { item: Notification; onOpen: (item: Notification) => void }) {
   const unread = item.read_at === null;
   const target = internalTarget(item.safe_target);
-  const content = (
-    <>
-      <span className="inbox-copy">
-        <p>{item.body}</p>
-        <time dateTime={item.created_at} title={formatDateTime(item.created_at)}>{formatRelative(item.created_at)}</time>
-      </span>
-      <span className="inbox-aside">
-        {unread ? <span className="inbox-dot" role="img" aria-label="Unread" /> : null}
-        {target ? <ChevronRight className="size-4 text-ink-muted" aria-hidden /> : null}
-      </span>
-    </>
-  );
-  const className = cn("inbox-row", unread && "is-unread");
-
-  if (!target && !unread) return <div className={className}>{content}</div>;
-  return (
-    <button type="button" className={className} onClick={() => onOpen(item)}>
-      {content}
-      {!target ? <span className="sr-only">Mark as read</span> : null}
-    </button>
-  );
+  return <Row
+    onClick={target || unread ? () => onOpen(item) : undefined}
+    highlight={unread}
+    className="inbox-item"
+    lead={<IconLead icon={Bell} tone={unread ? "amber" : "grey"} />}
+    title={item.body}
+    sub={<time dateTime={item.created_at} title={formatDateTime(item.created_at)}>{formatRelative(item.created_at)}{!target && unread ? <span className="sr-only">. Mark as read</span> : null}</time>}
+    trail={unread ? <span className="unread-dot" role="img" aria-label="Unread" /> : target ? undefined : null}
+  />;
 }
 
 export function NotificationsView({ settings }: { settings?: ReactNode }) {
@@ -59,55 +47,23 @@ export function NotificationsView({ settings }: { settings?: ReactNode }) {
 
   const items = notifications.data ?? [];
   const unreadCount = items.filter((n) => n.read_at === null).length;
-  const summary = notifications.isPending
-    ? "Loading your inbox"
-    : notifications.isError
-      ? "Inbox unavailable"
-      : unreadCount > 0
-        ? `${unreadCount} unread`
-        : "You're up to date";
-
   const open = (item: Notification) => {
     if (item.read_at === null) markRead.mutate({ notificationId: item.id });
     const target = internalTarget(item.safe_target);
     if (target) router.push(target);
   };
 
-  return (
-    <>
-      <header className="inbox-head">
-        <div className="min-w-0">
-          <h1>Notifications</h1>
-          <p>{summary}</p>
-        </div>
-        {items.length > 0 ? (
-          <div className="inbox-toolbar">
-            {unreadCount > 0 ? <Button variant="outline" size="sm" loading={markRead.isPending && markRead.variables?.all === true} onClick={() => markRead.mutate({ all: true })}>Mark all read</Button> : null}
-            <Button variant="outline" size="sm" loading={clear.isPending} onClick={() => clear.mutate()}>Clear</Button>
-          </div>
-        ) : null}
-      </header>
-      {settings}
-      <InlineError error={markRead.error} />
-      <InlineError error={clear.error} />
-      <InvitationsPanel />
-      {notifications.isPending ? <LoadingState variant="notifications" label="Loading notifications…" /> : null}
-      {notifications.isError ? <ErrorState error={notifications.error} onRetry={() => void notifications.refetch()} /> : null}
-      {!notifications.isPending && !notifications.isError && items.length === 0 ? (
-        <EmptyState title="No notifications yet" description="Updates about your account and activity will appear here." />
-      ) : null}
-      {items.length > 0 ? (
-        <section aria-label="Notification inbox" className="inbox-block">
-          <h2 className="inbox-label">Inbox</h2>
-          <ul className="inbox-list">
-            {items.map((item) => (
-              <li key={item.id}>
-                <NotificationItem item={item} onOpen={open} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-    </>
-  );
+  return <Screen narrow>
+    {items.length > 0 ? <ScreenActions><button type="button" disabled={clear.isPending} onClick={() => clear.mutate()}>Clear</button></ScreenActions> : null}
+    <InlineError error={markRead.error} />
+    <InlineError error={clear.error} />
+    <InvitationsPanel />
+    {notifications.isPending ? <LoadingState variant="notifications" label="Loading notifications…" /> : null}
+    {notifications.isError ? <ErrorState error={notifications.error} onRetry={() => void notifications.refetch()} /> : null}
+    {notifications.isSuccess && items.length === 0 ? <Group><EmptyState title="You're up to date" description="Updates about your courses, battles and account show here." /></Group> : null}
+    {items.length > 0 ? <Group title={unreadCount > 0 ? `${unreadCount} new` : "Earlier"} action={unreadCount > 0 ? <button type="button" disabled={markRead.isPending} onClick={() => markRead.mutate({ all: true })}>Mark all read</button> : null}>
+      <ul>{items.map((item) => <li key={item.id}><NotificationItem item={item} onOpen={open} /></li>)}</ul>
+    </Group> : null}
+    {settings}
+  </Screen>;
 }

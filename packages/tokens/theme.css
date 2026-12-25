@@ -1,48 +1,70 @@
-/* Semms semantic tokens for Tailwind v4. Keep in sync with tokens.json. */
+/* Senns semantic tokens for Tailwind v4. Keep in sync with tokens.json. */
 @theme {
-  --color-brand-primary: #0066d6;
-  --color-brand-primary-hover: #0057b8;
-  --color-brand-bright: #168cff;
+  --color-brand-primary: #2567d1;
+  --color-brand-primary-hover: #1d53a7;
+  --color-brand-bright: #2567d1;
   --color-brand-cyan: #31b8ef;
 
-  --color-ink: #11243c;
-  --color-ink-muted: #50647b;
+  --color-ink: #17191c;
+  --color-ink-muted: #5c6166;
   --color-ink-inverse: #ffffff;
 
-  --color-surface-page: #ffffff;
+  --color-surface-page: #f1f2f4;
   --color-surface-card: #ffffff;
-  --color-surface-tint: #edf4ff;
-  --color-surface-canvas: #ffffff;
+  --color-surface-tint: #eaf1fa;
+  --color-surface-canvas: #f1f2f4;
 
-  --color-chrome-icon: #3d4f63;
-  --color-chrome-icon-muted: #6b7f94;
-  --color-nav-active-bg: #e8f2ff;
-  --color-streak-active: #e85d1a;
+  --color-chrome-icon: #17191c;
+  --color-chrome-icon-muted: #5c6166;
+  --color-nav-active-bg: #eaf1fa;
+  --color-streak-active: #cb5733;
 
-  --color-line: #e2e6ed;
-  --color-line-strong: #bbc5d2;
+  --color-line: #e4e6e9;
+  --color-line-strong: #afb4b9;
 
-  --color-success: #147d53;
-  --color-success-bg: #e7f5ee;
-  --color-danger: #b42318;
-  --color-danger-bg: #fdecea;
-  --color-warning: #8a5700;
-  --color-warning-bg: #fff4de;
+  --color-success: #2f774c;
+  --color-success-bg: #e8f3ec;
+  --color-danger: #b94335;
+  --color-danger-bg: #f9eceb;
+  --color-warning: #aa5b2c;
+  --color-warning-bg: #faf2e6;
 
-  --radius-card: 16px;
-  --radius-control: 12px;
+  --radius-card: 10px;
+  --radius-control: 8px;
   --radius-pill: 999px;
 
-  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-reddit-sans), "Reddit Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --shadow-card: 0 1px 2px rgba(17, 36, 60, 0.025);
-  --shadow-raised: 0 12px 40px rgba(17, 36, 60, 0.12), 0 2px 8px rgba(17, 36, 60, 0.04);
+  --shadow-card: 0 0 #0000;
+  --shadow-raised: 0 12px 40px rgba(23, 25, 28, 0.12), 0 2px 8px rgba(23, 25, 28, 0.04);
 
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
 
   --container-content: 1120px;
   --container-reading: 720px;
-  --spacing-sidebar: 240px;
+  --spacing-sidebar: 226px;
+
+  /* Flat pale colours: one per course, one per kind of thing. Text colours pass on their own background. */
+  --color-tone-amber: #fbf1e0;
+  --color-tone-amber-ink: #834f20;
+  --color-tone-teal: #e2f1f0;
+  --color-tone-teal-ink: #2c5c5f;
+  --color-tone-green: #e6f3eb;
+  --color-tone-green-ink: #26613f;
+  --color-tone-blue: #eaf1fa;
+  --color-tone-blue-ink: #1d53a7;
+  --color-tone-pink: #f8e9ee;
+  --color-tone-pink-ink: #923458;
+  --color-tone-grey: #eef0f3;
+  --color-tone-grey-ink: #3c4147;
+  --color-tone-red: #f9eceb;
+  --color-tone-red-ink: #98392d;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --radius-xl: 10px;
+  --radius-2xl: 10px;
+  --radius-3xl: 12px;
 }

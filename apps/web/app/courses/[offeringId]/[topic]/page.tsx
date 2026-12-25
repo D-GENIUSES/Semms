@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MathText } from "@/components/math/math-text";
-import { CourseCrumb, CourseFrame } from "@/components/public-course/course-frame";
+import { CourseFrame } from "@/components/public-course/course-frame";
 import { QuestionActions } from "@/components/question-actions";
 import { TopicChecks } from "@/components/public-course/topic-checks";
+import { Group, Row } from "@/components/ui/list";
 import { publicCatalog, publicTopic, topicChecks } from "@/lib/public-courses/catalog";
 import { SITE_URL } from "@/lib/seo";
 import { socialMetadata } from "@/lib/social-preview";
@@ -38,33 +38,27 @@ export default async function PublicTopicPage({ params }: { params: Promise<{ of
     catalogShareByQuestionKey([...pre, ...post], found.course.slug, found.topic.slug, origin),
   ]);
   return (
-    <CourseFrame>
-      <CourseCrumb course={found.course} topic={found.topic} />
-      <h1>{found.topic.title}</h1>
-      <p>{found.course.code}. Practice questions, not past papers.</p>
+    <CourseFrame title={found.course.code} back={`/courses/${found.course.slug}`}>
+      <Group>
+        <div className="course-intro"><h1>{found.topic.title}</h1><p>Practice questions, not past papers.</p></div>
+      </Group>
+      <Group title="Lessons">
+        {found.topic.lessons.map((lesson) => <Row key={lesson.slug} href={`/courses/${found.course.slug}/${found.topic.slug}/${lesson.slug}`} title={lesson.title} />)}
+      </Group>
       <TopicChecks courseSlug={found.course.slug} courseCode={found.course.code} topicKey={found.topic.slug} pre={pre} post={post} catalogShares={checkShares} lessonLinks={found.topic.lessons.map((lesson) => ({ title: lesson.title, href: `/courses/${found.course.slug}/${found.topic.slug}/${lesson.slug}` }))} />
-      <h2>Lessons</h2>
-      <ul>
-        {found.topic.lessons.map((lesson) => (
-          <li key={lesson.slug}><Link href={`/courses/${found.course.slug}/${found.topic.slug}/${lesson.slug}`}>{lesson.title}</Link></li>
+      <Group title="Practice questions">
+        {listed.map((question, index) => (
+          <div key={question.logical_question_key} className="row question-row">
+            <p className="row-copy"><MathText text={`${index + 1}. ${question.prompt}`} /></p>
+            <QuestionActions
+              source={{ kind: "catalog", course: found.course.slug, topic: found.topic.slug, key: question.logical_question_key }}
+              link={listedShares[question.logical_question_key]?.link}
+              report={{ targetType: "technical", reference: `${found.course.code} / ${found.topic.slug} / ${question.logical_question_key}` }}
+            />
+          </div>
         ))}
-      </ul>
-      <h2>Practice questions</h2>
-      <ol>
-        {listed.map((question) => (
-          <li key={question.logical_question_key}>
-            <div className="flex items-start justify-between gap-2">
-              <p className="min-w-0"><MathText text={question.prompt} /></p>
-              <QuestionActions
-                source={{ kind: "catalog", course: found.course.slug, topic: found.topic.slug, key: question.logical_question_key }}
-                link={listedShares[question.logical_question_key]?.link}
-                report={{ targetType: "technical", reference: `${found.course.code} / ${found.topic.slug} / ${question.logical_question_key}` }}
-              />
-            </div>
-          </li>
-        ))}
-      </ol>
-      <p><Link href="/study/gaps">Topic gap report</Link></p>
+      </Group>
+      <Group><Row href="/study/mistakes" title="My mistakes" sub="Topics and questions to go over again" /></Group>
     </CourseFrame>
   );
 }

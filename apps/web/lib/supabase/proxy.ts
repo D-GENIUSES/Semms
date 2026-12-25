@@ -18,6 +18,18 @@ function isPublic(pathname: string) {
     || PUBLIC_PATHS.some((p) => pathname === p || (p !== "/" && pathname.startsWith(`${p}/`)));
 }
 
+/**
+ * First part of every address that needs an account. A signed-out visitor to one of these goes to sign-in;
+ * any other address does not exist and gets the "page not found" screen. tests/private-sections.mjs keeps
+ * this list in step with the app folder.
+ */
+export const PRIVATE_SECTIONS = new Set([
+  "account", "admin", "api", "attempts", "battles", "challenges", "change-password", "classrooms",
+  "complete-registration", "course-quizzes", "courses", "design-preview", "feed", "leaderboard", "lecturer",
+  "notification-open", "notification-settings", "notifications", "onboarding", "people", "play", "profile",
+  "q", "social", "study", "timetable",
+]);
+
 /** Refreshes the Supabase session cookie and gates protected routes on authentication. */
 export async function updateSession(request: NextRequest) {
   if (request.nextUrl.pathname === "/api/app-version") return NextResponse.next({ request });
@@ -75,7 +87,7 @@ export async function updateSession(request: NextRequest) {
 
   const { pathname, search } = request.nextUrl;
 
-  if (!userId && !isPublic(pathname)) {
+  if (!userId && !isPublic(pathname) && PRIVATE_SECTIONS.has(pathname.split("/")[1] ?? "")) {
     const url = request.nextUrl.clone();
     url.pathname = "/sign-in";
     url.search = `?next=${encodeURIComponent(pathname + search)}`;

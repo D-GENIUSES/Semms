@@ -8,7 +8,7 @@ import { lecturerApplicationSchema, type LecturerApplicationInput } from "@semms
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
-import { AuthHeading } from "./auth-heading";
+import { AuthHeading, AuthScreen } from "./auth-heading";
 import { LecturerApplicationFields } from "./lecturer-application-fields";
 import { RegistrationLegal, useRegistrationLegal } from "./registration-legal";
 import { SignOutButton } from "./sign-out-button";
@@ -44,7 +44,7 @@ export function GoogleLecturerApplicationForm({ email, name }: { email: string; 
     }
   });
   return (
-    <>
+    <AuthScreen top title="Apply as a lecturer">
       <AuthHeading title="Your teaching details" description="An administrator will review your affiliation and requested courses." />
       <p className="mb-4 wrap-break-word text-sm text-ink-muted">Google account <span className="font-semibold text-ink">{email}</span></p>
       <FormProvider {...form}>
@@ -52,10 +52,10 @@ export function GoogleLecturerApplicationForm({ email, name }: { email: string; 
           {error ? <Alert tone="error" role="alert">{error}</Alert> : null}
           <LecturerApplicationFields />
           <RegistrationLegal legal={legal} />
-          <Button block type="submit" disabled={legal.loading} loading={form.formState.isSubmitting}>Submit lecturer application</Button>
+          <Button block type="submit" disabled={legal.loading} loading={form.formState.isSubmitting}>Submit application</Button>
         </form>
       </FormProvider>
-      <div className="mt-4"><SignOutButton /></div>
-    </>
+      <div className="auth-foot"><SignOutButton /></div>
+    </AuthScreen>
   );
 }

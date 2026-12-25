@@ -1,5 +1,6 @@
 "use client";
 
+import { Lightbulb } from "lucide-react";
 import { useState } from "react";
 import { getBrowserSupabase } from "@/lib/supabase/browser";
 import { Button } from "@/components/ui/button";
@@ -25,7 +26,7 @@ export function PracticeHints({ attemptId, questionVersionId }: { attemptId: str
       if (error) throw error;
       setTotal(data?.hint_count ?? 0);
       if (data?.hint) setHints(previous => [...previous, data.hint]);
-      else setMessage("No step-by-step hints have been approved for this question yet.");
+      else setMessage("There are no hints for this question yet.");
     } catch {
       setMessage("Could not load this hint. Please try again.");
     } finally {
@@ -34,17 +35,14 @@ export function PracticeHints({ attemptId, questionVersionId }: { attemptId: str
   }
 
   return (
-    <aside className="rounded-control border border-line bg-surface-page p-3" aria-label="Practice hints">
-      <p className="text-sm font-semibold">Need a nudge?</p>
-      <p className="mt-1 text-xs text-ink-muted">Hints reveal one step at a time. The complete solution appears only after you submit your practice attempt.</p>
-      {hints.length ? <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm">
+    <aside className="stage-hints" aria-label="Practice hints">
+      {hints.length ? <ol>
         {hints.map((hint, index) => <li key={index}><MathText text={hint} /></li>)}
       </ol> : null}
       {total === null || hints.length < total ? (
-        <Button size="sm" variant="outline" className="mt-3" loading={busy}
-          onClick={() => void nextHint()}>{hints.length ? "Show next hint" : "Show first hint"}</Button>
+        <Button size="sm" variant="outline" loading={busy} onClick={() => void nextHint()}><Lightbulb aria-hidden /> {hints.length ? "Next hint" : "Hint"}</Button>
       ) : null}
-      {message ? <p role="status" className="mt-2 text-sm text-ink-muted">{message}</p> : null}
+      {message ? <p role="status">{message}</p> : null}
     </aside>
   );
 }

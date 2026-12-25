@@ -1,13 +1,21 @@
-import { Bell, BookOpen, CircleHelp, FileText, GraduationCap, ShieldCheck, UserRound } from "lucide-react";
+import { Bell, BookOpen, FileText, GraduationCap, LifeBuoy, LockKeyhole, Moon, Settings, type LucideIcon } from "lucide-react";
+import type { Tone } from "@/components/ui/list";
 
-export const PROFILE_SETTINGS = [
-  { id: "account", label: "Profile details", description: "Your name, photo and account information", icon: UserRound },
-  { id: "academic", label: "Academic details", description: "University, department and level", icon: GraduationCap },
-  { id: "courses", label: "Additional courses", description: "Request courses outside your programme", icon: BookOpen },
-  { id: "notifications", label: "Notifications", description: "Choose the updates you receive", icon: Bell },
-  { id: "security", label: "Security & privacy", description: "Password, visibility and account controls", icon: ShieldCheck },
-  { id: "support", label: "Support", description: "Get help with your Semms account", icon: CircleHelp },
-  { id: "legal", label: "Terms & privacy policy", description: "How Semms works and protects your data", icon: FileText },
-] as const;
+type Entry = { id: string; label: string; icon: LucideIcon; tone: Tone };
 
+export const PROFILE_ACCOUNT = [
+  { id: "academic", label: "Academic details", icon: GraduationCap, tone: "teal" },
+  { id: "account", label: "Account and privacy", icon: Settings, tone: "grey" },
+  { id: "notifications", label: "Notifications", icon: Bell, tone: "amber" },
+  { id: "appearance", label: "Appearance", icon: Moon, tone: "grey" },
+  { id: "courses", label: "Request a course", icon: BookOpen, tone: "blue" },
+] as const satisfies readonly Entry[];
+
+export const PROFILE_MORE = [
+  { id: "security", label: "Password and security", icon: LockKeyhole, tone: "grey" },
+  { id: "support", label: "Get help", icon: LifeBuoy, tone: "blue" },
+  { id: "legal", label: "Terms and privacy", icon: FileText, tone: "grey" },
+] as const satisfies readonly Entry[];
+
+export const PROFILE_SETTINGS = [...PROFILE_ACCOUNT, ...PROFILE_MORE];
 export type ProfileSettingsSection = (typeof PROFILE_SETTINGS)[number]["id"];

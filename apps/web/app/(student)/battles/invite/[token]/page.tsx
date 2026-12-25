@@ -3,19 +3,20 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { isApiError } from "@semms/api";
-import { useAcceptBattle, useBattleInvitePreview } from "@semms/api/react";
+import { useAcceptBattle, useBattleInvitePreview, useProfile } from "@semms/api/react";
 import { slotBusyHref } from "@/components/battle/action-error";
 import { BattleRulesList } from "@/components/battle/rules-card";
+import { Versus } from "@/components/battle/versus";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { PageHeader } from "@/components/ui/misc";
+import { CenterStage, FooterBar, Screen } from "@/components/ui/list";
 import { InlineError } from "@/components/ui/states";
 
 export default function InvitePage() {
   const { token } = useParams<{ token: string }>();
   const router = useRouter();
   const accept = useAcceptBattle();
+  const profile = useProfile();
   const preview = useBattleInvitePreview(token);
 
   const onAccept = () => {
@@ -23,32 +24,25 @@ export default function InvitePage() {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-reading flex-col gap-6">
-      <PageHeader title="Battle invitation" />
-      <Card>
-        <CardHeader>
-          <CardTitle>A classmate invited you to a 1v1 battle</CardTitle>
-          <CardDescription>
-            Accept to join their battle in a course you share. You&apos;ll both confirm you&apos;re ready before the questions start.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-4">
-          {preview.data ? <p className="font-semibold">{preview.data.courses.join(" + ")} · {preview.data.round_count} questions · Reading time, then 5–15 seconds each</p> : null}
-          <InlineError error={preview.error} />
-          <BattleRulesList />
-          <p className="text-sm text-ink-muted">Invitations last 5 minutes. Play as many battles as you like. There&apos;s no daily limit.</p>
-          <InviteError error={accept.error} onRetry={accept.retryLast} />
-        </CardContent>
-        <CardFooter>
-          <Button onClick={onAccept} loading={accept.isPending} disabled={accept.isSuccess || !preview.data}>
-            Accept challenge
-          </Button>
-          <Button asChild variant="outline">
-            <Link href="/battles">Not now</Link>
-          </Button>
-        </CardFooter>
-      </Card>
-    </div>
+    <Screen narrow>
+      <CenterStage>
+        <Versus left={{ name: "Classmate" }} right={{ name: "You", path: profile.data?.avatar_path }} />
+        <h2>You are invited to a battle</h2>
+        <p>{preview.data ? preview.data.courses.join(", ") : "Loading the details…"}</p>
+        <dl className="stat-strip stat-box">
+          <div><dt>questions</dt><dd>{preview.data?.round_count ?? "…"}</dd></div>
+          <div><dt>to answer</dt><dd>5 to 15 s</dd></div>
+          <div><dt>invite lasts</dt><dd>5 min</dd></div>
+        </dl>
+        <InlineError error={preview.error} />
+        <InviteError error={accept.error} onRetry={accept.retryLast} />
+        <details className="why-box stage-form text-left"><summary>Battle rules</summary><BattleRulesList /></details>
+      </CenterStage>
+      <FooterBar>
+        <Button asChild variant="outline"><Link href="/battles">Not now</Link></Button>
+        <Button onClick={onAccept} loading={accept.isPending} disabled={accept.isSuccess || !preview.data}>Accept</Button>
+      </FooterBar>
+    </Screen>
   );
 }
 
@@ -121,7 +115,7 @@ function InviteError({ error, onRetry }: { error: unknown; onRetry: () => void }
       <Alert
         tone="error"
         role="alert"
-        title="We couldn't reach Semms"
+        title="We couldn't reach Senns"
         action={
           <Button size="sm" variant="secondary" onClick={onRetry}>
             Retry

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { generateGeminiJson } from "@semms/core/ingestion";
+import { aiLimitReply } from "@/lib/ai-limit";
 import { getRequestSupabase } from "@/lib/supabase/request";
 
 export const runtime = "nodejs";
@@ -25,6 +26,9 @@ export async function POST(request: Request) {
   const items = Array.isArray(courses?.items) ? courses.items as Array<{ id: string }> : [];
   if (!items.some(course => course.id === offeringId)) return NextResponse.json({ error: "You are not assigned to this course." }, { status: 403 });
 
+  const refused = await aiLimitReply(client, "scan");
+  if (refused) return refused;
+
   try {
     const result = await generateGeminiJson([
       { text: prompt },
@@ -41,7 +45,7 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     const message = error instanceof Error && error.message.includes("GEMINI_NOT_CONFIGURED")
-      ? "Exam scanning is not configured yet. Add the Gemini API key to the server environment."
+      ? "Exam scanning is not set up yet. You can enter the details yourself."
       : "Could not read this exam header. Try a clearer photo or enter the details manually.";
     return NextResponse.json({ error: message }, { status: 503 });
   }

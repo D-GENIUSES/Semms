@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { parseRpcError } from "@semms/api";
 import { generateQuizQuestionsFromSource } from "@semms/core/ingestion";
 import type { LecturerQuizList } from "@semms/core";
+import { aiLimitReply } from "@/lib/ai-limit";
 import { getRequestSupabase } from "@/lib/supabase/request";
 
 export const runtime = "nodejs";
@@ -60,6 +61,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Could not read Word document." }, { status: 400 });
     }
   }
+  const refused = await aiLimitReply(client, "quiz_import");
+  if (refused) return refused;
   try {
     const extracted = await generateQuizQuestionsFromSource({
       mimeType: mime === "application/pdf" ? mime : "text/plain",

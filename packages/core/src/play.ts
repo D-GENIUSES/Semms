@@ -1,5 +1,9 @@
-export type PuzzleGame = "arrows" | "pairs";
-export interface PuzzleLevel { id: string; game: PuzzleGame; ordinal: number; version: number; width: number; cells: number[]; height?: number; paths?: number[][] }
+import { boardComplete, isBoardGame, type BoardGame } from "./play-board";
+
+export type PuzzleGame = "arrows" | "pairs" | BoardGame;
+/** Word hunt: title and clues. Target: the number to make. Ayo: the computer player. */
+export interface PuzzleExtra { title?: string; clues?: string[]; target?: number; depth?: number; slip?: number }
+export interface PuzzleLevel { id: string; game: PuzzleGame; ordinal: number; version: number; width: number; cells: number[]; height?: number; paths?: number[][]; extra?: PuzzleExtra | null }
 export interface PuzzleRun { id: string; level_id: string; moves: number[]; completed: boolean; updated_at?: string }
 export interface PuzzleLibrary { levels: PuzzleLevel[]; runs: PuzzleRun[]; progress: { level_id: string; best_moves: number }[] }
 export interface PuzzleState { removed: number[]; matched: number[]; open: number | null; complete: boolean }
@@ -7,6 +11,7 @@ export interface PuzzleState { removed: number[]; matched: number[]; open: numbe
 /** Replay is the source of truth, including when restoring untrusted local storage. */
 export function replayPuzzle(level: PuzzleLevel, moves: number[]): PuzzleState {
   if (moves.length > 4096) throw new Error("Move limit reached. Start again.");
+  if (isBoardGame(level.game)) return { removed: [], matched: [], open: null, complete: boardComplete(level, moves) };
   const removed = new Set<number>();
   const matched = new Set<number>();
   let open: number | null = null;
@@ -69,6 +74,7 @@ export function replayPuzzle(level: PuzzleLevel, moves: number[]): PuzzleState {
 
 /** Matches the server award; paid once per game and level ordinal. */
 export function puzzleReward(level: PuzzleLevel): number {
+  if (isBoardGame(level.game)) return 5 + 5 * Math.min(3, Math.ceil(level.ordinal / 4));
   const units = level.game === "pairs" ? level.cells.length / 2 : level.cells.length;
   return 5 + Math.floor(units / 10) * 5;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, BookOpen } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { useEffect } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import type { CourseOverview } from "@semms/api";
@@ -38,12 +38,7 @@ export function AssessmentsRoute({
   }, [overview.data?.offering_id, offeringId, router, tabQuery]);
 
   return (
-    <div className="mx-auto w-full max-w-[720px] min-w-0">
-      {!overview.data || overview.data.offering_id !== offeringId ? (
-        <Link href={`/study/courses/${offeringId}`} className="mb-3 inline-flex min-h-11 items-center gap-1 text-[13px] text-brand-primary">
-          <ArrowLeft className="size-4" aria-hidden /> Course
-        </Link>
-      ) : null}
+    <>
       {overview.data && overview.data.offering_id === offeringId ? (
         <CourseAssessments
           key={`${offeringId}:${initialTab}`}
@@ -91,6 +86,6 @@ export function AssessmentsRoute({
       ) : (
         <LoadingState variant="assessment" label="Loading assessments…" />
       )}
-    </div>
+    </>
   );
 }

@@ -93,7 +93,7 @@ export function LecturerClassrooms({ courses }: { courses: LecturerOffering[] })
                 <p className="truncate text-xs text-ink-muted">{classroom.course.code} · {classroom.course.title} · {classroom.programmes.join(", ")}</p>
               </div>
               <span className="inline-flex shrink-0 items-center gap-1 text-xs text-ink-muted"><Users className="size-3.5" aria-hidden />{classroom.member_count}</span>
-              <span className="hidden rounded-full border border-line px-2 py-1 text-[11px] capitalize text-ink-muted sm:inline">{classroom.archived_at ? "Archived" : classroom.join_open ? "Open" : "Join closed"}</span>
+              <span className="hidden rounded-full border border-line px-2 py-1 text-xs capitalize text-ink-muted sm:inline">{classroom.archived_at ? "Archived" : classroom.join_open ? "Open" : "Join closed"}</span>
             </Link>
           </li>)}
         </ul>

@@ -211,7 +211,7 @@ export async function buildQuizResultsWorkbook(data: LecturerQuizExport): Promis
   const analysis = questionAnalysis(data);
   const exportedAt = new Date();
   const wb = new ExcelJS.Workbook();
-  wb.creator = "Semms";
+  wb.creator = "Senns";
   wb.created = exportedAt;
 
   const summary = wb.addWorksheet("Summary", { views: [{ state: "frozen", ySplit: 1 }] });

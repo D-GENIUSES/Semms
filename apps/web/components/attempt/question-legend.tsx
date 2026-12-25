@@ -6,10 +6,10 @@ export const QuestionLegend = forwardRef<HTMLHeadingElement, { position: number;
   function QuestionLegend({ position, total, prompt }, ref) {
     return (
       <>
-        <h2 ref={ref} tabIndex={-1} className="mb-2 text-sm font-semibold text-ink-muted">
+        <h2 ref={ref} tabIndex={-1} className="question-count">
           Question {position} of {total}
         </h2>
-        <span className="block whitespace-pre-line break-words text-lg font-semibold text-ink"><MathText text={prompt} /></span>
+        <span className="question-prompt"><MathText text={prompt} /></span>
       </>
     );
   },

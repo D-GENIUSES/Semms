@@ -32,6 +32,8 @@ export interface LecturerQuizQuestion {
   correct?: number;
   expected_answer?: string;
   explanation?: string;
+  /** Why each option is right or wrong, keyed by its position in `options`. */
+  option_explanations?: Record<string, string>;
 }
 
 export interface LecturerQuizDraft {

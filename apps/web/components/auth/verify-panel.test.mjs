@@ -15,7 +15,7 @@ function harness(verifyOtp) {
     react: hooks, "react/jsx-runtime": jsx, "next/link": { default: component },
     "@semms/core": { emailSchema: { safeParse: email => ({ success: true, data: email }) } },
     "@/components/ui/button": { Button: component }, "@/components/ui/field": { Field: component },
-    "@/components/ui/input": { Input: component }, "./auth-heading": { AuthHeading: component },
+    "@/components/ui/input": { Input: component }, "./auth-heading": { AuthHeading: component, AuthScreen: component }, "lucide-react": { Mail: component },
     "./auth-errors": { authErrorMessage: () => "Retry" }, "@/lib/utils": { safeNext: value => value || "/home" },
     "@/lib/supabase/browser": { getBrowserSupabase: () => ({ auth: { verifyOtp } }) },
   };

@@ -1,6 +1,7 @@
 "use client";
 
 import { Component, type ReactNode } from "react";
+import { reportError } from "@/lib/report-error";
 
 type Props = { children: ReactNode };
 
@@ -13,6 +14,7 @@ export class QuizAttentionBoundary extends Component<Props, { failed: boolean }>
 
   componentDidCatch(error: Error) {
     console.error("[LecturerQuizAttention]", error);
+    reportError(error);
   }
 
   render() {

@@ -65,12 +65,12 @@ export function TopicChecks({
   if (!pre.length || !post.length) return null;
   if (phase === "read") {
     return (
-      <section className="practice-card" aria-labelledby="topic-read-title">
+      <section className="group-box topic-check" aria-labelledby="topic-read-title">
         <h2 id="topic-read-title">Read the lesson before your post-test</h2>
         <p className="mt-2">Your starting check is complete. Open the relevant lessons, study the worked examples, then return here to check your improvement.</p>
         {saved ? <p role="status" className="mt-2 text-sm text-ink-muted">{saved}</p> : null}
         <ul className="mt-3 list-disc pl-5">
-          {lessonLinks.map((lesson) => <li key={lesson.href}><Link href={lesson.href} target="_blank" rel="noopener noreferrer">{lesson.title} (opens a new tab)</Link></li>)}
+          {lessonLinks.map((lesson) => <li key={lesson.href}><Link className="text-brand-primary" href={lesson.href} target="_blank" rel="noopener noreferrer">{lesson.title} (opens a new tab)</Link></li>)}
         </ul>
         <Button className="mt-4" onClick={() => setPhase("post")}>I have studied the lessons. Start post-test</Button>
       </section>
@@ -80,18 +80,18 @@ export function TopicChecks({
     const preScore = score(preResult);
     const postScore = score(postResult);
     return (
-      <section className="practice-card" aria-labelledby="gap-report-title">
+      <section className="group-box topic-check" aria-labelledby="gap-report-title">
         <h2 id="gap-report-title">Your topic gap</h2>
         <p>Pre-test {preScore} of {pre.length}. Post-test {postScore} of {post.length}. Change {postScore - preScore}.</p>
         <p>{saved}</p>
-        <p><Link href="/study/gaps">Open your saved gap report</Link></p>
+        <p><Link href="/study/mistakes">See your topics to go over again</Link></p>
         {[...pre, ...post].map((q, index) => <details key={`${index}:${q.logical_question_key}`} className="mt-4"><summary><MathText text={q.prompt} /></summary><PracticeCorrection correction={q} options={q.options?.map(o => ({ id: o.label, body: o.body }))} correctOptionId={q.correct_option} selectedOptionId={answers[q.logical_question_key]} showUnanswered /></details>)}
       </section>
     );
   }
   const ready = questions.every((question) => answers[question.logical_question_key]);
   return (
-    <section className="practice-card" aria-labelledby="topic-check-title">
+    <section className="group-box topic-check" aria-labelledby="topic-check-title">
       <h2 id="topic-check-title">{phase === "pre" ? "Pre-test" : "Post-test"}</h2>
       <p>{phase === "pre" ? "Answer before you read the lessons." : "Answer again after the lessons. This is practice, not a past paper."}</p>
       {questions.map((question, index) => (
@@ -104,17 +104,18 @@ export function TopicChecks({
             />
           </div>
           <fieldset>
-            <legend>{index + 1}. <MathText text={question.prompt} /></legend>
+            <legend className="font-semibold">{index + 1}. <MathText text={question.prompt} /></legend>
             {question.options ? question.options.map((option) => (
-              <label key={option.label} className="mt-2 flex min-h-11 items-start gap-2">
+              <label key={option.label} className="answer mt-2" data-state={answers[question.logical_question_key] === option.label ? "picked" : undefined}>
                 <input
                   type="radio"
+                  className="sr-only"
                   name={question.logical_question_key}
                   value={option.label}
                   checked={answers[question.logical_question_key] === option.label}
                   onChange={() => setAnswers((current) => ({ ...current, [question.logical_question_key]: option.label }))}
                 />
-                <span>{option.label}. <MathText text={option.body} /></span>
+                <span aria-hidden className="answer-letter">{option.label}</span><span className="answer-text"><span className="sr-only">{option.label}. </span><MathText text={option.body} /></span>
               </label>
             )) : (
               <input

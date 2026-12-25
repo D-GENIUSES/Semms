@@ -22,5 +22,5 @@ export function practiceContent() {
     for(const lesson of topic.lessons) for(const [i,q] of lesson.blocks.entries()) if(q.type==='checkpoint')
       add(catalogPath,`${course.slug}:${topic.slug}:${lesson.slug}:${i}`,q,q.options.map((body,i)=>({id:String(i),body})),String(q.correct_index),q.explanation,JSON.stringify(lesson.blocks.filter(b=>b.type!=='checkpoint')));
   }
-  return {files,entries,save(){for(const [path,doc] of files) writeFileSync(path,JSON.stringify(doc,null,2)+'\n');}};
+  return {files,entries,save(...skip){for(const [path,doc] of files) if(!skip.includes(path)) writeFileSync(path,JSON.stringify(doc,null,2)+'\n');}};
 }

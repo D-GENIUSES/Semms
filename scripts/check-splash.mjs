@@ -11,11 +11,13 @@ assert(read("lib/launch-session.mjs").includes("scholau.launch.session"), "Launc
 assert(read("app/layout.tsx").includes("__html: LAUNCH_BOOTSTRAP"), "Launch must be decided before first paint, not after hydration.");
 assert(read("components/shell/splash.module.css").includes('html[data-semms-launch="cold"]'), "Warm navigations must never paint the splash.");
 assert(gate.includes('/brand/splash-bounce-centered.mp4'), "The centered animation must follow the intro.");
-assert(fs.existsSync(path.join(web, "public/brand/splash-bounce-centered.mp4")));
+for (const name of ["splash-bounce-centered.mp4", "splash-bounce-centered-dark.mp4"]) {
+ assert(gate.includes("/brand/" + name) && fs.existsSync(path.join(web, "public/brand", name)), "Missing opening animation: " + name);
+}
 const manifest = read("app/manifest.ts");
 assert(manifest.includes('start_url: "/home"') && manifest.includes('scope: "/"'), "Preserve the installed app identity.");
 assert.equal((manifest.match(/app-white-on-blue-v1/g) || []).length, 4, "Manifest must reference only the blue launch assets.");
-assert(manifest.includes('background_color: "#0866E8"') && manifest.includes('theme_color: "#FFFFFF"'));
+assert(manifest.includes('background_color: "#FFFFFF"') && manifest.includes('theme_color: "#FFFFFF"'));
 assert.equal((read("app/layout.tsx").match(/<SplashGate>/g) || []).length, 1, "Exactly one app splash gate.");
 for (const [oldName, newName] of [["pwa-icon-192.png","app-white-on-blue-v1-192.png"],["pwa-icon-512.png","app-white-on-blue-v1-512.png"],["pwa-maskable-512.png","app-white-on-blue-v1-maskable-512.png"]]) {
  assert.deepEqual(fs.readFileSync(path.join(web,"public/icons",oldName)),fs.readFileSync(path.join(web,"public/icons",newName)), "Old installation URLs must serve the blue artwork: " + oldName);

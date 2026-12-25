@@ -13,7 +13,9 @@ export const studentNav = [
 ] as const;
 
 export function isActive(pathname: string, href: string) {
+  if (href === "/home" && pathname === "/feed") return true;
   if (href === "/study" && /^\/(classrooms|courses|course-quizzes)(\/|$)/.test(pathname)) return true;
-  if (href === "/battles" && (pathname.startsWith("/play/") || pathname === "/social")) return true;
+  if (href === "/battles" && (pathname.startsWith("/play/") || pathname.startsWith("/leaderboard"))) return true;
+  if (href === "/profile" && /^\/(social|people)(\/|$)/.test(pathname)) return true;
   return pathname === href || pathname.startsWith(`${href}/`);
 }

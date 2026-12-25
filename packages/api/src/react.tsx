@@ -340,6 +340,16 @@ export function useCheckReviewAnswer() {
   return useKeyedMutation(api.checkReviewAnswer);
 }
 
+export function useMyMistakes() {
+  const api = useSemmsApi();
+  return useQuery({ queryKey: qk.mistakes(), queryFn: api.getMyMistakes, retry: shouldRetry });
+}
+
+export function useCheckMyMistake() {
+  const api = useSemmsApi();
+  return useKeyedMutation(api.checkMyMistake);
+}
+
 export function useSubmitAttempt() {
   const api = useSemmsApi();
   const qc = useQueryClient();
@@ -365,11 +375,24 @@ export function useNotifications(enabled = true) {
   return useQuery({ queryKey: qk.notifications(), queryFn: () => api.listNotifications(), enabled, retry: shouldRetry });
 }
 
+export function useMyAnnouncements() {
+  const api = useSemmsApi();
+  return useQuery({ queryKey: qk.announcements(), queryFn: api.getMyAnnouncements, retry: shouldRetry });
+}
+
+export function useMarkAnnouncementRead() {
+  const api = useSemmsApi();
+  const qc = useQueryClient();
+  return usePlainMutation(api.markAnnouncementRead, {
+    onSuccess: () => void invalidate(qc, qk.announcements(), qk.notifications(), qk.home()),
+  });
+}
+
 export function useMarkNotificationRead() {
   const api = useSemmsApi();
   const qc = useQueryClient();
   return usePlainMutation(api.markNotificationRead, {
-    onSuccess: () => void invalidate(qc, qk.notifications(), qk.home()),
+    onSuccess: () => void invalidate(qc, qk.notifications(), qk.announcements(), qk.home()),
   });
 }
 

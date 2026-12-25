@@ -1,15 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { isApiError, qk } from "@semms/api";
 import { useLeaderboard } from "@semms/api/react";
-import { formatDateTime } from "@semms/core";
-import { LeaderboardChrome } from "@/components/leaderboard/leaderboard-chrome";
+import { formatDateTime, formatNumber } from "@semms/core";
 import { LeaderboardList } from "@/components/leaderboard/leaderboard-list";
 import { LeagueJourney } from "@/components/leaderboard/league-journey";
-import { MyPositionCard } from "@/components/leaderboard/my-position-card";
 import { Button } from "@/components/ui/button";
+import { Group, Screen } from "@/components/ui/list";
 import { EmptyState, ErrorState, InlineError, LoadingState } from "@/components/ui/states";
 
 export default function LeaderboardPage() {
@@ -25,16 +25,22 @@ export default function LeaderboardPage() {
       void qc.resetQueries({ queryKey: qk.leaderboard() });
     }
   }, [board.isFetchNextPageError, board.error, qc]);
-  return <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 leaderboard-reference-page">
-    <LeaderboardChrome/>
-    {board.isPending ? <LoadingState variant="leaderboard" label="Finding your league…"/> : !first ? <ErrorState error={board.error} onRetry={() => void board.refetch()}/> : <>
-      <LeagueJourney board={first}/>
-      <section aria-label={`${league?.name ?? "Your league"} leaderboard`} className="flex flex-col gap-4">
-        <MyPositionCard me={first.me} scopeLabel={league?.name ?? "league"} variant="compact"/>
-        {rows.length ? <LeaderboardList appearance="league" rows={rows} label={`${league?.name} league leaderboard`} updatedAt={`Updated ${formatDateTime(first.as_of)}`}/> : <EmptyState title="Your league starts here" description="Keep learning and earning XP. Visible students in this league will appear here."/>}
-        {board.isFetchNextPageError ? <InlineError error={board.error}/> : null}
-        {board.hasNextPage ? <Button variant="outline" className="self-center" loading={board.isFetchingNextPage} onClick={() => void board.fetchNextPage()}>Load more</Button> : null}
-      </section>
-    </>}
-  </div>;
+  if (board.isPending) return <Screen narrow><LoadingState variant="leaderboard" label="Finding your league…" /></Screen>;
+  if (!first) return <Screen narrow><ErrorState error={board.error} onRetry={() => void board.refetch()} /></Screen>;
+  return <Screen narrow>
+    <LeagueJourney board={first} />
+    <Group title={`${league?.name ?? "Your"} league`} action={first.me ? <span className="row-value">You are {ordinal(first.me.rank)}</span> : undefined}>
+      {first.me ? null : <p className="group-note">You are hidden from this leaderboard. You can change that in your <Link href="/profile" className="text-action">profile</Link>.</p>}
+      {rows.length ? <LeaderboardList rows={rows} label={`${league?.name} league leaderboard`} /> : <EmptyState title="Your league starts here" description="Keep learning and earning XP. Students in this league will show here." />}
+    </Group>
+    {board.isFetchNextPageError ? <InlineError error={board.error} /> : null}
+    {board.hasNextPage ? <Button variant="outline" className="self-center" loading={board.isFetchingNextPage} onClick={() => void board.fetchNextPage()}>Load more</Button> : null}
+    <p className="screen-foot">Updated {formatDateTime(first.as_of)}</p>
+  </Screen>;
+}
+
+function ordinal(value: number) {
+  const tail = value % 100;
+  const suffix = tail > 10 && tail < 14 ? "th" : { 1: "st", 2: "nd", 3: "rd" }[value % 10] ?? "th";
+  return `${formatNumber(value)}${suffix}`;
 }

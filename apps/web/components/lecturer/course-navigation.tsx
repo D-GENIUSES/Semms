@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
 
 const coursePages = [
   { page: "content", label: "Content" },
@@ -18,18 +17,14 @@ export function CourseNavigation({ offeringId }: { offeringId: string }) {
   const section = pathname.slice(base.length).split("/")[1];
 
   return (
-    <nav aria-label="Course sections" className="lecturer-course-tabs">
+    <nav aria-label="Course sections" className="section-tabs">
       {coursePages.map(({ page, label }) => {
         const active = section === page;
         return (
           <Link
             key={page}
             href={`${base}/${page}`}
-            aria-current={active ? "location" : undefined}
-            className={cn(
-              "inline-flex min-h-9 items-center border-b-2 px-0.5 text-sm font-semibold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-primary",
-              active ? "border-brand-primary text-brand-primary" : "border-transparent text-ink-muted hover:text-ink",
-            )}
+            aria-current={active ? "page" : undefined}
           >
             {label}
           </Link>

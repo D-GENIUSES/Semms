@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { parseRpcError } from "@semms/api";
 import { generateQuizQuestionsFromTopics } from "@semms/core/ingestion";
 import type { LecturerQuizList } from "@semms/core";
+import { aiLimitReply } from "@/lib/ai-limit";
 import { getRequestSupabase } from "@/lib/supabase/request";
 
 export const runtime = "nodejs";
@@ -156,6 +157,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "No usable published lesson content or processed uploaded material was found for this selection." }, { status: 400 });
   }
 
+  const refused = await aiLimitReply(client, "quiz_generate");
+  if (refused) return refused;
+
   try {
     const extracted = await generateQuizQuestionsFromTopics({
       courseCode,
@@ -165,8 +169,15 @@ export async function POST(request: Request) {
     });
     return NextResponse.json({ questions: extracted.questions });
   } catch (e) {
-    const message = e instanceof Error ? e.message : "Generation failed";
-    const status = message.includes("GEMINI_NOT_CONFIGURED") ? 503 : 502;
-    return NextResponse.json({ error: message }, { status });
+    const message = e instanceof Error ? e.message : "";
+    if (message.includes("GEMINI_NOT_CONFIGURED")) {
+      return NextResponse.json({ error: "Writing questions with AI is not set up yet. You can still add your own questions." }, { status: 503 });
+    }
+    // Messages from the AI service are for us, not for the lecturer.
+    if (!message || /gemini|fetch|http|json/i.test(message)) {
+      console.error("lecturer-quiz-generate", message);
+      return NextResponse.json({ error: "The questions could not be written. Try again, or choose fewer topics." }, { status: 502 });
+    }
+    return NextResponse.json({ error: message }, { status: 502 });
   }
 }

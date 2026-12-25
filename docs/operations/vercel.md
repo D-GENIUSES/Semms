@@ -1,7 +1,7 @@
 # Vercel deployment from GitHub
 
-SEMMS is deployed using Vercel's native GitHub integration. Import
-`D-GENIUSES/Semms`, select the existing account, and use these project settings:
+Senns is deployed using Vercel's native GitHub integration. Import
+`JDH-Studio/senns`, select the existing account, and use these project settings:
 
 - Root Directory: `apps/web`; include source files outside the root directory.
 - Framework: Next.js; Node.js: 24.x.

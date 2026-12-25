@@ -1,8 +1,8 @@
 "use client";
 
+import { AnswerReview } from "@/components/attempt/answer-review";
 import { MathText } from "@/components/math/math-text";
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
-import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { qk } from "@semms/api";
 import { useRouter } from "next/navigation";
@@ -12,7 +12,9 @@ import {
   scheduleStepIssue,
   type QuizEditorStep,
 } from "@semms/core";
-import type { LecturerQuizDetail, LecturerQuizDraft, LecturerQuizQuestion, QuizAudienceOption } from "@semms/core";
+import type { LecturerQuizAttempt, LecturerQuizDetail, LecturerQuizDraft, LecturerQuizQuestion, QuizAudienceOption } from "@semms/core";
+import { Group } from "@/components/ui/list";
+import { ScreenBar } from "@/components/shell/screen-bar";
 import { Button } from "@/components/ui/button";
 import { Input, NativeSelect, Textarea } from "@/components/ui/input";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogTitle } from "@/components/ui/dialog";
@@ -47,7 +49,7 @@ const emptyQuestion = (type: NonNullable<LecturerQuizQuestion["type"]> = "mcq"):
 const EMPTY_AUDIENCE_IDS: string[] = [];
 const steps: QuizEditorStep[] = ["Schedule", "Questions", "Review"];
 
-const fieldLabel = "mb-1 block text-xs font-medium text-ink-muted";
+const fieldLabel = "mb-1.5 block font-semibold";
 
 export function QuizEditor({ offering, initial, classroomId }: { offering: string; initial?: LecturerQuizDetail; classroomId?: string | null }) {
   const router = useRouter();
@@ -219,7 +221,8 @@ export function QuizEditor({ offering, initial, classroomId }: { offering: strin
         setDirty(false);
         clearLocalQuizBackup(offering, quizId);
         if (!initial && typeof window !== "undefined" && window.location.pathname.endsWith("/quizzes/new")) {
-          router.replace(`/lecturer/courses/${offering}/quizzes/${quizId}`);
+          // Changes the address without reloading the editor, so the lecturer stays on the step they are on.
+          window.history.replaceState(null, "", `/lecturer/courses/${offering}/quizzes/${quizId}`);
         }
       }
       if (publish && savedRevision !== null) {
@@ -293,18 +296,14 @@ export function QuizEditor({ offering, initial, classroomId }: { offering: strin
     await persistDraft({ publish });
   }
 
-  async function leaveToQuizList(e: MouseEvent<HTMLAnchorElement>) {
-    if (!dirty) return;
-    if (!scheduleIssue) {
-      e.preventDefault();
-      const ok = await persistDraft({ silent: true });
-      if (ok) {
-        setDirty(false);
-        router.push(classroomId ? `/lecturer/classrooms/${classroomId}` : `/lecturer/courses/${offering}/quizzes`);
-        return;
-      }
+  async function leaveToQuizList() {
+    const list = classroomId ? `/lecturer/classrooms/${classroomId}` : `/lecturer/courses/${offering}/quizzes`;
+    if (dirty) {
+      const saved = !scheduleIssue && await persistDraft({ silent: true });
+      if (!saved && !window.confirm("Leave without saving your changes?")) return;
+      setDirty(false);
     }
-    if (!window.confirm("Leave without saving your changes?")) e.preventDefault();
+    router.push(list);
   }
 
   async function recover() {
@@ -380,16 +379,10 @@ export function QuizEditor({ offering, initial, classroomId }: { offering: strin
   const feedbackLabel = draft.feedback_mode === "immediate" ? "Score only (hide answer review)" : "Full answer review after submit";
 
   return (
-    <form className="min-w-0 space-y-3" onSubmit={e => { e.preventDefault(); void save(false); }}>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <Link
-          className="inline-flex min-h-8 items-center text-sm font-medium text-brand-primary underline-offset-2 hover:underline"
-        href={classroomId ? `/lecturer/classrooms/${classroomId}` : `/lecturer/courses/${offering}/quizzes`}
-          onClick={e => { void leaveToQuizList(e); }}
-        >
-          Back to quizzes
-        </Link>
-        <div className="flex flex-col items-end gap-0.5 text-xs text-ink-muted">
+    <form className="editor-form min-w-0 space-y-4" onSubmit={e => { e.preventDefault(); void save(false); }}>
+      <ScreenBar title={initial ? "Edit quiz" : "Create quiz"} back={() => { void leaveToQuizList(); }} />
+      <div className="flex flex-wrap justify-end">
+        <div className="flex flex-col items-end gap-0.5 text-ink-muted">
           {message ? <p role="status">{message}</p> : null}
           {autosaveStatus === "saving" ? <p role="status">Saving draft…</p> : null}
           {autosaveStatus === "saved" ? <p role="status">Draft saved automatically.</p> : null}
@@ -403,9 +396,7 @@ export function QuizEditor({ offering, initial, classroomId }: { offering: strin
         </div>
       </div>
 
-      <h1 className="text-base font-semibold tracking-tight text-ink">{initial ? "Edit quiz" : "Create quiz"}</h1>
-
-      <nav aria-label="Quiz editor steps" className="flex gap-0 border-b border-line">
+      <nav aria-label="Quiz editor steps" className="section-tabs quiz-steps">
         {steps.map((s, i) => {
           const locked = (s === "Questions" && !canOpenQuestions) || (s === "Review" && !canOpenReview);
           const active = step === s;
@@ -415,11 +406,7 @@ export function QuizEditor({ offering, initial, classroomId }: { offering: strin
               type="button"
               disabled={locked}
               onClick={() => goTo(s)}
-              className={cn(
-                "-mb-px border-b-2 px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary",
-                active ? "border-brand-primary text-ink" : "border-transparent text-ink-muted hover:text-ink",
-                locked && "cursor-not-allowed opacity-40 hover:text-ink-muted",
-              )}
+              aria-current={active ? "page" : undefined}
             >
               {i + 1}. {s}
             </button>
@@ -435,7 +422,7 @@ export function QuizEditor({ offering, initial, classroomId }: { offering: strin
 
       <fieldset disabled={busy || importBusy || generateBusy} className="min-w-0 space-y-3">
         {step === "Schedule" ? (
-          <div className="space-y-3">
+          <div className="group-box space-y-5 p-5">
             <label className="block">
               <span className={fieldLabel}>Title</span>
               <Input required maxLength={160} value={draft.title} onChange={e => change({ title: e.target.value })} className="min-h-10" />
@@ -563,7 +550,7 @@ export function QuizEditor({ offering, initial, classroomId }: { offering: strin
               >
                 Generate questions
               </Button>
-              <label className="inline-flex min-h-10 cursor-pointer items-center rounded-control border border-line bg-surface-card px-3 text-[13px] font-semibold text-ink hover:border-line-strong hover:bg-surface-page">
+              <label className="inline-flex min-h-10 cursor-pointer items-center rounded-control border border-line bg-surface-card px-3 text-sm font-semibold text-ink hover:border-line-strong hover:bg-surface-page">
                 Import PDF/Word
                 <Input
                   type="file"
@@ -646,11 +633,9 @@ export function QuizEditor({ offering, initial, classroomId }: { offering: strin
                             return (
                               <div
                                 key={n}
-                                className={cn(
-                                  "flex items-center gap-2 border px-2 py-1.5",
-                                  isCorrect ? "border-brand-primary bg-surface-tint" : "border-line",
-                                )}
+                                className={cn("border px-2 py-1.5", isCorrect ? "border-brand-primary bg-surface-tint" : "border-line")}
                               >
+                                <div className="flex items-center gap-2">
                                 <button
                                   type="button"
                                   aria-label={`Mark option ${letter} as correct`}
@@ -683,6 +668,16 @@ export function QuizEditor({ offering, initial, classroomId }: { offering: strin
                                   />
                                   <span className="sr-only sm:not-sr-only">Correct</span>
                                 </label>
+                                </div>
+                                <Textarea
+                                  maxLength={4000}
+                                  rows={1}
+                                  aria-label={`Why option ${letter} is ${isCorrect ? "right" : "wrong"} (optional)`}
+                                  placeholder={isCorrect ? "Why is this right? (optional)" : "Why is this wrong? (optional)"}
+                                  value={q.option_explanations?.[n] ?? ""}
+                                  onChange={e => question(i, { option_explanations: { ...q.option_explanations, [n]: e.target.value } })}
+                                  className="mt-1 min-h-10 py-2 text-sm"
+                                />
                               </div>
                             );
                           })}
@@ -703,6 +698,7 @@ export function QuizEditor({ offering, initial, classroomId }: { offering: strin
                               disabled={(q.options?.length ?? 0) <= 2}
                               onClick={() => question(i, {
                                 options: (q.options ?? []).slice(0, -1),
+                                option_explanations: Object.fromEntries(Object.entries(q.option_explanations ?? {}).filter(([n]) => Number(n) < (q.options?.length ?? 0) - 1)),
                                 correct: Math.min(q.correct ?? 0, (q.options?.length ?? 0) - 2),
                               })}
                             >
@@ -962,32 +958,35 @@ function ReviewPreviewList({ questions }: { questions: LecturerQuizQuestion[] })
   return <QuizQuestionReview questions={questions.slice(0, 3)} />;
 }
 
-export function QuizQuestionReview({ questions }: { questions: LecturerQuizQuestion[] }) {
+/** Answers are stored against the lecturer's original order; the student sees a shuffled one. */
+function studentAnswer(attempt: LecturerQuizAttempt, position: number) {
+  const saved = attempt.answers[String(attempt.question_order?.[position] ?? position)];
+  if (typeof saved === "number") {
+    const shown = attempt.option_orders?.[position]?.indexOf(saved) ?? saved;
+    return { option: shown < 0 ? undefined : shown };
+  }
+  return typeof saved === "object" && saved ? { text: saved.response, feedback: saved.feedback } : { text: saved };
+}
+
+export function QuizQuestionReview({ questions, attempt, title }: { questions: LecturerQuizQuestion[]; attempt?: LecturerQuizAttempt; title?: string }) {
   return (
-    <ol className="space-y-2">
-      {questions.map((q, i) => (
-        <li key={i} className="break-words border border-line p-2.5 text-sm">
-          <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-ink-muted">{q.type === "fill_blank" ? "Fill in the blank" : q.type === "written" ? "Written theory" : q.type === "oral" ? "Oral response" : "Multiple choice"}</p>
-          <p className="font-medium"><MathText text={q.prompt} /></p>
-          {(q.type ?? "mcq") === "mcq" ? <ul className="mt-1.5 space-y-0.5">
-            {(q.options ?? []).map((o, n) => (
-              <li
-                key={n}
-                className={cn(
-                  "flex gap-2",
-                  n === q.correct ? "font-medium text-brand-primary" : "text-ink",
-                )}
-              >
-                <span className="w-4 shrink-0 text-xs text-ink-muted">{OPTION_LETTERS[n] ?? n + 1}.</span>
-                <MathText text={o} />
-              </li>
-            ))}
-          </ul> : q.expected_answer ? <p className="mt-1.5 text-ink-muted">Model answer: <MathText text={q.expected_answer} /></p> : null}
-          {q.explanation ? (
-            <p className="mt-1.5 text-xs text-ink-muted"><MathText text={q.explanation} /></p>
-          ) : null}
-        </li>
-      ))}
-    </ol>
+    <Group title="Questions and answers">
+      {questions.map((q, i) => {
+        const answer = attempt ? studentAnswer(attempt, i) : null;
+        return <article key={i} className="result-question">
+          <p className="text-ink-muted">Question {i + 1}{q.type === "fill_blank" ? ", fill in the blank" : q.type === "written" ? ", written" : q.type === "oral" ? ", spoken" : ""}</p>
+          <h3 className="question-prompt"><MathText text={q.prompt} /></h3>
+          {(q.type ?? "mcq") === "mcq" ? <>
+            {answer && answer.option === undefined ? <p className="text-ink-muted">You did not answer</p> : null}
+            <AnswerReview options={q.options ?? []} correct={q.correct} selected={answer?.option} explanation={q.explanation} optionExplanations={q.option_explanations} report={attempt ? { targetType: "technical", reference: `class quiz “${title ?? ""}”, question “${q.prompt.slice(0, 160)}”` } : undefined} />
+          </> : <>
+            {answer ? <p>Your answer: {answer.text ? <MathText text={answer.text} /> : "You did not answer"}</p> : null}
+            {q.expected_answer ? <p>Model answer: <MathText text={q.expected_answer} /></p> : null}
+            {answer?.feedback ? <p>Lecturer&apos;s comment: {answer.feedback}</p> : null}
+            {q.explanation ? <p className="text-ink-muted"><MathText text={q.explanation} /></p> : null}
+          </>}
+        </article>;
+      })}
+    </Group>
   );
 }

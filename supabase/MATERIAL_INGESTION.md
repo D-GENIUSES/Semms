@@ -7,7 +7,7 @@ Scoped uploads (`ingestion_scope`):
 - **`lesson`** — extract into one existing lesson (draft version); optional `merge_mode` append/replace.
 - **`topic`** — Gemini proposes an outline (`awaiting_outline`), user confirms via `confirm_material_ingestion_outline_v1`, then worker imports one draft per lesson in the topic (max 12).
 
-Enrolled **students** submit materials with topic/lesson on `/study/courses/{offeringId}/materials`; approval queues the same scoped ingestion job.
+**Assigned student accounts** upload at `/study/courses/{offeringId}/materials/upload`. An administrator grants access per course in Users → Manage → Material uploads (`private.material_uploader_assignments`; not an app role) and approves or rejects each file at `/admin/submissions`. Access needs an active enrolment and ends with it. For a topic upload, the administrator also confirms the proposed lesson split there.
 
 Authorization: `private.can_manage_ingestion_for_offering` — approved lecturer with assignment, or any admin. Course picker: `get_material_ingestion_offerings_v1`.
 

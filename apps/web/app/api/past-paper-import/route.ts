@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { getRequestSupabase, allowRequestWrite } from "@/lib/supabase/request";
+import { aiLimitReply } from "@/lib/ai-limit";
 import { getR2Storage, putCourseMaterial, verifyCourseMaterialObject } from "@/lib/r2-storage";
 import { z } from "zod";
 
@@ -31,6 +32,8 @@ export async function POST(request: Request) {
         return NextResponse.json({ uploadUrl }, { headers });
       }
       await verifyCourseMaterialObject(objectKey, input.bytes, input.sha256);
+      const refused = await aiLimitReply(client, "past_paper_import");
+      if (refused) return refused;
       const { data, error } = await client.rpc("admin_create_past_import_v1", { p_university_id: input.universityId, p_course_id: input.courseId, p_department_ids: input.departmentIds, p_sha256: input.sha256, p_filename: input.filename, p_mime_type: input.mime, p_bytes: input.bytes });
       if (error) return reply("Could not queue this file. Check its academic destination.", 422);
       return NextResponse.json({ id: data.id, status: data.status, paper_ids: data.paper_ids }, { headers });
@@ -46,6 +49,8 @@ export async function POST(request: Request) {
     const docx = ext === "docx" && bytes[0] === 0x50 && bytes[1] === 0x4b;
     const mime = pdf ? "application/pdf" : png ? "image/png" : jpg ? "image/jpeg" : docx ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : null;
     if (!mime) return reply("Upload a PDF, DOCX, JPG or PNG file.", 400);
+    const refused = await aiLimitReply(client, "past_paper_import");
+    if (refused) return refused;
     const sha256 = createHash("sha256").update(bytes).digest("hex");
     await putCourseMaterial(`past-papers/${sha256}`, bytes, sha256, mime);
     const { data, error } = await client.rpc("admin_create_past_import_v1", {

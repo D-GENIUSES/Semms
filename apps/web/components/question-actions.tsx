@@ -180,7 +180,7 @@ function ShareDialog({
     <Dialog open onOpenChange={(open) => { if (!open) close(); }}>
       <DialogContent onCloseAutoFocus={restoreFocus}>
         <DialogTitle>Share question</DialogTitle>
-        <DialogDescription>Challenge a friend with a single Semms question.</DialogDescription>
+        <DialogDescription>Challenge a friend with a single Senns question.</DialogDescription>
         {error ? <p role="alert" className="text-sm text-danger">{error}</p> : link ? (
           <>
             <p className="rounded-control bg-surface-tint p-3 text-sm">{invitation}</p>

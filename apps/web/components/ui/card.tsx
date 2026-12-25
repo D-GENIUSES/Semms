@@ -6,7 +6,7 @@ export function Card({ className, tint, ...props }: React.HTMLAttributes<HTMLDiv
     <div
       className={cn(
         "rounded-card border border-line shadow-card",
-        tint ? "bg-surface-tint border-[#cfe3fb]" : "bg-surface-card",
+        tint ? "bg-surface-tint border-line-blue" : "bg-surface-card",
         className,
       )}
       {...props}

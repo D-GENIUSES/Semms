@@ -30,11 +30,11 @@ export function RegistrationLegal({ legal, showTerms = true }: { legal: ReturnTy
     <div className="registration-legal flex flex-col gap-4">
       {showTerms ? (
         <>
-          <label className="flex min-h-11 items-start gap-3">
-            <input className="mt-1" type="checkbox" checked={legal.accepted} onChange={(event) => legal.setAccepted(event.target.checked)} />
+          <label className="flex min-h-11 items-center gap-3">
+            <input className="check-box" type="checkbox" checked={legal.accepted} onChange={(event) => legal.setAccepted(event.target.checked)} />
             <span>
               I have read and accept the{" "}
-              <Link className="font-semibold underline" href="/terms" target="_blank" rel="noopener">
+              <Link className="font-semibold text-brand-primary" href="/terms" target="_blank" rel="noopener">
                 Terms of Use
               </Link>
               .
@@ -42,7 +42,7 @@ export function RegistrationLegal({ legal, showTerms = true }: { legal: ReturnTy
           </label>
           <p className="text-sm text-ink-muted">
             Read our{" "}
-            <Link className="font-semibold underline" href="/privacy" target="_blank" rel="noopener">
+            <Link className="font-semibold text-brand-primary" href="/privacy" target="_blank" rel="noopener">
               Privacy Policy
             </Link>{" "}
             to understand how we handle your data. Optional notifications are offered separately.

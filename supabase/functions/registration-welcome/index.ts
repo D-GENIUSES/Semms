@@ -5,18 +5,18 @@ type ProvisionRecipient = { email: string; display_name: string | null };
 
 const messages = {
   student: {
-    subject: "Welcome to Semms",
+    subject: "Welcome to Senns",
     title: "We’re glad you’re here",
     body: (name: string) =>
-      `${greeting(name)}\n\nWelcome to Semms. We’re happy you’re here. Your courses, practice questions and study community are ready for you. Start with a lesson, build your confidence and make progress at your own pace.\n\nWe’re here to support you along the way.`,
+      `${greeting(name)}\n\nWelcome to Senns. We’re happy you’re here. Your courses, practice questions and study community are ready for you. Start with a lesson, build your confidence and make progress at your own pace.\n\nWe’re here to support you along the way.`,
     path: "/home",
-    button: "Open Semms",
+    button: "Open Senns",
   },
   lecturer: {
-    subject: "Welcome to Semms",
+    subject: "Welcome to Senns",
     title: "We’re glad you’re here",
     body: (name: string) =>
-      `${greeting(name)}\n\nWelcome to Semms. We’re glad to have you with us. Your lecturer dashboard brings your courses, teaching materials and student progress together in one place.\n\nWe look forward to supporting you and your students.`,
+      `${greeting(name)}\n\nWelcome to Senns. We’re glad to have you with us. Your lecturer dashboard brings your courses, teaching materials and student progress together in one place.\n\nWe look forward to supporting you and your students.`,
     path: "/lecturer",
     button: "Go to your courses",
   },
@@ -60,20 +60,20 @@ function emailHtml(title: string, body: string, destination: string, button: str
       <p style="margin:0;font-size:14px;line-height:1.5;color:#536983">${changePassword}</p>
     </div>`
     : "";
-  const signoff = credentials ? '<p style="font-size:15px;line-height:1.5">See you in Semms,<br>The Semms team</p>' : "";
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><body style="margin:0;background:#f3f7fc;color:#172b49;font-family:Arial,sans-serif"><main style="max-width:480px;margin:32px auto;padding:28px;background:#fff;border-radius:16px"><a href="https://scholau.com"><img src="https://scholau.com/email/semms-logo.png" alt="Semms" width="150" style="display:block;width:150px;max-width:100%;height:auto;border:0;margin:0 0 24px"></a><h1 style="font-size:24px;line-height:1.2">${escapeHtml(title)}</h1>${paragraphs}${credentialsBlock}<p style="margin:24px 0"><a href="${destination}" style="display:inline-block;background:#0866e8;color:#fff;border-radius:8px;padding:12px 18px;text-decoration:none;font-weight:700">${escapeHtml(button)}</a></p>${signoff}${socialFooter}</main></body></html>`;
+  const signoff = credentials ? '<p style="font-size:15px;line-height:1.5">See you in Senns,<br>The Senns team</p>' : "";
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><body style="margin:0;background:#f3f7fc;color:#172b49;font-family:Arial,sans-serif"><main style="max-width:480px;margin:32px auto;padding:28px;background:#fff;border-radius:16px"><a href="https://scholau.com"><img src="https://scholau.com/email/semms-logo.png" alt="Senns" width="150" style="display:block;width:150px;max-width:100%;height:auto;border:0;margin:0 0 24px"></a><h1 style="font-size:24px;line-height:1.2">${escapeHtml(title)}</h1>${paragraphs}${credentialsBlock}<p style="margin:24px 0"><a href="${destination}" style="display:inline-block;background:#0866e8;color:#fff;border-radius:8px;padding:12px 18px;text-decoration:none;font-weight:700">${escapeHtml(button)}</a></p>${signoff}${socialFooter}</main></body></html>`;
 }
 
 function provisionCopy(name: string, email: string, password: string) {
-  const title = `Welcome to Semms, ${name}!`;
+  const title = `Welcome to Senns, ${name}!`;
   const intro = [
     `Hi ${name},`,
     "Your lecturer account is ready. You can sign in now with the details below.",
     "From your lecturer dashboard, you can manage your assigned courses, share materials and announcements, create quizzes, and review your students’ results.",
   ].join("\n\n");
   const destination = `${app}/sign-in?next=${encodeURIComponent("/lecturer")}`;
-  const text = `${intro}\n\nYour sign-in details\n\nEmail\n${email}\n\nInitial password\n${password}\n\n${changePassword}\n\nOpen Semms\n${destination}\n\nSee you in Semms,\nThe Semms team`;
-  const html = emailHtml(title, intro, destination, "Open Semms", { email, password });
+  const text = `${intro}\n\nYour sign-in details\n\nEmail\n${email}\n\nInitial password\n${password}\n\n${changePassword}\n\nOpen Senns\n${destination}\n\nSee you in Senns,\nThe Senns team`;
+  const html = emailHtml(title, intro, destination, "Open Senns", { email, password });
   return { subject: title, text, html };
 }
 
@@ -166,7 +166,7 @@ Deno.serve(async (request) => {
     if (!authorizedWebhook && !provisionKey) return new Response("Unauthorized", { status: 401 });
 
     const apiKey = Deno.env.get("RESEND_API_KEY");
-    const sender = Deno.env.get("WELCOME_EMAIL_FROM")?.replace(/^scholau(?=\s*<)/i, "Semms") || "Semms <welcome@scholau.com>";
+    const sender = Deno.env.get("WELCOME_EMAIL_FROM")?.replace(/^(?:scholau|semms)(?=\s*<)/i, "Senns") || "Senns <welcome@scholau.com>";
     if (!apiKey) return new Response("Email provider configuration missing", { status: 503 });
 
     if (action === "provision") {

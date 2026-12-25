@@ -11,12 +11,12 @@ export function LecturerPageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="mb-4 flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
+    <div className="workspace-head">
       <div className="min-w-0">
-        <h1 className="text-xl font-bold tracking-tight text-ink sm:text-[1.35rem]">{title}</h1>
-        {description ? <p className="mt-1 max-w-2xl text-xs leading-relaxed text-ink-muted sm:text-sm">{description}</p> : null}
+        <h1>{title}</h1>
+        {description ? <p>{description}</p> : null}
       </div>
-      {actions ? <div className="flex min-w-0 shrink-0 flex-wrap gap-2">{actions}</div> : null}
+      {actions ? <div className="workspace-head-actions">{actions}</div> : null}
     </div>
   );
 }

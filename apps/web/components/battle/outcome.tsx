@@ -35,3 +35,8 @@ export const CANCEL_REASON_COPY: Record<BattleCancelReason, string> = {
 export function cancelReasonCopy(reason: BattleCancelReason | null | undefined): string {
   return reason ? CANCEL_REASON_COPY[reason] : "This battle was cancelled.";
 }
+
+/** Players who have not picked a username yet have no name to show. */
+export function playerName(player: { display_name?: string | null } | null | undefined, fallback = "Your opponent"): string {
+  return player?.display_name?.trim() || fallback;
+}

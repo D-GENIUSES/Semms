@@ -1,6 +1,6 @@
 /**
 
- * Response/argument types for the Semms RPC contract, written from the SQL in
+ * Response/argument types for the Senns RPC contract, written from the SQL in
 
  * supabase/migrations/*_rpc_*.sql. Replace with generated `supabase/types/database.ts` when available.
 
@@ -680,6 +680,21 @@ export interface NotificationReadResult extends Envelope {
 
 export interface NotificationClearResult extends Envelope {
   deleted: number;
+}
+
+export interface Announcement {
+  id: Uuid;
+  title: string;
+  body: string;
+  target: string | null;
+  sent_at: IsoDateTime;
+  /** Empty for a post to everyone. */
+  course_code: string | null;
+  read_at: IsoDateTime | null;
+}
+
+export interface MyAnnouncements extends Envelope {
+  announcements: Announcement[];
 }
 
 export interface Notification {
@@ -1679,3 +1694,72 @@ export type EditorialReadiness = { offering_id?: string; items: { lesson_id: str
 
 export type PracticeNoteReference = CourseNoteReference;
 export type PracticeNotesResult = { notes: ResolvedCourseNote[] };
+
+export type MistakeQuestion = {
+  question_version_id: Uuid;
+  course_code: string;
+  topic: string | null;
+  prompt: string;
+  answer_format: "standard" | "worked_solution" | "fill_in_gap";
+  missed_at: string;
+  /** Where the question was missed. Bank questions cover quizzes, mocks, battles and shared quizzes. */
+  source?: "bank" | "class_quiz" | "past_paper";
+  options: { id: Uuid; body: string }[];
+};
+/** Questions only. Answers arrive one at a time from checkMyMistake. */
+export type MyMistakes = {
+  due_count: number;
+  waiting_count: number;
+  due: MistakeQuestion[];
+  waiting: { question_version_id: Uuid; course_code: string; topic: string | null; prompt: string; due_at: string }[];
+  /** Where the misses pile up. Missing until the newest database change is live. */
+  topics?: { course_code: string; topic: string; lesson_id: Uuid | null; count: number }[];
+};
+export interface MistakeCheckResult extends Envelope, PracticeCorrection {
+  question_version_id: Uuid;
+  is_correct: boolean;
+  correct_option_id: Uuid | null;
+  correct_text_answer: string | null;
+  explanation: string;
+  /** When it comes back. Null once it has been answered correctly twice. */
+  due_at: string | null;
+}
+
+/** Something a student wrote for themselves. The newest change wins when two devices differ. */
+export type StudentItemKind = "note" | "planner" | "cgpa" | "exam_plan";
+export type StudentItem<D = Record<string, unknown>> = { id: string; data: D; updated: number; deleted?: boolean };
+
+export type SharedQuizQuestion = {
+  question_version_id: Uuid;
+  prompt: string;
+  options: { id: Uuid; body: string }[];
+  /** These arrive only after the student has handed in. */
+  my_option_id?: Uuid | null;
+  correct_option_id?: Uuid;
+  explanation?: string;
+} & Partial<PracticeCorrection>;
+export interface SharedQuiz extends Envelope {
+  id: Uuid; title: string; course_code: string; course_title: string; question_count: number;
+  created_by: string | null; mine: boolean; closes_at: IsoDateTime; open: boolean;
+  submitted: boolean; my_score: number | null; entry_count: number;
+  questions: SharedQuizQuestion[];
+  scores: { name: string; avatar_path: string | null; score: number; is_me: boolean }[];
+}
+export type SharedQuizRow = Pick<SharedQuiz, "id" | "title" | "course_code" | "mine" | "open" | "closes_at" | "question_count" | "my_score" | "entry_count">;
+
+export type CourseAssignment = {
+  id: Uuid; title: string; offering_id?: Uuid; course_code?: string;
+  kind: "lesson" | "practice" | "written"; target_id: Uuid | null; instructions?: string;
+  due_at: IsoDateTime; status: "active" | "cancelled"; completed: boolean;
+  work?: { body: string; submitted_at: IsoDateTime; feedback: string | null; feedback_at: IsoDateTime | null } | null;
+  /** Lecturers only. */
+  work_count?: number;
+};
+export type AssignmentWork = { student_id: Uuid; student_name: string; matric_number: string | null; body: string; submitted_at: IsoDateTime; feedback: string | null; feedback_at: IsoDateTime | null };
+
+export type UsageSummary = {
+  people: number;
+  days: { day: string; people: number }[];
+  events: { event: string; people: number; uses: number }[];
+  ai: { kind: string; per_day: number; uses: number }[];
+};

@@ -1,11 +1,12 @@
 "use client";
-import { InlineSkeleton } from "@/components/ui/misc";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useNotificationSettings } from "@semms/api/react";
-import { Bell, BellOff } from "lucide-react";
+import { Bell, BellOff, Play, Volume2 } from "lucide-react";
+import { Group, IconLead, Row } from "@/components/ui/list";
+import { Switch } from "@/components/ui/switch";
 import { ErrorState, LoadingState } from "@/components/ui/states";
-import { disableBrowserPush, enableBrowserPush, readPushDevice } from "@/lib/push-browser";
+import { currentPushSubscription, disableBrowserPush, enableBrowserPush, readPushDevice } from "@/lib/push-browser";
 import { playNotificationChime } from "@/lib/notification-sound";
 
 function subscribeSound(callback: () => void) {
@@ -27,8 +28,7 @@ export function NotificationSettings({ owner }: { owner: string }) {
     let cancelled = false;
     async function check() {
       const device = readPushDevice();
-      const registration = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration("/") : undefined;
-      const subscription = await registration?.pushManager.getSubscription();
+      const subscription = await currentPushSubscription();
       const allowed = "Notification" in window && Notification.permission === "granted";
       if (!cancelled) setActive(Boolean(device?.owner === owner && subscription && allowed));
     }
@@ -53,52 +53,26 @@ export function NotificationSettings({ owner }: { owner: string }) {
       setMessage(error instanceof Error ? error.message : "Could not update notifications. Please try again.");
     } finally { setBusy(false); }
   }
-  return <section className="min-w-0 max-w-full overflow-hidden rounded-2xl border border-line bg-surface-card" aria-labelledby="device-title" aria-busy={busy}>
-    <div className="p-3">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${enabled ? "bg-brand-primary/10 text-brand-primary" : "bg-surface-page text-ink-muted"}`}>
-            {enabled ? <Bell className="size-4" aria-hidden /> : <BellOff className="size-4" aria-hidden />}
-          </span>
-          <div className="min-w-0">
-            <span className="block text-[10px] font-semibold text-ink-muted">This device</span>
-            <h2 id="device-title" className="text-sm font-semibold text-ink">Push notifications</h2>
-            <p id="device-description" className="mt-0.5 text-xs leading-snug text-ink-muted wrap-anywhere">Grouped course updates, with quiet hours from 10 p.m. to 8 a.m.</p>
-          </div>
-        </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={enabled}
-          aria-label="Notifications on this device"
-          aria-describedby="device-description"
-          disabled={busy || (!enabled && !settings.data.push_available)}
-          onClick={() => void change(!enabled)}
-          className={`relative inline-flex h-6 w-10 shrink-0 items-center rounded-full border border-transparent transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary disabled:cursor-wait disabled:opacity-60 motion-reduce:transition-none ${enabled ? "bg-brand-primary" : "bg-slate-300"}`}
-        >
-          <span className={`size-4 rounded-full bg-white shadow-sm transition-transform duration-200 motion-reduce:transition-none ${enabled ? "translate-x-5" : "translate-x-1"}`}>
-            {busy ? <InlineSkeleton /> : null}
-          </span>
-        </button>
-      </div>
+  return <Group title="This device">
+    <div className="row" aria-busy={busy}>
+      <IconLead icon={enabled ? Bell : BellOff} tone={enabled ? "blue" : "grey"} />
+      <span className="row-copy"><span className="row-title">Push notifications</span><span id="device-description" className="row-sub">{busy ? "Updating…" : "Course updates. Quiet from 10 p.m. to 8 a.m."}</span></span>
+      <Switch label="Notifications on this device" checked={enabled} describedBy="device-description" disabled={busy || (!enabled && !settings.data.push_available)} onChange={next => void change(next)} />
     </div>
-    <div className="flex min-w-0 items-center gap-2 border-t border-line bg-surface-page/50 px-3 py-2 text-xs text-ink-muted">
-      <span className={`size-1.5 shrink-0 rounded-full ${enabled ? "bg-brand-primary" : "bg-slate-400"}`} aria-hidden />
-      <span className="min-w-0">{busy ? "Updating…" : enabled ? "On · You’re all set" : "Off · Turn on whenever you’re ready"}</span>
-    </div>
-    <div className="flex flex-wrap items-center gap-2 border-t border-blue-100 bg-blue-50 px-3 py-2 text-xs text-blue-900">
-      <label className="flex items-center gap-2"><input type="checkbox" checked={sound} onChange={(event) => {
-        try { localStorage.setItem("scholau.notification-sound", event.target.checked ? "on" : "off"); window.dispatchEvent(new Event("semms-sound")); }
+    <div className="row">
+      <IconLead icon={Volume2} tone={sound ? "blue" : "grey"} />
+      <span className="row-copy"><span className="row-title">Sounds in the app</span><span id="sound-description" className="row-sub">Notifications, lessons and battles</span></span>
+      <Switch label="Sounds in the app" checked={sound} describedBy="sound-description" onChange={next => {
+        try { localStorage.setItem("scholau.notification-sound", next ? "on" : "off"); window.dispatchEvent(new Event("semms-sound")); }
         catch { setMessage("Your browser could not save sound preferences. Check site storage permissions."); }
-      }} />In-app sound (notifications, lessons, battles)</label>
-      <button type="button" className="rounded-md border border-blue-200 bg-white px-2 py-1 font-semibold" onClick={() => {
-        if (!sound) { setMessage("Turn in-app sound on to hear the preview."); return; }
-        playNotificationChime();
-      }}>Preview sound</button>
-      <p className="w-full text-xs">Sound plays while the app is open. Background alerts use your device settings.</p>
+      }} />
     </div>
-    {!settings.data.push_available ? <p className="px-3 py-2 text-xs text-ink-muted">Notifications are temporarily unavailable. Your inbox is still available.</p> : null}
-    {message ? <p role="status" aria-live="polite" className="px-3 py-2 text-xs">{message}</p> : null}
-    {!enabled ? <p className="px-3 py-2 text-xs leading-relaxed text-ink-muted">If blocked, allow notifications in your browser’s site settings, then switch them on here.</p> : null}
-  </section>;
+    <Row onClick={() => {
+      if (!sound) { setMessage("Turn sounds on to hear the preview."); return; }
+      playNotificationChime();
+    }} lead={<IconLead icon={Play} />} title="Hear the sound" trail={null} />
+    {message ? <p role="status" aria-live="polite" className="group-note">{message}</p> : null}
+    {!settings.data.push_available ? <p className="group-note">Push notifications are not available right now. Your inbox still works.</p>
+      : !enabled ? <p className="group-note">If nothing happens, allow notifications for Senns in your browser settings, then switch them on here.</p> : null}
+  </Group>;
 }

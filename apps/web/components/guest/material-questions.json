@@ -13,7 +13,13 @@
     ],
     "correct": 3,
     "explanation": "A program supplies the instructions used to process data.",
-    "sourceReference": "COS 101 Introduction to Computing-1.pdf, page 3"
+    "sourceReference": "COS 101 Introduction to Computing-1.pdf, page 3",
+    "option_explanations": {
+      "0": "A printer tray only holds paper.",
+      "1": "A mouse mat is only a surface.",
+      "2": "The colour of the case has no effect.",
+      "3": "A program supplies the instructions used to process data."
+    }
   },
   {
     "id": "au-materials-20261018-cos-101-l-002",
@@ -29,7 +35,13 @@
     ],
     "correct": 2,
     "explanation": "Processing and organisation give raw facts meaning.",
-    "sourceReference": "COS 101 Introduction to Computing-1.pdf, page 11"
+    "sourceReference": "COS 101 Introduction to Computing-1.pdf, page 11",
+    "option_explanations": {
+      "0": "Information can be stored.",
+      "1": "Information can also be text, pictures or sound.",
+      "2": "Processing and organisation give raw facts meaning.",
+      "3": "Information can be typed, printed or spoken."
+    }
   },
   {
     "id": "au-materials-20261018-cos-101-l-003",
@@ -45,7 +57,13 @@
     ],
     "correct": 3,
     "explanation": "The ALU performs calculations and logical comparisons.",
-    "sourceReference": "COS 101 Introduction to Computing-1.pdf, page 14"
+    "sourceReference": "COS 101 Introduction to Computing-1.pdf, page 14",
+    "option_explanations": {
+      "0": "A keyboard is an input device.",
+      "1": "A monitor is an output device.",
+      "2": "A power supply gives electricity.",
+      "3": "The ALU performs calculations and logical comparisons."
+    }
   },
   {
     "id": "au-materials-20261018-cos-101-l-004",
@@ -61,7 +79,13 @@
     ],
     "correct": 3,
     "explanation": "A keyboard supplies input; the other devices present output.",
-    "sourceReference": "COS 101 Introduction to Computing-1.pdf, page 12"
+    "sourceReference": "COS 101 Introduction to Computing-1.pdf, page 12",
+    "option_explanations": {
+      "0": "A speaker gives out sound.",
+      "1": "A monitor shows output.",
+      "2": "A projector shows output.",
+      "3": "A keyboard supplies input; the other devices present output."
+    }
   },
   {
     "id": "au-materials-20261018-cos-101-l-005",
@@ -77,7 +101,13 @@
     ],
     "correct": 3,
     "explanation": "The control unit coordinates instruction execution and data flow.",
-    "sourceReference": "COS 101 Introduction to Computing-1.pdf, page 14"
+    "sourceReference": "COS 101 Introduction to Computing-1.pdf, page 14",
+    "option_explanations": {
+      "0": "A printer prints documents.",
+      "1": "Chips are made in factories.",
+      "2": "Fans and air conditioners cool.",
+      "3": "The control unit coordinates instruction execution and data flow."
+    }
   },
   {
     "id": "au-materials-20261018-cos-102-l-001",
@@ -93,7 +123,13 @@
     ],
     "correct": 2,
     "explanation": "A precise problem definition guides the solution design.",
-    "sourceReference": "CSC 102(1).pdf, page 4"
+    "sourceReference": "CSC 102(1).pdf, page 4",
+    "option_explanations": {
+      "0": "The printer does not affect the solution.",
+      "1": "Colour is a late design detail.",
+      "2": "A precise problem definition guides the solution design.",
+      "3": "The keyboard brand does not affect the solution."
+    }
   },
   {
     "id": "au-materials-20261018-cos-102-l-002",
@@ -109,7 +145,13 @@
     ],
     "correct": 2,
     "explanation": "An algorithm specifies the procedure that produces a solution.",
-    "sourceReference": "CSC 102(1).pdf, page 20"
+    "sourceReference": "CSC 102(1).pdf, page 20",
+    "option_explanations": {
+      "0": "Appearance is not a procedure.",
+      "1": "The colour of a file is not a procedure.",
+      "2": "An algorithm specifies the procedure that produces a solution.",
+      "3": "A surname is only data."
+    }
   },
   {
     "id": "au-materials-20261018-cos-102-l-003",
@@ -125,7 +167,13 @@
     ],
     "correct": 2,
     "explanation": "A program contains instructions that perform a specified task.",
-    "sourceReference": "CSC 102(1).pdf, page 6"
+    "sourceReference": "CSC 102(1).pdf, page 6",
+    "option_explanations": {
+      "0": "A circuit board is hardware.",
+      "1": "A memory chip is hardware.",
+      "2": "A program contains instructions that perform a specified task.",
+      "3": "A cable is hardware."
+    }
   },
   {
     "id": "au-materials-20261018-cos-102-l-004",
@@ -141,7 +189,13 @@
     ],
     "correct": 3,
     "explanation": "An assembler converts assembly instructions to executable machine code.",
-    "sourceReference": "CSC 102(1).pdf, page 11"
+    "sourceReference": "CSC 102(1).pdf, page 11",
+    "option_explanations": {
+      "0": "An image editor changes pictures.",
+      "1": "A browser shows web pages.",
+      "2": "A spreadsheet calculates with tables.",
+      "3": "An assembler converts assembly instructions to executable machine code."
+    }
   },
   {
     "id": "au-materials-20261018-cos-102-l-005",
@@ -157,7 +211,13 @@
     ],
     "correct": 1,
     "explanation": "Higher-level notation lets programmers focus on program logic.",
-    "sourceReference": "CSC 102(1).pdf, page 12"
+    "sourceReference": "CSC 102(1).pdf, page 12",
+    "option_explanations": {
+      "0": "High-level languages use variables.",
+      "1": "Higher-level notation lets programmers focus on program logic.",
+      "2": "Direct binary entry is machine language.",
+      "3": "Programs still need algorithms."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-104-l-001",
@@ -173,7 +233,13 @@
     ],
     "correct": 2,
     "explanation": "Hardware consists of tangible physical components.",
-    "sourceReference": "CH-LectureNote1(1).pdf, page 7"
+    "sourceReference": "CH-LectureNote1(1).pdf, page 7",
+    "option_explanations": {
+      "0": "An algorithm is a set of steps.",
+      "1": "Operating-system code is software.",
+      "2": "Hardware consists of tangible physical components.",
+      "3": "A licence is a legal permission."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-104-l-002",
@@ -189,7 +255,13 @@
     ],
     "correct": 0,
     "explanation": "Software consists of programs and data that direct hardware.",
-    "sourceReference": "CH-LectureNote1(1).pdf, page 8"
+    "sourceReference": "CH-LectureNote1(1).pdf, page 8",
+    "option_explanations": {
+      "0": "Software consists of programs and data that direct hardware.",
+      "1": "Sockets are hardware.",
+      "2": "The case is hardware.",
+      "3": "Fans are hardware."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-104-l-003",
@@ -205,7 +277,13 @@
     ],
     "correct": 3,
     "explanation": "A scanner digitises physical material as input.",
-    "sourceReference": "CH-LectureNote1(1).pdf, page 10"
+    "sourceReference": "CH-LectureNote1(1).pdf, page 10",
+    "option_explanations": {
+      "0": "Speakers give sound.",
+      "1": "A printer prints documents.",
+      "2": "The CPU executes instructions.",
+      "3": "A scanner digitises physical material as input."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-104-l-004",
@@ -221,7 +299,13 @@
     ],
     "correct": 1,
     "explanation": "A GPU is designed for graphics and visual processing.",
-    "sourceReference": "CH-LectureNote1(1).pdf, page 12"
+    "sourceReference": "CH-LectureNote1(1).pdf, page 12",
+    "option_explanations": {
+      "0": "A keyboard controller handles key presses.",
+      "1": "A GPU is designed for graphics and visual processing.",
+      "2": "A speaker gives out sound.",
+      "3": "A power supply gives electricity."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-104-l-005",
@@ -237,7 +321,13 @@
     ],
     "correct": 0,
     "explanation": "Speakers reproduce sound, whereas microphones capture sound as input.",
-    "sourceReference": "CH-LectureNote1(1).pdf, page 11"
+    "sourceReference": "CH-LectureNote1(1).pdf, page 11",
+    "option_explanations": {
+      "0": "Speakers reproduce sound, whereas microphones capture sound as input.",
+      "1": "A scanner is an input device for documents.",
+      "2": "A keyboard is an input device for text.",
+      "3": "A microphone takes sound in."
+    }
   },
   {
     "id": "au-materials-20261018-gst-111-l-001",
@@ -253,7 +343,13 @@
     ],
     "correct": 2,
     "explanation": "A translator can reduce a language barrier between participants.",
-    "sourceReference": "GST 111 QUESTIONS.docx, section 1"
+    "sourceReference": "GST 111 QUESTIONS.docx, section 1",
+    "option_explanations": {
+      "0": "Ignoring the listener ends the communication.",
+      "1": "Noise makes understanding harder.",
+      "2": "A translator can reduce a language barrier between participants.",
+      "3": "Feedback helps to show what was not understood."
+    }
   },
   {
     "id": "au-materials-20261018-gst-111-l-002",
@@ -269,7 +365,13 @@
     ],
     "correct": 2,
     "explanation": "Feedback provides a response to the communicated message.",
-    "sourceReference": "GST 111 QUESTIONS.docx, section 1"
+    "sourceReference": "GST 111 QUESTIONS.docx, section 1",
+    "option_explanations": {
+      "0": "Paper cost is not part of the reply.",
+      "1": "The phone brand is not part of the reply.",
+      "2": "Feedback provides a response to the communicated message.",
+      "3": "Feedback is about the message, not the sender's age."
+    }
   },
   {
     "id": "au-materials-20261018-gst-111-l-003",
@@ -285,7 +387,13 @@
     ],
     "correct": 2,
     "explanation": "Attentive listening helps the receiver understand the speaker.",
-    "sourceReference": "GST 111 QUESTIONS.docx, section 1"
+    "sourceReference": "GST 111 QUESTIONS.docx, section 1",
+    "option_explanations": {
+      "0": "Reading something else takes attention away.",
+      "1": "Ignoring the speaker means missing the message.",
+      "2": "Attentive listening helps the receiver understand the speaker.",
+      "3": "Interrupting breaks the message."
+    }
   },
   {
     "id": "au-materials-20261018-gst-111-l-004",
@@ -301,7 +409,13 @@
     ],
     "correct": 0,
     "explanation": "Facial expressions convey meaning without spoken words.",
-    "sourceReference": "GST 111 QUESTIONS.docx, section 1"
+    "sourceReference": "GST 111 QUESTIONS.docx, section 1",
+    "option_explanations": {
+      "0": "Facial expressions convey meaning without spoken words.",
+      "1": "An announcement uses spoken words.",
+      "2": "A phone call uses spoken words.",
+      "3": "An oral presentation uses spoken words."
+    }
   },
   {
     "id": "au-materials-20261018-gst-111-l-005",
@@ -317,7 +431,13 @@
     ],
     "correct": 3,
     "explanation": "Barriers interfere with the exchange or understanding of messages.",
-    "sourceReference": "GST 111 QUESTIONS.docx, section 1"
+    "sourceReference": "GST 111 QUESTIONS.docx, section 1",
+    "option_explanations": {
+      "0": "Punctuation helps in writing.",
+      "1": "A barrier makes shared meaning less likely.",
+      "2": "A heading is part of a letter or memo.",
+      "3": "Barriers interfere with the exchange or understanding of messages."
+    }
   },
   {
     "id": "au-materials-20261018-gst-112-l-001",
@@ -333,7 +453,13 @@
     ],
     "correct": 3,
     "explanation": "Norms describe expected or acceptable conduct within a group.",
-    "sourceReference": "WEEK 2 GST112_070834.docx, section 1"
+    "sourceReference": "WEEK 2 GST112_070834.docx, section 1",
+    "option_explanations": {
+      "0": "Passwords protect accounts.",
+      "1": "Rainfall is weather data.",
+      "2": "Norms are learned, not inherited.",
+      "3": "Norms describe expected or acceptable conduct within a group."
+    }
   },
   {
     "id": "au-materials-20261018-gst-112-l-002",
@@ -349,7 +475,13 @@
     ],
     "correct": 1,
     "explanation": "Values guide judgements about desirable behaviour and goals.",
-    "sourceReference": "WEEK 2 GST112_070834.docx, section 1"
+    "sourceReference": "WEEK 2 GST112_070834.docx, section 1",
+    "option_explanations": {
+      "0": "Punishments are sanctions.",
+      "1": "Values guide judgements about desirable behaviour and goals.",
+      "2": "Weight is a physical measure.",
+      "3": "The number of buildings is only a count."
+    }
   },
   {
     "id": "au-materials-20261018-gst-112-l-003",
@@ -365,7 +497,13 @@
     ],
     "correct": 2,
     "explanation": "Norms concern expected behaviour, while values concern what a community considers desirable.",
-    "sourceReference": "WEEK 2 GST112_070834.docx, section 1"
+    "sourceReference": "WEEK 2 GST112_070834.docx, section 1",
+    "option_explanations": {
+      "0": "Norms are learned, and values are not laws.",
+      "1": "Neither of them measures physical things.",
+      "2": "Norms concern expected behaviour, while values concern what a community considers desirable.",
+      "3": "Both shape life in society."
+    }
   },
   {
     "id": "au-materials-20261018-gst-112-l-004",
@@ -381,7 +519,13 @@
     ],
     "correct": 0,
     "explanation": "Informal social control operates through everyday social responses.",
-    "sourceReference": "WEEK 2 GST112_070834.docx, section 1"
+    "sourceReference": "WEEK 2 GST112_070834.docx, section 1",
+    "option_explanations": {
+      "0": "Informal social control operates through everyday social responses.",
+      "1": "A voltage regulator is an electrical device.",
+      "2": "A rainfall gauge measures rain.",
+      "3": "An index helps a database to search."
+    }
   },
   {
     "id": "au-materials-20261018-gst-112-l-005",
@@ -397,7 +541,13 @@
     ],
     "correct": 1,
     "explanation": "Shared expectations support coordination and social order.",
-    "sourceReference": "WEEK 2 GST112_070834.docx, section 1"
+    "sourceReference": "WEEK 2 GST112_070834.docx, section 1",
+    "option_explanations": {
+      "0": "People still have to learn the norms.",
+      "1": "Shared expectations support coordination and social order.",
+      "2": "Norms change as society changes.",
+      "3": "People can still disagree."
+    }
   },
   {
     "id": "au-materials-20261018-aue-gst-102-l-001",
@@ -413,7 +563,13 @@
     ],
     "correct": 0,
     "explanation": "Dialogue seeks understanding and common ground while acknowledging differences.",
-    "sourceReference": "AUGST SUPPLENTARY NOTES ON RELIGIOUS DIALOGUE RELIGION AND MENTAL HEALTH AND DIGITAL TECH.docx, section 1"
+    "sourceReference": "AUGST SUPPLENTARY NOTES ON RELIGIOUS DIALOGUE RELIGION AND MENTAL HEALTH AND DIGITAL TECH.docx, section 1",
+    "option_explanations": {
+      "0": "Dialogue seeks understanding and common ground while acknowledging differences.",
+      "1": "Dialogue respects different traditions.",
+      "2": "Dialogue is conversation.",
+      "3": "People may keep their different beliefs."
+    }
   },
   {
     "id": "au-materials-20261018-aue-gst-102-l-002",
@@ -429,7 +585,13 @@
     ],
     "correct": 1,
     "explanation": "Respect makes open and productive discussion possible.",
-    "sourceReference": "AUGST SUPPLENTARY NOTES ON RELIGIOUS DIALOGUE RELIGION AND MENTAL HEALTH AND DIGITAL TECH.docx, section 1"
+    "sourceReference": "AUGST SUPPLENTARY NOTES ON RELIGIOUS DIALOGUE RELIGION AND MENTAL HEALTH AND DIGITAL TECH.docx, section 1",
+    "option_explanations": {
+      "0": "Threats create fear, not dialogue.",
+      "1": "Respect makes open and productive discussion possible.",
+      "2": "Mockery ends trust.",
+      "3": "Dialogue needs people to hear differences."
+    }
   },
   {
     "id": "au-materials-20261018-aue-gst-102-l-003",
@@ -445,7 +607,13 @@
     ],
     "correct": 2,
     "explanation": "Participants can cooperate around shared values despite differing beliefs.",
-    "sourceReference": "AUGST SUPPLENTARY NOTES ON RELIGIOUS DIALOGUE RELIGION AND MENTAL HEALTH AND DIGITAL TECH.docx, section 1"
+    "sourceReference": "AUGST SUPPLENTARY NOTES ON RELIGIOUS DIALOGUE RELIGION AND MENTAL HEALTH AND DIGITAL TECH.docx, section 1",
+    "option_explanations": {
+      "0": "Social issues are often what people share.",
+      "1": "Differences are accepted, not denied.",
+      "2": "Participants can cooperate around shared values despite differing beliefs.",
+      "3": "Rituals can stay different."
+    }
   },
   {
     "id": "au-materials-20261018-aue-gst-102-l-004",
@@ -461,7 +629,13 @@
     ],
     "correct": 0,
     "explanation": "The supplementary material connects religious life with mental health discussions.",
-    "sourceReference": "AUGST SUPPLENTARY NOTES ON RELIGIOUS DIALOGUE RELIGION AND MENTAL HEALTH AND DIGITAL TECH.docx, section 1"
+    "sourceReference": "AUGST SUPPLENTARY NOTES ON RELIGIOUS DIALOGUE RELIGION AND MENTAL HEALTH AND DIGITAL TECH.docx, section 1",
+    "option_explanations": {
+      "0": "The supplementary material connects religious life with mental health discussions.",
+      "1": "Disk formatting is a computer task.",
+      "2": "Circuit fabrication is manufacturing.",
+      "3": "Register allocation is a compiler task."
+    }
   },
   {
     "id": "au-materials-20261018-aue-gst-102-l-005",
@@ -477,7 +651,13 @@
     ],
     "correct": 0,
     "explanation": "The notes include the influence of digital technology on religious life.",
-    "sourceReference": "AUGST SUPPLENTARY NOTES ON RELIGIOUS DIALOGUE RELIGION AND MENTAL HEALTH AND DIGITAL TECH.docx, section 1"
+    "sourceReference": "AUGST SUPPLENTARY NOTES ON RELIGIOUS DIALOGUE RELIGION AND MENTAL HEALTH AND DIGITAL TECH.docx, section 1",
+    "option_explanations": {
+      "0": "The notes include the influence of digital technology on religious life.",
+      "1": "Magnetic resonance is a topic in physics and medicine.",
+      "2": "Metal casting is manufacturing.",
+      "3": "Plate tectonics is geology."
+    }
   },
   {
     "id": "au-materials-20261018-sta-111-l-001",
@@ -493,7 +673,13 @@
     ],
     "correct": 0,
     "explanation": "The median describes the central position of ordered data.",
-    "sourceReference": "526001962-Statistics-Mcq-Questions_251127_184758(1).pdf, page 1"
+    "sourceReference": "526001962-Statistics-Mcq-Questions_251127_184758(1).pdf, page 1",
+    "option_explanations": {
+      "0": "The median describes the central position of ordered data.",
+      "1": "Standard deviation measures spread.",
+      "2": "Range measures spread.",
+      "3": "Variance measures spread."
+    }
   },
   {
     "id": "au-materials-20261018-sta-111-l-002",
@@ -509,7 +695,13 @@
     ],
     "correct": 1,
     "explanation": "The range measures the difference between the largest and smallest observations.",
-    "sourceReference": "526001962-Statistics-Mcq-Questions_251127_184758(1).pdf, page 1"
+    "sourceReference": "526001962-Statistics-Mcq-Questions_251127_184758(1).pdf, page 1",
+    "option_explanations": {
+      "0": "The mode is the most frequent value, a measure of centre.",
+      "1": "The range measures the difference between the largest and smallest observations.",
+      "2": "The median is the middle value.",
+      "3": "The mean is the average."
+    }
   },
   {
     "id": "au-materials-20261018-sta-111-l-003",
@@ -525,7 +717,13 @@
     ],
     "correct": 3,
     "explanation": "Descriptive statistics organises and summarises collected observations.",
-    "sourceReference": "526001962-Statistics-Mcq-Questions_251127_184758(1).pdf, page 3"
+    "sourceReference": "526001962-Statistics-Mcq-Questions_251127_184758(1).pdf, page 3",
+    "option_explanations": {
+      "0": "Cryptography protects information.",
+      "1": "Number theory studies whole numbers.",
+      "2": "Formal logic studies reasoning.",
+      "3": "Descriptive statistics organises and summarises collected observations."
+    }
   },
   {
     "id": "au-materials-20261018-sta-111-l-004",
@@ -541,7 +739,13 @@
     ],
     "correct": 0,
     "explanation": "Eye colour is categorical rather than a numerical measurement.",
-    "sourceReference": "526001962-Statistics-Mcq-Questions_251127_184758(1).pdf, page 2"
+    "sourceReference": "526001962-Statistics-Mcq-Questions_251127_184758(1).pdf, page 2",
+    "option_explanations": {
+      "0": "Eye colour is categorical rather than a numerical measurement.",
+      "1": "Mass is a number with a unit.",
+      "2": "Age is a number with a unit.",
+      "3": "Height is a number with a unit."
+    }
   },
   {
     "id": "au-materials-20261018-sta-111-l-005",
@@ -557,7 +761,13 @@
     ],
     "correct": 3,
     "explanation": "Body mass is measured numerically.",
-    "sourceReference": "526001962-Statistics-Mcq-Questions_251127_184758(1).pdf, page 2"
+    "sourceReference": "526001962-Statistics-Mcq-Questions_251127_184758(1).pdf, page 2",
+    "option_explanations": {
+      "0": "Blood group is a category.",
+      "1": "Favourite colour is a category.",
+      "2": "Marital status is a category.",
+      "3": "Body mass is measured numerically."
+    }
   },
   {
     "id": "au-materials-20261018-sta-112-l-001",
@@ -573,7 +783,13 @@
     ],
     "correct": 1,
     "explanation": "Classical probability counts favourable outcomes relative to equally likely outcomes.",
-    "sourceReference": "mcq-probability-wiht-correct-answers.pdf, page 1"
+    "sourceReference": "mcq-probability-wiht-correct-answers.pdf, page 1",
+    "option_explanations": {
+      "0": "Subjective probability rests on a person's judgement.",
+      "1": "Classical probability counts favourable outcomes relative to equally likely outcomes.",
+      "2": "An impossible event has probability 0.",
+      "3": "A certain event has probability 1."
+    }
   },
   {
     "id": "au-materials-20261018-sta-112-l-002",
@@ -589,7 +805,13 @@
     ],
     "correct": 0,
     "explanation": "Probabilities range from impossibility at 0 to certainty at 1.",
-    "sourceReference": "mcq-probability-wiht-correct-answers.pdf, page 2"
+    "sourceReference": "mcq-probability-wiht-correct-answers.pdf, page 2",
+    "option_explanations": {
+      "0": "Probabilities range from impossibility at 0 to certainty at 1.",
+      "1": "A probability can be at most 1, or 100%.",
+      "2": "A probability is never negative.",
+      "3": "Values below 0 are not possible."
+    }
   },
   {
     "id": "au-materials-20261018-sta-112-l-003",
@@ -605,7 +827,13 @@
     ],
     "correct": 2,
     "explanation": "The sample space contains every possible outcome of the experiment.",
-    "sourceReference": "mcq-probability-wiht-correct-answers.pdf, page 1"
+    "sourceReference": "mcq-probability-wiht-correct-answers.pdf, page 1",
+    "option_explanations": {
+      "0": "A frequency is a count from observations.",
+      "1": "Impossible outcomes are not included.",
+      "2": "The sample space contains every possible outcome of the experiment.",
+      "3": "It includes every outcome, not only the likely one."
+    }
   },
   {
     "id": "au-materials-20261018-sta-112-l-004",
@@ -621,7 +849,13 @@
     ],
     "correct": 0,
     "explanation": "A and its complement have probabilities that sum to 1.",
-    "sourceReference": "mcq-probability-wiht-correct-answers.pdf, page 2"
+    "sourceReference": "mcq-probability-wiht-correct-answers.pdf, page 2",
+    "option_explanations": {
+      "0": "A and its complement have probabilities that sum to 1.",
+      "1": "A probability cannot be negative.",
+      "2": "0.3 is P(A) itself.",
+      "3": "1.3 comes from adding instead of subtracting, and it is above 1."
+    }
   },
   {
     "id": "au-materials-20261018-sta-112-l-005",
@@ -637,7 +871,13 @@
     ],
     "correct": 3,
     "explanation": "Independence makes the joint probability the product of the two probabilities.",
-    "sourceReference": "mcq-probability-wiht-correct-answers.pdf, page 2"
+    "sourceReference": "mcq-probability-wiht-correct-answers.pdf, page 2",
+    "option_explanations": {
+      "0": "Subtraction does not give a joint probability.",
+      "1": "P(A) + 1 would be 1 or more.",
+      "2": "It is zero only if one of the events is impossible.",
+      "3": "Independence makes the joint probability the product of the two probabilities."
+    }
   },
   {
     "id": "au-materials-20261018-mth-102-l-001",
@@ -653,7 +893,13 @@
     ],
     "correct": 3,
     "explanation": "\\[f(-x)=(-x)^2\\]\nReplace every occurrence of x with the whole expression minus x.\n\n\\[(-x)^2=(-x)(-x)=x^2\\]\nSquaring multiplies the expression by itself. Two negative factors give a positive product.\n\n\\[f(-x)=x^2=f(x)\\]\nThe output is unchanged for every real input, so the function is even.\n\n\\[f(-3)=9=f(3)\\]\nThis pair illustrates the symbolic proof; it is not a substitute for that proof.",
-    "sourceReference": "God_s_plan_MTH_102_practice_question (1).pdf, page 1"
+    "sourceReference": "God_s_plan_MTH_102_practice_question (1).pdf, page 1",
+    "option_explanations": {
+      "0": "A function can be even and still have a value at 0, for example x².",
+      "1": "f(x) = x gives f(−x) = −x, so it is odd.",
+      "2": "This is the rule for an odd function.",
+      "3": "The value stays the same when x changes sign, as with x²."
+    }
   },
   {
     "id": "au-materials-20261018-mth-102-l-002",
@@ -669,7 +915,13 @@
     ],
     "correct": 2,
     "explanation": "\\[f(-x)=(-x)^3\\]\nSubstitute minus x for the input, keeping its sign inside the power.\n\n\\[(-x)^3=(-x)(-x)(-x)=-x^3\\]\nTwo negative factors first give a positive product; multiplying by the third gives a negative product.\n\n\\[f(-x)=-x^3=-f(x)\\]\nThe output has the opposite sign of the original output for every real x.\n\n\\[f(-2)=-8=-f(2)\\]\nThe numerical check agrees with the identity.",
-    "sourceReference": "God_s_plan_MTH_102_practice_question (1).pdf, page 1"
+    "sourceReference": "God_s_plan_MTH_102_practice_question (1).pdf, page 1",
+    "option_explanations": {
+      "0": "This is the rule for an even function.",
+      "1": "A nonzero constant is even.",
+      "2": "Changing the sign of x changes the sign of the value, as with x³.",
+      "3": "An odd function takes negative values as well, unless it is zero."
+    }
   },
   {
     "id": "au-materials-20261018-mth-102-l-003",
@@ -685,7 +937,13 @@
     ],
     "correct": 1,
     "explanation": "\\[\\lim_{x\\to3}(2x+1)=2(3)+1\\]\nThis is a polynomial, so continuity allows us to replace x by three.\n\n\\[2(3)+1=6+1\\]\nCarry out the multiplication first.\n\n\\[6+1=7\\]\nAdd the remaining terms.\n\n\\[f(2.99)=6.98,\\qquad f(3.01)=7.02\\]\nInputs just below and above three give outputs close to seven.",
-    "sourceReference": "God_s_plan_MTH_102_practice_question (1).pdf, page 11"
+    "sourceReference": "God_s_plan_MTH_102_practice_question (1).pdf, page 11",
+    "option_explanations": {
+      "0": "1 is only the constant term.",
+      "1": "Put x = 3: 2(3) + 1 = 7.",
+      "2": "3 is the value that x approaches, not the limit.",
+      "3": "6 is 2(3), with the + 1 left out."
+    }
   },
   {
     "id": "au-materials-20261018-mth-102-l-004",
@@ -701,7 +959,13 @@
     ],
     "correct": 2,
     "explanation": "\\[\\frac{d}{dx}x^n=nx^{n-1}\\]\nUse the power rule for this polynomial power; n denotes its exponent.\n\n\\[f\\prime(x)=2x^{2-1}\\]\nHere n is two. Multiply by two and subtract one from the exponent.\n\n\\[f\\prime(x)=2x^1=2x\\]\nAn exponent of one leaves x unchanged.\n\n\\[\\frac{(x+h)^2-x^2}{h}=2x+h\\ \\longrightarrow\\ 2x\\]\nFor nonzero h the difference quotient simplifies to two x plus h; letting h approach zero confirms the rule.",
-    "sourceReference": "God_s_plan_MTH_102_practice_question (1).pdf, page 5"
+    "sourceReference": "God_s_plan_MTH_102_practice_question (1).pdf, page 5",
+    "option_explanations": {
+      "0": "The power falls when you differentiate. It does not rise.",
+      "1": "The factor 2 from the power is missing.",
+      "2": "Multiply by the power 2 and reduce it by one: 2x.",
+      "3": "The power of x becomes 1, not 0."
+    }
   },
   {
     "id": "au-materials-20261018-mth-102-l-005",
@@ -717,7 +981,13 @@
     ],
     "correct": 2,
     "explanation": "\\[f(x+h)-f(x)=7-7=0\\]\nBoth outputs equal seven, so their difference is zero.\n\n\\[\\frac{f(x+h)-f(x)}{h}=\\frac0h=0\\quad(h\\ne0)\\]\nFor any nonzero input change, dividing the zero output change gives zero.\n\n\\[f\\prime(x)=\\lim_{h\\to0}0=0\\]\nThe quotient stays zero as the input change approaches zero.\n\n\\[f(2)=7,\\qquad f(5)=7\\]\nDifferent inputs produce no output change, agreeing with zero slope.",
-    "sourceReference": "God_s_plan_MTH_102_practice_question (1).pdf, page 23"
+    "sourceReference": "God_s_plan_MTH_102_practice_question (1).pdf, page 23",
+    "option_explanations": {
+      "0": "1 is the derivative of x.",
+      "1": "7 is the constant itself.",
+      "2": "A constant does not change, so its rate of change is 0.",
+      "3": "7x is an integral of 7."
+    }
   },
   {
     "id": "au-materials-20261018-phy-102-l-001",
@@ -733,7 +1003,13 @@
     ],
     "correct": 3,
     "explanation": "Equal positive and negative charge gives zero net charge.",
-    "sourceReference": "Phy102 Multichoice question.pdf, page 1"
+    "sourceReference": "Phy102 Multichoice question.pdf, page 1",
+    "option_explanations": {
+      "0": "Then the object would be negatively charged.",
+      "1": "A neutral object still has electrons.",
+      "2": "Then the object would be positively charged.",
+      "3": "Equal positive and negative charge gives zero net charge."
+    }
   },
   {
     "id": "au-materials-20261018-phy-102-l-002",
@@ -749,7 +1025,13 @@
     ],
     "correct": 1,
     "explanation": "The inverse-square relation gives 1/(2^2) = 1/4.",
-    "sourceReference": "Phy102 Multichoice question.pdf, page 1"
+    "sourceReference": "Phy102 Multichoice question.pdf, page 1",
+    "option_explanations": {
+      "0": "One half would be right if the force depended on 1/r, not 1/r².",
+      "1": "The inverse-square relation gives 1/(2^2) = 1/4.",
+      "2": "The force becomes smaller, not larger.",
+      "3": "The force becomes smaller, not larger."
+    }
   },
   {
     "id": "au-materials-20261018-phy-102-l-003",
@@ -765,7 +1047,13 @@
     ],
     "correct": 1,
     "explanation": "Electric field strength is E = F/q for a positive test charge.",
-    "sourceReference": "Phy102 Multichoice question.pdf, page 1"
+    "sourceReference": "Phy102 Multichoice question.pdf, page 1",
+    "option_explanations": {
+      "0": "This is not an electrical quantity.",
+      "1": "Electric field strength is E = F/q for a positive test charge.",
+      "2": "Temperature is not part of the definition.",
+      "3": "Current times length appears in magnetic force."
+    }
   },
   {
     "id": "au-materials-20261018-phy-102-l-004",
@@ -781,7 +1069,13 @@
     ],
     "correct": 1,
     "explanation": "Capacitance is C = Q/V.",
-    "sourceReference": "Phy102 Multichoice question.pdf, page 1"
+    "sourceReference": "Phy102 Multichoice question.pdf, page 1",
+    "option_explanations": {
+      "0": "Capacitance does not involve mass.",
+      "1": "Capacitance is C = Q/V.",
+      "2": "Capacitance does not involve current per length.",
+      "3": "Capacitance does not involve force."
+    }
   },
   {
     "id": "au-materials-20261018-phy-102-l-005",
@@ -797,7 +1091,13 @@
     ],
     "correct": 1,
     "explanation": "Potential difference is measured in volts.",
-    "sourceReference": "Phy102 Multichoice question.pdf, page 16"
+    "sourceReference": "Phy102 Multichoice question.pdf, page 16",
+    "option_explanations": {
+      "0": "The kilogram is the unit of mass.",
+      "1": "Potential difference is measured in volts.",
+      "2": "The newton is the unit of force.",
+      "3": "The second is the unit of time."
+    }
   },
   {
     "id": "au-materials-20261018-sen-201-l-001",
@@ -813,7 +1113,13 @@
     ],
     "correct": 0,
     "explanation": "Modules separate responsibilities and make a system easier to manage.",
-    "sourceReference": "Lecture1 Software Engineering Concepts and Principles.pdf, page 1"
+    "sourceReference": "Lecture1 Software Engineering Concepts and Principles.pdf, page 1",
+    "option_explanations": {
+      "0": "Modules separate responsibilities and make a system easier to manage.",
+      "1": "This makes software hard to change.",
+      "2": "Modules need interfaces to work together.",
+      "3": "Modularity depends on decomposition."
+    }
   },
   {
     "id": "au-materials-20261018-sen-201-l-002",
@@ -829,7 +1135,13 @@
     ],
     "correct": 0,
     "explanation": "Separating concerns keeps unrelated responsibilities from becoming entangled.",
-    "sourceReference": "Lecture1 Software Engineering Concepts and Principles.pdf, page 1"
+    "sourceReference": "Lecture1 Software Engineering Concepts and Principles.pdf, page 1",
+    "option_explanations": {
+      "0": "Separating concerns keeps unrelated responsibilities from becoming entangled.",
+      "1": "This makes software disordered.",
+      "2": "Duplication makes changes harder.",
+      "3": "Tight or random links make parts depend on each other."
+    }
   },
   {
     "id": "au-materials-20261018-sen-201-l-003",
@@ -845,7 +1157,13 @@
     ],
     "correct": 3,
     "explanation": "Verification checks the product against its specified requirements or design.",
-    "sourceReference": "Lecture1 Software Engineering Concepts and Principles.pdf, page 1"
+    "sourceReference": "Lecture1 Software Engineering Concepts and Principles.pdf, page 1",
+    "option_explanations": {
+      "0": "Size does not show correctness.",
+      "1": "The logo is not a specification test.",
+      "2": "Requirements are what the product is checked against.",
+      "3": "Verification checks the product against its specified requirements or design."
+    }
   },
   {
     "id": "au-materials-20261018-sen-201-l-004",
@@ -861,7 +1179,13 @@
     ],
     "correct": 3,
     "explanation": "Documentation records information needed to understand and maintain software.",
-    "sourceReference": "Lecture1 Software Engineering Concepts and Principles.pdf, page 1"
+    "sourceReference": "Lecture1 Software Engineering Concepts and Principles.pdf, page 1",
+    "option_explanations": {
+      "0": "Software can still change.",
+      "1": "Documentation cannot remove bugs.",
+      "2": "Tests are still needed.",
+      "3": "Documentation records information needed to understand and maintain software."
+    }
   },
   {
     "id": "au-materials-20261018-sen-201-l-005",
@@ -877,7 +1201,13 @@
     ],
     "correct": 1,
     "explanation": "Principles provide systematic guidance for engineering reliable software.",
-    "sourceReference": "Lecture1 Software Engineering Concepts and Principles.pdf, page 1"
+    "sourceReference": "Lecture1 Software Engineering Concepts and Principles.pdf, page 1",
+    "option_explanations": {
+      "0": "Projects can use different languages.",
+      "1": "Principles provide systematic guidance for engineering reliable software.",
+      "2": "Software always has some cost.",
+      "3": "Requirements are still needed."
+    }
   },
   {
     "id": "au-materials-20261018-ift-211-l-001",
@@ -893,7 +1223,13 @@
     ],
     "correct": 1,
     "explanation": "Binary is a base-2 system with two digit values.",
-    "sourceReference": "Digital Logic Design.pptx, slide 20"
+    "sourceReference": "Digital Logic Design.pptx, slide 20",
+    "option_explanations": {
+      "0": "0 to 7 are the octal digits.",
+      "1": "Binary is a base-2 system with two digit values.",
+      "2": "0 to 9 are the decimal digits.",
+      "3": "Binary has a 0 and has no 2."
+    }
   },
   {
     "id": "au-materials-20261018-ift-211-l-002",
@@ -909,7 +1245,13 @@
     ],
     "correct": 2,
     "explanation": "Logic gates operate on binary signals according to Boolean rules.",
-    "sourceReference": "Digital Logic Design.pptx, slide 24"
+    "sourceReference": "Digital Logic Design.pptx, slide 24",
+    "option_explanations": {
+      "0": "Paper is not stored by a gate.",
+      "1": "A graphics processor draws images.",
+      "2": "Logic gates operate on binary signals according to Boolean rules.",
+      "3": "A sensor measures temperature."
+    }
   },
   {
     "id": "au-materials-20261018-ift-211-l-003",
@@ -925,7 +1267,13 @@
     ],
     "correct": 2,
     "explanation": "AND is true only when both input conditions are true.",
-    "sourceReference": "Digital Logic Design.pptx, slide 20"
+    "sourceReference": "Digital Logic Design.pptx, slide 20",
+    "option_explanations": {
+      "0": "Two zeros give 0.",
+      "1": "One zero is enough to give 0.",
+      "2": "AND is true only when both input conditions are true.",
+      "3": "AND gives 1 for only one of the four input pairs."
+    }
   },
   {
     "id": "au-materials-20261018-ift-211-l-004",
@@ -941,7 +1289,13 @@
     ],
     "correct": 0,
     "explanation": "OR is false only if neither input is true.",
-    "sourceReference": "Digital Logic Design.pptx, slide 20"
+    "sourceReference": "Digital Logic Design.pptx, slide 20",
+    "option_explanations": {
+      "0": "OR is false only if neither input is true.",
+      "1": "OR gives 1 for three of the four input pairs.",
+      "2": "Two ones give 1.",
+      "3": "One input at 1 is enough to give 1."
+    }
   },
   {
     "id": "au-materials-20261018-ift-211-l-005",
@@ -957,7 +1311,13 @@
     ],
     "correct": 2,
     "explanation": "NOT changes 0 to 1 and 1 to 0.",
-    "sourceReference": "Digital Logic Design.pptx, slide 27"
+    "sourceReference": "Digital Logic Design.pptx, slide 27",
+    "option_explanations": {
+      "0": "It gives 1 when the input is 0.",
+      "1": "It gives 0 when the input is 1.",
+      "2": "NOT changes 0 to 1 and 1 to 0.",
+      "3": "An adder adds binary numbers."
+    }
   },
   {
     "id": "au-materials-20261018-ift-212-l-001",
@@ -973,7 +1333,13 @@
     ],
     "correct": 0,
     "explanation": "Stored-program computers keep executable instructions in memory.",
-    "sourceReference": "IFT 212 Chapter One - Lecture 1.pdf, page 1"
+    "sourceReference": "IFT 212 Chapter One - Lecture 1.pdf, page 1",
+    "option_explanations": {
+      "0": "Stored-program computers keep executable instructions in memory.",
+      "1": "Data is stored in the same memory.",
+      "2": "The computer must be able to read the instructions.",
+      "3": "New programs run on the same hardware."
+    }
   },
   {
     "id": "au-materials-20261018-ift-212-l-002",
@@ -989,7 +1355,13 @@
     ],
     "correct": 1,
     "explanation": "The instruction set defines the processor's machine-level operations.",
-    "sourceReference": "IFT 212 Chapter One - Lecture 1.pdf, page 6"
+    "sourceReference": "IFT 212 Chapter One - Lecture 1.pdf, page 6",
+    "option_explanations": {
+      "0": "Colour has no effect on instructions.",
+      "1": "The instruction set defines the processor's machine-level operations.",
+      "2": "This is a keyboard layout.",
+      "3": "Wiring belongs to the building."
+    }
   },
   {
     "id": "au-materials-20261018-ift-212-l-003",
@@ -1005,7 +1377,13 @@
     ],
     "correct": 2,
     "explanation": "Design decisions should support the intended computational workload.",
-    "sourceReference": "IFT 212 Chapter One - Lecture 1.pdf, page 10"
+    "sourceReference": "IFT 212 Chapter One - Lecture 1.pdf, page 10",
+    "option_explanations": {
+      "0": "Execution is measured to judge performance.",
+      "1": "Constraints always remain.",
+      "2": "Design decisions should support the intended computational workload.",
+      "3": "Programs remain different."
+    }
   },
   {
     "id": "au-materials-20261018-ift-212-l-004",
@@ -1021,7 +1399,13 @@
     ],
     "correct": 2,
     "explanation": "Computer design balances performance goals against resource costs.",
-    "sourceReference": "IFT 212 Chapter One - Lecture 1.pdf, page 1"
+    "sourceReference": "IFT 212 Chapter One - Lecture 1.pdf, page 1",
+    "option_explanations": {
+      "0": "This is about documents.",
+      "1": "This is about writing on paper.",
+      "2": "Computer design balances performance goals against resource costs.",
+      "3": "This is about weather."
+    }
   },
   {
     "id": "au-materials-20261018-ift-212-l-005",
@@ -1037,7 +1421,13 @@
     ],
     "correct": 3,
     "explanation": "Memory holds information needed during computation.",
-    "sourceReference": "IFT 212 Chapter One - Lecture 1.pdf, page 1"
+    "sourceReference": "IFT 212 Chapter One - Lecture 1.pdf, page 1",
+    "option_explanations": {
+      "0": "The power supply gives power.",
+      "1": "A printer prints.",
+      "2": "Input devices are still needed.",
+      "3": "Memory holds information needed during computation."
+    }
   },
   {
     "id": "au-materials-20261018-csc-203-l-001",
@@ -1053,7 +1443,13 @@
     ],
     "correct": 1,
     "explanation": "A proposition has a definite truth value.",
-    "sourceReference": "CSC 203 Discrete Structures NEW.pdf, page 11"
+    "sourceReference": "CSC 203 Discrete Structures NEW.pdf, page 11",
+    "option_explanations": {
+      "0": "An unfinished sentence has no truth value.",
+      "1": "A proposition has a definite truth value.",
+      "2": "A question is not true or false.",
+      "3": "A command is not true or false."
+    }
   },
   {
     "id": "au-materials-20261018-csc-203-l-002",
@@ -1069,7 +1465,13 @@
     ],
     "correct": 3,
     "explanation": "A conjunction requires both component propositions to be true.",
-    "sourceReference": "CSC 203 Discrete Structures NEW.pdf, page 3"
+    "sourceReference": "CSC 203 Discrete Structures NEW.pdf, page 3",
+    "option_explanations": {
+      "0": "If P is false, the whole is false.",
+      "1": "Two false parts give false.",
+      "2": "If Q is false, the whole is false.",
+      "3": "A conjunction requires both component propositions to be true."
+    }
   },
   {
     "id": "au-materials-20261018-csc-203-l-003",
@@ -1085,7 +1487,13 @@
     ],
     "correct": 3,
     "explanation": "An inclusive disjunction is false only when both operands are false.",
-    "sourceReference": "CSC 203 Discrete Structures NEW.pdf, page 4"
+    "sourceReference": "CSC 203 Discrete Structures NEW.pdf, page 4",
+    "option_explanations": {
+      "0": "One true part makes the whole true.",
+      "1": "P being true makes the whole true.",
+      "2": "Q being true makes the whole true.",
+      "3": "An inclusive disjunction is false only when both operands are false."
+    }
   },
   {
     "id": "au-materials-20261018-csc-203-l-004",
@@ -1101,7 +1509,13 @@
     ],
     "correct": 1,
     "explanation": "Negation maps true to false and false to true.",
-    "sourceReference": "CSC 203 Discrete Structures NEW.pdf, page 3"
+    "sourceReference": "CSC 203 Discrete Structures NEW.pdf, page 3",
+    "option_explanations": {
+      "0": "Negation does not count words.",
+      "1": "Negation maps true to false and false to true.",
+      "2": "It makes a true proposition false.",
+      "3": "It makes a false proposition true."
+    }
   },
   {
     "id": "au-materials-20261018-csc-203-l-005",
@@ -1117,7 +1531,13 @@
     ],
     "correct": 1,
     "explanation": "A tautology remains true for all possible input truth values.",
-    "sourceReference": "CSC 203 Discrete Structures NEW.pdf, page 6"
+    "sourceReference": "CSC 203 Discrete Structures NEW.pdf, page 6",
+    "option_explanations": {
+      "0": "This is a contradiction.",
+      "1": "A tautology remains true for all possible input truth values.",
+      "2": "A tautology is a formula, not a collection.",
+      "3": "A tautology such as P OR NOT P uses operators."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-202-l-001",
@@ -1133,7 +1553,13 @@
     ],
     "correct": 2,
     "explanation": "Structured analysis models how a system transforms and moves data.",
-    "sourceReference": "data flow diagram.docx, section 1"
+    "sourceReference": "data flow diagram.docx, section 1",
+    "option_explanations": {
+      "0": "Analysis comes before code.",
+      "1": "A background is a small design detail.",
+      "2": "Structured analysis models how a system transforms and moves data.",
+      "3": "Requirements must be found, not guessed."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-202-l-002",
@@ -1149,7 +1575,13 @@
     ],
     "correct": 3,
     "explanation": "Arrows show data moving between system elements.",
-    "sourceReference": "data flow diagram.docx, section 1"
+    "sourceReference": "data flow diagram.docx, section 1",
+    "option_explanations": {
+      "0": "A licence is a legal permission.",
+      "1": "Temperature is not shown.",
+      "2": "A margin is a page setting.",
+      "3": "Arrows show data moving between system elements."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-202-l-003",
@@ -1165,7 +1597,13 @@
     ],
     "correct": 1,
     "explanation": "A process performs a transformation on data.",
-    "sourceReference": "data flow diagram.docx, section 1"
+    "sourceReference": "data flow diagram.docx, section 1",
+    "option_explanations": {
+      "0": "Storing is done by a data store.",
+      "1": "A process performs a transformation on data.",
+      "2": "A cable is hardware.",
+      "3": "This is an external entity."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-202-l-004",
@@ -1181,7 +1619,13 @@
     ],
     "correct": 0,
     "explanation": "A data store holds information within the model.",
-    "sourceReference": "data flow diagram.docx, section 1"
+    "sourceReference": "data flow diagram.docx, section 1",
+    "option_explanations": {
+      "0": "A data store holds information within the model.",
+      "1": "A power switch is hardware.",
+      "2": "Colour is not data storage.",
+      "3": "A data store keeps the data."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-202-l-005",
@@ -1197,7 +1641,13 @@
     ],
     "correct": 0,
     "explanation": "External entities interact with the system across its boundary.",
-    "sourceReference": "data flow diagram.docx, section 1"
+    "sourceReference": "data flow diagram.docx, section 1",
+    "option_explanations": {
+      "0": "External entities interact with the system across its boundary.",
+      "1": "A register is inside the processor.",
+      "2": "This is a process.",
+      "3": "This is a data store."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-204-l-001",
@@ -1213,7 +1663,13 @@
     ],
     "correct": 2,
     "explanation": "HTML describes the structure and meaning of web content.",
-    "sourceReference": "html css.pdf, page 87"
+    "sourceReference": "html css.pdf, page 87",
+    "option_explanations": {
+      "0": "The operating system manages memory.",
+      "1": "Encryption is done by protocols such as TLS.",
+      "2": "HTML describes the structure and meaning of web content.",
+      "3": "The Java compiler does this."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-204-l-002",
@@ -1229,7 +1685,13 @@
     ],
     "correct": 3,
     "explanation": "CSS controls the styling and visual presentation of HTML content.",
-    "sourceReference": "html css.pdf, page 152"
+    "sourceReference": "html css.pdf, page 152",
+    "option_explanations": {
+      "0": "A database stores transactions.",
+      "1": "The processor design does this.",
+      "2": "Routers do this.",
+      "3": "CSS controls the styling and visual presentation of HTML content."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-204-l-003",
@@ -1245,7 +1707,13 @@
     ],
     "correct": 2,
     "explanation": "A browser requests web resources and presents them to the user.",
-    "sourceReference": "html css.pdf, page 15"
+    "sourceReference": "html css.pdf, page 15",
+    "option_explanations": {
+      "0": "A router sends packets between networks.",
+      "1": "A browser is software.",
+      "2": "A browser requests web resources and presents them to the user.",
+      "3": "A printer is controlled by its driver."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-204-l-004",
@@ -1261,7 +1729,13 @@
     ],
     "correct": 3,
     "explanation": "A web server handles requests and sends responses containing resources or data.",
-    "sourceReference": "html css.pdf, page 21"
+    "sourceReference": "html css.pdf, page 21",
+    "option_explanations": {
+      "0": "This is an image editor's job.",
+      "1": "This is not a server task.",
+      "2": "A monitor gives its own light.",
+      "3": "A web server handles requests and sends responses containing resources or data."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-204-l-005",
@@ -1277,7 +1751,13 @@
     ],
     "correct": 3,
     "explanation": "A URL identifies how and where a resource can be accessed.",
-    "sourceReference": "html css.pdf, page 219"
+    "sourceReference": "html css.pdf, page 219",
+    "option_explanations": {
+      "0": "A temperature is a reading.",
+      "1": "Brightness is a display setting.",
+      "2": "A word count is a property of a document.",
+      "3": "A URL identifies how and where a resource can be accessed."
+    }
   },
   {
     "id": "au-materials-20261018-cos-202-l-001",
@@ -1293,7 +1773,13 @@
     ],
     "correct": 3,
     "explanation": "A class defines the structure and behaviour of its instances.",
-    "sourceReference": "COS 202- COMP PROGRAMMING 1 - Copy.pdf, page 4"
+    "sourceReference": "COS 202- COMP PROGRAMMING 1 - Copy.pdf, page 4",
+    "option_explanations": {
+      "0": "The current values belong to an object.",
+      "1": "A printer is hardware.",
+      "2": "A chip is hardware.",
+      "3": "A class defines the structure and behaviour of its instances."
+    }
   },
   {
     "id": "au-materials-20261018-cos-202-l-002",
@@ -1309,7 +1795,13 @@
     ],
     "correct": 1,
     "explanation": "Objects are instances with state and behaviour.",
-    "sourceReference": "COS 202- COMP PROGRAMMING 1 - Copy.pdf, page 4"
+    "sourceReference": "COS 202- COMP PROGRAMMING 1 - Copy.pdf, page 4",
+    "option_explanations": {
+      "0": "A network port is used for connections.",
+      "1": "Objects are instances with state and behaviour.",
+      "2": "A warning is a message from the compiler.",
+      "3": "A filename is only a name."
+    }
   },
   {
     "id": "au-materials-20261018-cos-202-l-003",
@@ -1325,7 +1817,13 @@
     ],
     "correct": 1,
     "explanation": "Fields hold the data that describes an object's current state.",
-    "sourceReference": "COS 202- COMP PROGRAMMING 1 - Copy.pdf, page 3"
+    "sourceReference": "COS 202- COMP PROGRAMMING 1 - Copy.pdf, page 3",
+    "option_explanations": {
+      "0": "The compiler version does not describe an object.",
+      "1": "Fields hold the data that describes an object's current state.",
+      "2": "The extension shows the type of a file.",
+      "3": "Colour does not hold the object's data."
+    }
   },
   {
     "id": "au-materials-20261018-cos-202-l-004",
@@ -1341,7 +1839,13 @@
     ],
     "correct": 1,
     "explanation": "Methods define the actions an object can perform.",
-    "sourceReference": "COS 202- COMP PROGRAMMING 1 - Copy.pdf, page 3"
+    "sourceReference": "COS 202- COMP PROGRAMMING 1 - Copy.pdf, page 3",
+    "option_explanations": {
+      "0": "Initials do nothing.",
+      "1": "Methods define the actions an object can perform.",
+      "2": "Colour does nothing.",
+      "3": "Size is not an action."
+    }
   },
   {
     "id": "au-materials-20261018-cos-202-l-005",
@@ -1357,7 +1861,13 @@
     ],
     "correct": 1,
     "explanation": "Encapsulation groups state with the operations that act on it.",
-    "sourceReference": "COS 202- COMP PROGRAMMING 1 - Copy.pdf, page 5"
+    "sourceReference": "COS 202- COMP PROGRAMMING 1 - Copy.pdf, page 5",
+    "option_explanations": {
+      "0": "This is not about programming.",
+      "1": "Encapsulation groups state with the operations that act on it.",
+      "2": "Programs are made of many instructions.",
+      "3": "Comments and filenames are not state or behaviour."
+    }
   },
   {
     "id": "au-materials-20261018-gst-212-l-001",
@@ -1373,7 +1883,13 @@
     ],
     "correct": 0,
     "explanation": "The terms philo and sophia express love and wisdom.",
-    "sourceReference": "Philosophy, Logic and Human Existence Note 1-3_043619.pdf, page 1"
+    "sourceReference": "Philosophy, Logic and Human Existence Note 1-3_043619.pdf, page 1",
+    "option_explanations": {
+      "0": "The terms philo and sophia express love and wisdom.",
+      "1": "This is closer to engineering.",
+      "2": "The word phobia means fear.",
+      "3": "Philosophers seek wisdom. They do not claim to own it."
+    }
   },
   {
     "id": "au-materials-20261018-gst-212-l-002",
@@ -1389,7 +1905,13 @@
     ],
     "correct": 0,
     "explanation": "Metaphysics examines the nature of reality and being.",
-    "sourceReference": "Philosophy, Logic and Human Existence Note 1-3_043619.pdf, page 1"
+    "sourceReference": "Philosophy, Logic and Human Existence Note 1-3_043619.pdf, page 1",
+    "option_explanations": {
+      "0": "Metaphysics examines the nature of reality and being.",
+      "1": "Bookkeeping records money.",
+      "2": "Typography is the design of printed text.",
+      "3": "Meteorology studies weather."
+    }
   },
   {
     "id": "au-materials-20261018-gst-212-l-003",
@@ -1405,7 +1927,13 @@
     ],
     "correct": 2,
     "explanation": "Epistemology asks what knowledge is and how it can be justified.",
-    "sourceReference": "Philosophy, Logic and Human Existence Note 1-3_043619.pdf, page 1"
+    "sourceReference": "Philosophy, Logic and Human Existence Note 1-3_043619.pdf, page 1",
+    "option_explanations": {
+      "0": "Agronomy studies crops and soil.",
+      "1": "Mechanics studies motion and force.",
+      "2": "Epistemology asks what knowledge is and how it can be justified.",
+      "3": "Cartography is map making."
+    }
   },
   {
     "id": "au-materials-20261018-gst-212-l-004",
@@ -1421,7 +1949,13 @@
     ],
     "correct": 2,
     "explanation": "Ethics studies moral principles, values and conduct.",
-    "sourceReference": "Philosophy, Logic and Human Existence Note 1-3_043619.pdf, page 1"
+    "sourceReference": "Philosophy, Logic and Human Existence Note 1-3_043619.pdf, page 1",
+    "option_explanations": {
+      "0": "Phonetics studies speech sounds.",
+      "1": "Geology studies the Earth.",
+      "2": "Ethics studies moral principles, values and conduct.",
+      "3": "Optics studies light."
+    }
   },
   {
     "id": "au-materials-20261018-gst-212-l-005",
@@ -1437,7 +1971,13 @@
     ],
     "correct": 1,
     "explanation": "Logic examines the structure and validity of arguments.",
-    "sourceReference": "Philosophy, Logic and Human Existence Note 1-3_043619.pdf, page 16"
+    "sourceReference": "Philosophy, Logic and Human Existence Note 1-3_043619.pdf, page 16",
+    "option_explanations": {
+      "0": "Musical notation is for writing music.",
+      "1": "Logic examines the structure and validity of arguments.",
+      "2": "Weather is studied in meteorology.",
+      "3": "This is part of the history of architecture."
+    }
   },
   {
     "id": "au-materials-20261018-ent-211-l-001",
@@ -1453,7 +1993,13 @@
     ],
     "correct": 2,
     "explanation": "An opportunity combines an idea with feasible value creation.",
-    "sourceReference": "BUSINESS OPPORTUNITY AND BUSINESS IDEAS.pdf, page 1"
+    "sourceReference": "BUSINESS OPPORTUNITY AND BUSINESS IDEAS.pdf, page 1",
+    "option_explanations": {
+      "0": "Without customers there is no opportunity.",
+      "1": "An opportunity must be possible.",
+      "2": "An opportunity combines an idea with feasible value creation.",
+      "3": "A name alone does not meet a need."
+    }
   },
   {
     "id": "au-materials-20261018-ent-211-l-002",
@@ -1469,7 +2015,13 @@
     ],
     "correct": 0,
     "explanation": "Customer needs help establish whether an idea offers useful value.",
-    "sourceReference": "BUSINESS OPPORTUNITY AND BUSINESS IDEAS.pdf, page 6"
+    "sourceReference": "BUSINESS OPPORTUNITY AND BUSINESS IDEAS.pdf, page 6",
+    "option_explanations": {
+      "0": "Customer needs help establish whether an idea offers useful value.",
+      "1": "Competitors remain.",
+      "2": "Profit is never guaranteed at once.",
+      "3": "Studying needs is how you understand demand."
+    }
   },
   {
     "id": "au-materials-20261018-ent-211-l-003",
@@ -1485,7 +2037,13 @@
     ],
     "correct": 3,
     "explanation": "Knowledge and experience influence which opportunities people notice.",
-    "sourceReference": "BUSINESS OPPORTUNITY AND BUSINESS IDEAS.pdf, page 1"
+    "sourceReference": "BUSINESS OPPORTUNITY AND BUSINESS IDEAS.pdf, page 1",
+    "option_explanations": {
+      "0": "Experience does change what people notice.",
+      "1": "People notice different things.",
+      "2": "Chance is not the only factor.",
+      "3": "Knowledge and experience influence which opportunities people notice."
+    }
   },
   {
     "id": "au-materials-20261018-ent-211-l-004",
@@ -1501,7 +2059,13 @@
     ],
     "correct": 3,
     "explanation": "Market assessment examines whether people need and may buy the offering.",
-    "sourceReference": "BUSINESS OPPORTUNITY AND BUSINESS IDEAS.pdf, page 1"
+    "sourceReference": "BUSINESS OPPORTUNITY AND BUSINESS IDEAS.pdf, page 1",
+    "option_explanations": {
+      "0": "Some risk always remains.",
+      "1": "Competitors are part of the study.",
+      "2": "An office colour is not a market question.",
+      "3": "Market assessment examines whether people need and may buy the offering."
+    }
   },
   {
     "id": "au-materials-20261018-ent-211-l-005",
@@ -1517,7 +2081,13 @@
     ],
     "correct": 0,
     "explanation": "Resource requirements affect practical feasibility.",
-    "sourceReference": "BUSINESS OPPORTUNITY AND BUSINESS IDEAS.pdf, page 1"
+    "sourceReference": "BUSINESS OPPORTUNITY AND BUSINESS IDEAS.pdf, page 1",
+    "option_explanations": {
+      "0": "Resource requirements affect practical feasibility.",
+      "1": "Resources do not prove profit.",
+      "2": "Others can still compete.",
+      "3": "Checking resources is part of planning."
+    }
   },
   {
     "id": "au-materials-20261018-csc-301-l-001",
@@ -1533,7 +2103,13 @@
     ],
     "correct": 2,
     "explanation": "An interface specifies how the structure can be used without exposing its implementation.",
-    "sourceReference": "DATA STRUCTURE AU LECTURE NOTE.pdf, page 1"
+    "sourceReference": "DATA STRUCTURE AU LECTURE NOTE.pdf, page 1",
+    "option_explanations": {
+      "0": "The memory layout belongs to the implementation.",
+      "1": "A filename says nothing about use.",
+      "2": "An interface specifies how the structure can be used without exposing its implementation.",
+      "3": "The author is not part of the interface."
+    }
   },
   {
     "id": "au-materials-20261018-csc-301-l-002",
@@ -1549,7 +2125,13 @@
     ],
     "correct": 3,
     "explanation": "Implementation supplies the concrete representation and algorithms behind the interface.",
-    "sourceReference": "DATA STRUCTURE AU LECTURE NOTE.pdf, page 1"
+    "sourceReference": "DATA STRUCTURE AU LECTURE NOTE.pdf, page 1",
+    "option_explanations": {
+      "0": "The list of operations is the interface.",
+      "1": "A network address is not part of it.",
+      "2": "A title gives no working code.",
+      "3": "Implementation supplies the concrete representation and algorithms behind the interface."
+    }
   },
   {
     "id": "au-materials-20261018-csc-301-l-003",
@@ -1565,7 +2147,13 @@
     ],
     "correct": 1,
     "explanation": "Time complexity characterises computational work relative to input size.",
-    "sourceReference": "DATA STRUCTURE AU LECTURE NOTE.pdf, page 1"
+    "sourceReference": "DATA STRUCTURE AU LECTURE NOTE.pdf, page 1",
+    "option_explanations": {
+      "0": "The monitor has nothing to do with it.",
+      "1": "Time complexity characterises computational work relative to input size.",
+      "2": "A name does not affect growth in time.",
+      "3": "The date does not matter."
+    }
   },
   {
     "id": "au-materials-20261018-csc-301-l-004",
@@ -1581,7 +2169,13 @@
     ],
     "correct": 3,
     "explanation": "Space complexity concerns memory usage as input size changes.",
-    "sourceReference": "DATA STRUCTURE AU LECTURE NOTE.pdf, page 1"
+    "sourceReference": "DATA STRUCTURE AU LECTURE NOTE.pdf, page 1",
+    "option_explanations": {
+      "0": "This is a building measure.",
+      "1": "This is a hardware measure.",
+      "2": "This is a network layout measure.",
+      "3": "Space complexity concerns memory usage as input size changes."
+    }
   },
   {
     "id": "au-materials-20261018-csc-301-l-005",
@@ -1597,7 +2191,13 @@
     ],
     "correct": 1,
     "explanation": "Worst-case analysis bounds the slowest behaviour for a specified input size.",
-    "sourceReference": "DATA STRUCTURE AU LECTURE NOTE.pdf, page 1"
+    "sourceReference": "DATA STRUCTURE AU LECTURE NOTE.pdf, page 1",
+    "option_explanations": {
+      "0": "The fastest input is the best case.",
+      "1": "Worst-case analysis bounds the slowest behaviour for a specified input size.",
+      "2": "A minimum time is a lower limit.",
+      "3": "Screen refresh is not an algorithm."
+    }
   },
   {
     "id": "au-materials-20261018-csc-308-l-001",
@@ -1613,7 +2213,13 @@
     ],
     "correct": 2,
     "explanation": "The OS coordinates resource use and supports program execution.",
-    "sourceReference": "OPERATING SYSTEMMM.pptx, slide 2"
+    "sourceReference": "OPERATING SYSTEMMM.pptx, slide 2",
+    "option_explanations": {
+      "0": "Processors are made in factories.",
+      "1": "An application prints certificates.",
+      "2": "The OS coordinates resource use and supports program execution.",
+      "3": "A design program draws logos."
+    }
   },
   {
     "id": "au-materials-20261018-csc-308-l-002",
@@ -1629,7 +2235,13 @@
     ],
     "correct": 0,
     "explanation": "Scheduling allocates processor time among processes.",
-    "sourceReference": "OPERATING SYSTEMMM.pptx, slide 16"
+    "sourceReference": "OPERATING SYSTEMMM.pptx, slide 16",
+    "option_explanations": {
+      "0": "Scheduling allocates processor time among processes.",
+      "1": "This is a language setting.",
+      "2": "This is file management.",
+      "3": "This is a display setting."
+    }
   },
   {
     "id": "au-materials-20261018-csc-308-l-003",
@@ -1645,7 +2257,13 @@
     ],
     "correct": 0,
     "explanation": "File management handles naming, storage, retrieval and protection of files.",
-    "sourceReference": "OPERATING SYSTEMMM.pptx, slide 4"
+    "sourceReference": "OPERATING SYSTEMMM.pptx, slide 4",
+    "option_explanations": {
+      "0": "File management handles naming, storage, retrieval and protection of files.",
+      "1": "Shading is a graphics task.",
+      "2": "Fabrication is manufacturing.",
+      "3": "Focusing is done by a lens."
+    }
   },
   {
     "id": "au-materials-20261018-csc-308-l-004",
@@ -1661,7 +2279,13 @@
     ],
     "correct": 3,
     "explanation": "Memory management records use and allocates or releases memory.",
-    "sourceReference": "OPERATING SYSTEMMM.pptx, slide 5"
+    "sourceReference": "OPERATING SYSTEMMM.pptx, slide 5",
+    "option_explanations": {
+      "0": "Colouring is a display task.",
+      "1": "Proofreading is an application task.",
+      "2": "Font rendering is a display task.",
+      "3": "Memory management records use and allocates or releases memory."
+    }
   },
   {
     "id": "au-materials-20261018-csc-308-l-005",
@@ -1677,7 +2301,13 @@
     ],
     "correct": 2,
     "explanation": "Device drivers implement communication with particular hardware.",
-    "sourceReference": "OPERATING SYSTEMMM.pptx, slide 4"
+    "sourceReference": "OPERATING SYSTEMMM.pptx, slide 4",
+    "option_explanations": {
+      "0": "Formulas work inside a spreadsheet.",
+      "1": "Hardware cannot read these.",
+      "2": "Device drivers implement communication with particular hardware.",
+      "3": "Text files do not control devices."
+    }
   },
   {
     "id": "au-materials-20261018-csc-309-l-001",
@@ -1693,7 +2323,13 @@
     ],
     "correct": 3,
     "explanation": "Perception uses sensors or input data to observe the environment.",
-    "sourceReference": "CSC 309 – ARTIFICIAL INTELLIGENCE - LECTURE 1.pdf, page 5"
+    "sourceReference": "CSC 309 – ARTIFICIAL INTELLIGENCE - LECTURE 1.pdf, page 5",
+    "option_explanations": {
+      "0": "Replacing a processor is repair.",
+      "1": "A filename tells nothing about the environment.",
+      "2": "A logo is output.",
+      "3": "Perception uses sensors or input data to observe the environment."
+    }
   },
   {
     "id": "au-materials-20261018-csc-309-l-002",
@@ -1709,7 +2345,13 @@
     ],
     "correct": 0,
     "explanation": "Reasoning uses available information to infer conclusions.",
-    "sourceReference": "CSC 309 – ARTIFICIAL INTELLIGENCE - LECTURE 1.pdf, page 5"
+    "sourceReference": "CSC 309 – ARTIFICIAL INTELLIGENCE - LECTURE 1.pdf, page 5",
+    "option_explanations": {
+      "0": "Reasoning uses available information to infer conclusions.",
+      "1": "This is a display change.",
+      "2": "This is a simple measurement.",
+      "3": "Reasoning needs interpretation."
+    }
   },
   {
     "id": "au-materials-20261018-csc-309-l-003",
@@ -1725,7 +2367,13 @@
     ],
     "correct": 2,
     "explanation": "Learning methods use experience or data to improve task performance.",
-    "sourceReference": "CSC 309 – ARTIFICIAL INTELLIGENCE - LECTURE 1.pdf, page 5"
+    "sourceReference": "CSC 309 – ARTIFICIAL INTELLIGENCE - LECTURE 1.pdf, page 5",
+    "option_explanations": {
+      "0": "Predictions can still be wrong.",
+      "1": "This is a rule-based system.",
+      "2": "Learning methods use experience or data to improve task performance.",
+      "3": "Learning needs input."
+    }
   },
   {
     "id": "au-materials-20261018-csc-309-l-004",
@@ -1741,7 +2389,13 @@
     ],
     "correct": 3,
     "explanation": "Narrow AI targets a specific capability rather than unrestricted intelligence.",
-    "sourceReference": "CSC 309 – ARTIFICIAL INTELLIGENCE - LECTURE 1.pdf, page 7"
+    "sourceReference": "CSC 309 – ARTIFICIAL INTELLIGENCE - LECTURE 1.pdf, page 7",
+    "option_explanations": {
+      "0": "It has a clear task.",
+      "1": "This would be general AI.",
+      "2": "It needs data as input.",
+      "3": "Narrow AI targets a specific capability rather than unrestricted intelligence."
+    }
   },
   {
     "id": "au-materials-20261018-csc-309-l-005",
@@ -1757,7 +2411,13 @@
     ],
     "correct": 1,
     "explanation": "NLP concerns computational processing of human language.",
-    "sourceReference": "CSC 309 – ARTIFICIAL INTELLIGENCE - LECTURE 1.pdf, page 8"
+    "sourceReference": "CSC 309 – ARTIFICIAL INTELLIGENCE - LECTURE 1.pdf, page 8",
+    "option_explanations": {
+      "0": "Etching is chip making.",
+      "1": "NLP concerns computational processing of human language.",
+      "2": "Partitioning divides a disk.",
+      "3": "Voltage regulation is electronics."
+    }
   },
   {
     "id": "au-materials-20261018-csc-322-l-001",
@@ -1773,7 +2433,13 @@
     ],
     "correct": 2,
     "explanation": "Feasibility examines whether a proposed idea can work in practice.",
-    "sourceReference": "Solution to the Test CSC 322.pdf, page 1"
+    "sourceReference": "Solution to the Test CSC 322.pdf, page 1",
+    "option_explanations": {
+      "0": "Testing is still needed later.",
+      "1": "A study cannot guarantee profit.",
+      "2": "Feasibility examines whether a proposed idea can work in practice.",
+      "3": "A logo does not show that an idea works."
+    }
   },
   {
     "id": "au-materials-20261018-csc-322-l-002",
@@ -1789,7 +2455,13 @@
     ],
     "correct": 3,
     "explanation": "Using others' work without proper acknowledgement undermines academic and professional integrity.",
-    "sourceReference": "Solution to the Test CSC 322.pdf, page 1"
+    "sourceReference": "Solution to the Test CSC 322.pdf, page 1",
+    "option_explanations": {
+      "0": "Clear explanations are good practice.",
+      "1": "Accurate data is good practice.",
+      "2": "Naming sources is good practice.",
+      "3": "Using others' work without proper acknowledgement undermines academic and professional integrity."
+    }
   },
   {
     "id": "au-materials-20261018-csc-322-l-003",
@@ -1805,7 +2477,13 @@
     ],
     "correct": 3,
     "explanation": "Innovation can improve existing products as well as introduce new ones.",
-    "sourceReference": "Solution to the Test CSC 322.pdf, page 1"
+    "sourceReference": "Solution to the Test CSC 322.pdf, page 1",
+    "option_explanations": {
+      "0": "Innovation starts from customer needs.",
+      "1": "A filename does not improve a product.",
+      "2": "Innovation needs new ideas.",
+      "3": "Innovation can improve existing products as well as introduce new ones."
+    }
   },
   {
     "id": "au-materials-20261018-csc-322-l-004",
@@ -1821,7 +2499,13 @@
     ],
     "correct": 0,
     "explanation": "Feedback helps identify whether the product meets customer needs.",
-    "sourceReference": "Solution to the Test CSC 322.pdf, page 3"
+    "sourceReference": "Solution to the Test CSC 322.pdf, page 3",
+    "option_explanations": {
+      "0": "Feedback helps identify whether the product meets customer needs.",
+      "1": "Some suggestions may be wrong.",
+      "2": "Feedback helps you to understand customers.",
+      "3": "Quality checks are still needed."
+    }
   },
   {
     "id": "au-materials-20261018-csc-322-l-005",
@@ -1837,7 +2521,13 @@
     ],
     "correct": 1,
     "explanation": "Truthful communication supports trust and responsible marketing.",
-    "sourceReference": "Solution to the Test CSC 322.pdf, page 1"
+    "sourceReference": "Solution to the Test CSC 322.pdf, page 1",
+    "option_explanations": {
+      "0": "This breaks privacy.",
+      "1": "Truthful communication supports trust and responsible marketing.",
+      "2": "This deceives buyers.",
+      "3": "This deceives buyers."
+    }
   },
   {
     "id": "au-materials-20261018-ict-305-l-001",
@@ -1853,7 +2543,13 @@
     ],
     "correct": 0,
     "explanation": "Simplex communication has a single direction of data flow.",
-    "sourceReference": "ICT 305 MATERIAL-1-Converted.pdf, page 5"
+    "sourceReference": "ICT 305 MATERIAL-1-Converted.pdf, page 5",
+    "option_explanations": {
+      "0": "Simplex communication has a single direction of data flow.",
+      "1": "Half duplex goes both ways, one at a time.",
+      "2": "Full duplex goes both ways at once.",
+      "3": "This is not one of the standard modes."
+    }
   },
   {
     "id": "au-materials-20261018-ict-305-l-002",
@@ -1869,7 +2565,13 @@
     ],
     "correct": 0,
     "explanation": "Half-duplex communication alternates the direction of transmission.",
-    "sourceReference": "ICT 305 MATERIAL-1-Converted.pdf, page 6"
+    "sourceReference": "ICT 305 MATERIAL-1-Converted.pdf, page 6",
+    "option_explanations": {
+      "0": "Half-duplex communication alternates the direction of transmission.",
+      "1": "Full duplex works both ways at the same time.",
+      "2": "Without transmission there is no communication.",
+      "3": "Simplex works in one direction only."
+    }
   },
   {
     "id": "au-materials-20261018-ict-305-l-003",
@@ -1885,7 +2587,13 @@
     ],
     "correct": 2,
     "explanation": "Full-duplex links support sending and receiving at the same time.",
-    "sourceReference": "ICT 305 MATERIAL-1-Converted.pdf, page 7"
+    "sourceReference": "ICT 305 MATERIAL-1-Converted.pdf, page 7",
+    "option_explanations": {
+      "0": "Unidirectional means one direction.",
+      "1": "Simplex works in one direction only.",
+      "2": "Full-duplex links support sending and receiving at the same time.",
+      "3": "Half duplex takes turns."
+    }
   },
   {
     "id": "au-materials-20261018-ict-305-l-004",
@@ -1901,7 +2609,13 @@
     ],
     "correct": 1,
     "explanation": "Serial transmission sends bits one after another.",
-    "sourceReference": "ICT 305 MATERIAL-1-Converted.pdf, page 9"
+    "sourceReference": "ICT 305 MATERIAL-1-Converted.pdf, page 9",
+    "option_explanations": {
+      "0": "Bits are signals, not printed symbols.",
+      "1": "Serial transmission sends bits one after another.",
+      "2": "This is parallel transmission.",
+      "3": "Bits are sent without being turned into words."
+    }
   },
   {
     "id": "au-materials-20261018-ict-305-l-005",
@@ -1917,7 +2631,13 @@
     ],
     "correct": 1,
     "explanation": "Parallel transmission uses multiple data paths at the same time.",
-    "sourceReference": "ICT 305 MATERIAL-1-Converted.pdf, page 10"
+    "sourceReference": "ICT 305 MATERIAL-1-Converted.pdf, page 10",
+    "option_explanations": {
+      "0": "Parallel lines still have to be synchronised.",
+      "1": "Parallel transmission uses multiple data paths at the same time.",
+      "2": "It can carry any kind of data.",
+      "3": "It sends several bits at once."
+    }
   },
   {
     "id": "au-materials-20261018-cyb-305-l-001",
@@ -1933,7 +2653,13 @@
     ],
     "correct": 0,
     "explanation": "Digital forensics investigates information from digital devices and systems.",
-    "sourceReference": "Week1 Introduction to Digital Forensics.pdf, page 3"
+    "sourceReference": "Week1 Introduction to Digital Forensics.pdf, page 3",
+    "option_explanations": {
+      "0": "Digital forensics investigates information from digital devices and systems.",
+      "1": "This is a hardware upgrade.",
+      "2": "This is equipment repair.",
+      "3": "This is graphic design."
+    }
   },
   {
     "id": "au-materials-20261018-cyb-305-l-002",
@@ -1949,7 +2675,13 @@
     ],
     "correct": 3,
     "explanation": "Preservation aims to keep evidence reliable and unaltered.",
-    "sourceReference": "Week1 Introduction to Digital Forensics.pdf, page 9"
+    "sourceReference": "Week1 Introduction to Digital Forensics.pdf, page 9",
+    "option_explanations": {
+      "0": "Evidence can also show that a suspect is innocent.",
+      "1": "Changing the record destroys its value.",
+      "2": "Removing information is tampering.",
+      "3": "Preservation aims to keep evidence reliable and unaltered."
+    }
   },
   {
     "id": "au-materials-20261018-cyb-305-l-003",
@@ -1965,7 +2697,13 @@
     ],
     "correct": 1,
     "explanation": "A custody record traces evidence handling and transfers.",
-    "sourceReference": "Notes on Digital Forensics(1).pdf, page 67"
+    "sourceReference": "Notes on Digital Forensics(1).pdf, page 67",
+    "option_explanations": {
+      "0": "Screen resolution is not about handling evidence.",
+      "1": "A custody record traces evidence handling and transfers.",
+      "2": "The price is not part of the record.",
+      "3": "A preferred tool says nothing about who held the evidence."
+    }
   },
   {
     "id": "au-materials-20261018-cyb-305-l-004",
@@ -1981,7 +2719,13 @@
     ],
     "correct": 2,
     "explanation": "Repeatable methods support independent checking of findings.",
-    "sourceReference": "Week1 Introduction to Digital Forensics.pdf, page 3"
+    "sourceReference": "Week1 Introduction to Digital Forensics.pdf, page 3",
+    "option_explanations": {
+      "0": "Others can repeat the work only if it is documented.",
+      "1": "Evidence must stay unchanged.",
+      "2": "Repeatable methods support independent checking of findings.",
+      "3": "A method can be repeated and still lead to a wrong conclusion."
+    }
   },
   {
     "id": "au-materials-20261018-cyb-305-l-005",
@@ -1997,7 +2741,13 @@
     ],
     "correct": 3,
     "explanation": "Documentation makes investigative actions and conclusions traceable.",
-    "sourceReference": "Week1 Introduction to Digital Forensics.pdf, page 4"
+    "sourceReference": "Week1 Introduction to Digital Forensics.pdf, page 4",
+    "option_explanations": {
+      "0": "Deleting the evidence ends the investigation.",
+      "1": "Without records nobody can check the work.",
+      "2": "The conclusion must come from the evidence.",
+      "3": "Documentation makes investigative actions and conclusions traceable."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-301-l-001",
@@ -2013,7 +2763,13 @@
     ],
     "correct": 3,
     "explanation": "An alphabet supplies the symbols used to form strings.",
-    "sourceReference": "AUE-CSC 301 - FORMAL THEORY OF COMPUTATION AND AUTOMATA(1).pdf, page 2"
+    "sourceReference": "AUE-CSC 301 - FORMAL THEORY OF COMPUTATION AND AUTOMATA(1).pdf, page 2",
+    "option_explanations": {
+      "0": "An alphabet can be any symbols, for example 0 and 1.",
+      "1": "An alphabet is finite.",
+      "2": "Sentences are built from symbols.",
+      "3": "An alphabet supplies the symbols used to form strings."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-301-l-002",
@@ -2029,7 +2785,13 @@
     ],
     "correct": 0,
     "explanation": "Strings are finite symbol sequences.",
-    "sourceReference": "AUE-CSC 301 - FORMAL THEORY OF COMPUTATION AND AUTOMATA(1).pdf, page 2"
+    "sourceReference": "AUE-CSC 301 - FORMAL THEORY OF COMPUTATION AND AUTOMATA(1).pdf, page 2",
+    "option_explanations": {
+      "0": "Strings are finite symbol sequences.",
+      "1": "A string has an order and is made of symbols.",
+      "2": "A string does not have to be an instruction.",
+      "3": "A grammar rule tells how strings are made."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-301-l-003",
@@ -2045,7 +2807,13 @@
     ],
     "correct": 3,
     "explanation": "A formal language consists of strings satisfying specified rules.",
-    "sourceReference": "AUE-CSC 301 - FORMAL THEORY OF COMPUTATION AND AUTOMATA(1).pdf, page 2"
+    "sourceReference": "AUE-CSC 301 - FORMAL THEORY OF COMPUTATION AND AUTOMATA(1).pdf, page 2",
+    "option_explanations": {
+      "0": "A formal language is about symbols, not sound.",
+      "1": "A list of companies is not a language.",
+      "2": "A computer is a machine.",
+      "3": "A formal language consists of strings satisfying specified rules."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-301-l-004",
@@ -2061,7 +2829,13 @@
     ],
     "correct": 1,
     "explanation": "A grammar defines how language strings can be generated.",
-    "sourceReference": "AUE-CSC 301 - FORMAL THEORY OF COMPUTATION AND AUTOMATA(1).pdf, page 2"
+    "sourceReference": "AUE-CSC 301 - FORMAL THEORY OF COMPUTATION AND AUTOMATA(1).pdf, page 2",
+    "option_explanations": {
+      "0": "Voltage is about hardware.",
+      "1": "A grammar defines how language strings can be generated.",
+      "2": "A font only changes how letters look.",
+      "3": "An address belongs to a network."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-301-l-005",
@@ -2077,7 +2851,13 @@
     ],
     "correct": 3,
     "explanation": "Computability distinguishes algorithmically solvable problems from unsolvable ones.",
-    "sourceReference": "AUE-CSC 301 - FORMAL THEORY OF COMPUTATION AND AUTOMATA(1).pdf, page 3"
+    "sourceReference": "AUE-CSC 301 - FORMAL THEORY OF COMPUTATION AND AUTOMATA(1).pdf, page 3",
+    "option_explanations": {
+      "0": "Printing is an output matter.",
+      "1": "Brightness is a display matter.",
+      "2": "Price is a business matter.",
+      "3": "Computability distinguishes algorithmically solvable problems from unsolvable ones."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-303-l-001",
@@ -2093,7 +2873,13 @@
     ],
     "correct": 0,
     "explanation": "E-commerce uses electronic networks for commercial activity.",
-    "sourceReference": "E-COMMERCE CLASS ONE.pdf, page 4"
+    "sourceReference": "E-COMMERCE CLASS ONE.pdf, page 4",
+    "option_explanations": {
+      "0": "E-commerce uses electronic networks for commercial activity.",
+      "1": "Handwritten notes are not electronic.",
+      "2": "Making cases is manufacturing.",
+      "3": "Repair is a technical service."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-303-l-002",
@@ -2109,7 +2895,13 @@
     ],
     "correct": 3,
     "explanation": "B2B means business-to-business commerce.",
-    "sourceReference": "E-COMMERCE CLASS ONE.pdf, page 14"
+    "sourceReference": "E-COMMERCE CLASS ONE.pdf, page 14",
+    "option_explanations": {
+      "0": "Consumers selling to each other is C2C.",
+      "1": "This is about hardware.",
+      "2": "Elections are not commerce.",
+      "3": "B2B means business-to-business commerce."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-303-l-003",
@@ -2125,7 +2917,13 @@
     ],
     "correct": 3,
     "explanation": "B2C connects a business with an individual customer.",
-    "sourceReference": "E-COMMERCE CLASS ONE.pdf, page 23"
+    "sourceReference": "E-COMMERCE CLASS ONE.pdf, page 23",
+    "option_explanations": {
+      "0": "Government buying is B2G.",
+      "1": "Backup is about data safety.",
+      "2": "This is C2C.",
+      "3": "B2C connects a business with an individual customer."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-303-l-004",
@@ -2141,7 +2939,13 @@
     ],
     "correct": 2,
     "explanation": "Electronic funds transfer moves money through electronic systems.",
-    "sourceReference": "E-COMMERCE CLASS ONE.pdf, page 5"
+    "sourceReference": "E-COMMERCE CLASS ONE.pdf, page 5",
+    "option_explanations": {
+      "0": "Cash is a physical payment.",
+      "1": "Barter exchanges goods without money.",
+      "2": "Electronic funds transfer moves money through electronic systems.",
+      "3": "A promise is not a payment."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-303-l-005",
@@ -2157,7 +2961,13 @@
     ],
     "correct": 0,
     "explanation": "Online ordering can be available beyond the opening hours of a physical shop.",
-    "sourceReference": "E-COMMERCE CLASS ONE.pdf, page 5"
+    "sourceReference": "E-COMMERCE CLASS ONE.pdf, page 5",
+    "option_explanations": {
+      "0": "Online ordering can be available beyond the opening hours of a physical shop.",
+      "1": "Customers still need help.",
+      "2": "A website can still go down.",
+      "3": "Delivery still takes time."
+    }
   },
   {
     "id": "au-materials-20261018-dts-304-l-001",
@@ -2173,7 +2983,13 @@
     ],
     "correct": 3,
     "explanation": "A DBMS supports defining, storing, retrieving and controlling data.",
-    "sourceReference": "dbms class one.pptx, slide 4"
+    "sourceReference": "dbms class one.pptx, slide 4",
+    "option_explanations": {
+      "0": "Icons are drawn with design software.",
+      "1": "A fan cools a processor.",
+      "2": "A printer prints documents.",
+      "3": "A DBMS supports defining, storing, retrieving and controlling data."
+    }
   },
   {
     "id": "au-materials-20261018-dts-304-l-002",
@@ -2189,7 +3005,13 @@
     ],
     "correct": 2,
     "explanation": "Repeated copies of the same data can waste storage and cause inconsistency.",
-    "sourceReference": "dbms class one.pptx, slide 3"
+    "sourceReference": "dbms class one.pptx, slide 3",
+    "option_explanations": {
+      "0": "Resolution is about screens.",
+      "1": "An instruction tells the CPU what to do.",
+      "2": "Repeated copies of the same data can waste storage and cause inconsistency.",
+      "3": "Copies can disagree, so nothing is guaranteed."
+    }
   },
   {
     "id": "au-materials-20261018-dts-304-l-003",
@@ -2205,7 +3027,13 @@
     ],
     "correct": 1,
     "explanation": "Integrity constraints help maintain valid and consistent data.",
-    "sourceReference": "dbms class one.pptx, slide 6"
+    "sourceReference": "dbms class one.pptx, slide 6",
+    "option_explanations": {
+      "0": "Colour does not affect correctness.",
+      "1": "Integrity constraints help maintain valid and consistent data.",
+      "2": "Price does not affect correctness.",
+      "3": "The length of a name does not affect correctness."
+    }
   },
   {
     "id": "au-materials-20261018-dts-304-l-004",
@@ -2221,7 +3049,13 @@
     ],
     "correct": 2,
     "explanation": "Recovery helps return the database to a usable consistent state after disruption.",
-    "sourceReference": "dbms class one.pptx, slide 5"
+    "sourceReference": "dbms class one.pptx, slide 5",
+    "option_explanations": {
+      "0": "No system can prevent every failure.",
+      "1": "Recovery depends on backups.",
+      "2": "Recovery helps return the database to a usable consistent state after disruption.",
+      "3": "Recovery is about safety, not speed."
+    }
   },
   {
     "id": "au-materials-20261018-dts-304-l-005",
@@ -2237,7 +3071,13 @@
     ],
     "correct": 3,
     "explanation": "Relational systems represent data using relations commonly displayed as tables.",
-    "sourceReference": "dbms class one.pptx, slide 9"
+    "sourceReference": "dbms class one.pptx, slide 9",
+    "option_explanations": {
+      "0": "Registers are inside the CPU.",
+      "1": "Handwritten pages are not a database.",
+      "2": "Sound is not how tables are stored.",
+      "3": "Relational systems represent data using relations commonly displayed as tables."
+    }
   },
   {
     "id": "au-materials-20261018-cos-409-l-001",
@@ -2253,7 +3093,13 @@
     ],
     "correct": 3,
     "explanation": "Research follows a systematic inquiry into a question or problem.",
-    "sourceReference": "LectureNote1.pdf, page 5"
+    "sourceReference": "LectureNote1.pdf, page 5",
+    "option_explanations": {
+      "0": "The result must come from the data.",
+      "1": "A conclusion needs evidence.",
+      "2": "Opinions must be examined.",
+      "3": "Research follows a systematic inquiry into a question or problem."
+    }
   },
   {
     "id": "au-materials-20261018-cos-409-l-002",
@@ -2269,7 +3115,13 @@
     ],
     "correct": 1,
     "explanation": "A research question or problem gives the investigation its focus.",
-    "sourceReference": "LectureNote1.pdf, page 7"
+    "sourceReference": "LectureNote1.pdf, page 7",
+    "option_explanations": {
+      "0": "The number of pages comes at the end.",
+      "1": "A research question or problem gives the investigation its focus.",
+      "2": "Software is only a tool.",
+      "3": "The conclusion is not known at the start."
+    }
   },
   {
     "id": "au-materials-20261018-cos-409-l-003",
@@ -2285,7 +3137,13 @@
     ],
     "correct": 1,
     "explanation": "A questionnaire is a specific tool for collecting data.",
-    "sourceReference": "LectureNote1.pdf, page 8"
+    "sourceReference": "LectureNote1.pdf, page 8",
+    "option_explanations": {
+      "0": "The rationale belongs to methodology.",
+      "1": "A questionnaire is a specific tool for collecting data.",
+      "2": "A library is a place.",
+      "3": "A cover is only design."
+    }
   },
   {
     "id": "au-materials-20261018-cos-409-l-004",
@@ -2301,7 +3159,13 @@
     ],
     "correct": 2,
     "explanation": "Methodology explains and organises the approach, including why particular methods are chosen.",
-    "sourceReference": "LectureNote1.pdf, page 8"
+    "sourceReference": "LectureNote1.pdf, page 8",
+    "option_explanations": {
+      "0": "A laptop is only a tool.",
+      "1": "Font size is a formatting matter.",
+      "2": "Methodology explains and organises the approach, including why particular methods are chosen.",
+      "3": "A signature does not explain the approach."
+    }
   },
   {
     "id": "au-materials-20261018-cos-409-l-005",
@@ -2317,7 +3181,13 @@
     ],
     "correct": 0,
     "explanation": "Interpretation connects collected evidence with the investigation's aims.",
-    "sourceReference": "LectureNote1.pdf, page 7"
+    "sourceReference": "LectureNote1.pdf, page 7",
+    "option_explanations": {
+      "0": "Interpretation connects collected evidence with the investigation's aims.",
+      "1": "Leaving out observations is dishonest.",
+      "2": "The conclusion must follow the evidence.",
+      "3": "Interpretation is a way to evaluate findings."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-408-l-001",
@@ -2333,7 +3203,13 @@
     ],
     "correct": 3,
     "explanation": "Mnemonics such as ADD and MOV represent machine-level operations symbolically.",
-    "sourceReference": "CSC461_A.pptx, slide 6"
+    "sourceReference": "CSC461_A.pptx, slide 6",
+    "option_explanations": {
+      "0": "An extension shows the type of a file.",
+      "1": "This is a brand name.",
+      "2": "This is a storage size.",
+      "3": "Mnemonics such as ADD and MOV represent machine-level operations symbolically."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-408-l-002",
@@ -2349,7 +3225,13 @@
     ],
     "correct": 2,
     "explanation": "An assembler converts symbolic assembly instructions to machine instructions.",
-    "sourceReference": "CSC461_A.pptx, slide 8"
+    "sourceReference": "CSC461_A.pptx, slide 8",
+    "option_explanations": {
+      "0": "This is media conversion.",
+      "1": "This is printing.",
+      "2": "An assembler converts symbolic assembly instructions to machine instructions.",
+      "3": "These are two different web languages."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-408-l-003",
@@ -2365,7 +3247,13 @@
     ],
     "correct": 1,
     "explanation": "Assembly notation corresponds closely to a particular machine architecture.",
-    "sourceReference": "CSC461_A.pptx, slide 12"
+    "sourceReference": "CSC461_A.pptx, slide 12",
+    "option_explanations": {
+      "0": "It is very close to the hardware.",
+      "1": "Assembly notation corresponds closely to a particular machine architecture.",
+      "2": "Mnemonics are short codes, not only English words.",
+      "3": "Assembly uses registers often."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-408-l-004",
@@ -2381,7 +3269,13 @@
     ],
     "correct": 0,
     "explanation": "The processor directly executes its own machine instructions.",
-    "sourceReference": "CSC461_A.pptx, slide 4"
+    "sourceReference": "CSC461_A.pptx, slide 4",
+    "option_explanations": {
+      "0": "The processor directly executes its own machine instructions.",
+      "1": "English must first be turned into a program.",
+      "2": "Pseudocode is for people.",
+      "3": "An image is not code."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-408-l-005",
@@ -2397,7 +3291,13 @@
     ],
     "correct": 1,
     "explanation": "High-level statements abstract many machine-level details.",
-    "sourceReference": "CSC461_A.pptx, slide 8"
+    "sourceReference": "CSC461_A.pptx, slide 8",
+    "option_explanations": {
+      "0": "They do use variables.",
+      "1": "High-level statements abstract many machine-level details.",
+      "2": "This describes machine language.",
+      "3": "They still need a compiler or interpreter."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-403-l-001",
@@ -2413,7 +3313,13 @@
     ],
     "correct": 0,
     "explanation": "Problem definition establishes what the model is intended to investigate.",
-    "sourceReference": "Simulation Methodology_075430.docx, section 1"
+    "sourceReference": "Simulation Methodology_075430.docx, section 1",
+    "option_explanations": {
+      "0": "Problem definition establishes what the model is intended to investigate.",
+      "1": "A filename says nothing about the study.",
+      "2": "Screen size does not define the problem.",
+      "3": "A font belongs to the final presentation."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-403-l-002",
@@ -2429,7 +3335,13 @@
     ],
     "correct": 1,
     "explanation": "Verification asks whether the model has been built correctly.",
-    "sourceReference": "Simulation Methodology_075430.docx, section 1"
+    "sourceReference": "Simulation Methodology_075430.docx, section 1",
+    "option_explanations": {
+      "0": "Assumptions about the real world are checked in validation.",
+      "1": "Verification asks whether the model has been built correctly.",
+      "2": "Results must not be judged by preference.",
+      "3": "The number of pages is not a test."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-403-l-003",
@@ -2445,7 +3357,13 @@
     ],
     "correct": 1,
     "explanation": "Validation concerns the model's fitness as a representation of the target system.",
-    "sourceReference": "Simulation Methodology_075430.docx, section 1"
+    "sourceReference": "Simulation Methodology_075430.docx, section 1",
+    "option_explanations": {
+      "0": "Indentation is a matter of style.",
+      "1": "Validation concerns the model's fitness as a representation of the target system.",
+      "2": "A short name proves nothing.",
+      "3": "Colour proves nothing."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-403-l-004",
@@ -2461,7 +3379,13 @@
     ],
     "correct": 1,
     "explanation": "Monte Carlo methods use repeated random sampling to estimate outcomes.",
-    "sourceReference": "Simulation Methodology_075430.docx, section 1"
+    "sourceReference": "Simulation Methodology_075430.docx, section 1",
+    "option_explanations": {
+      "0": "Sorting has no random part.",
+      "1": "Monte Carlo methods use repeated random sampling to estimate outcomes.",
+      "2": "A flowchart only shows steps.",
+      "3": "One run without variation does not show the range of results."
+    }
   },
   {
     "id": "au-materials-20261018-aue-csc-403-l-005",
@@ -2477,6 +3401,12 @@
     ],
     "correct": 2,
     "explanation": "Discrete-event simulation advances through scheduled events that change system state.",
-    "sourceReference": "Simulation Methodology_075430.docx, section 1"
+    "sourceReference": "Simulation Methodology_075430.docx, section 1",
+    "option_explanations": {
+      "0": "Midnight has no special role.",
+      "1": "A restart is not part of the model.",
+      "2": "Discrete-event simulation advances through scheduled events that change system state.",
+      "3": "This describes a continuous model."
+    }
   }
 ]

@@ -1,7 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
-import { StreakFlame } from "@/components/icons/streak-flame";
+import { SennsMotion } from "@/components/senns-motion";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -42,8 +42,8 @@ export function FirstLessonCelebration({
   const names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
   return <Dialog open={open} onOpenChange={(next) => { if (!next) close(); }}>
     <DialogContent hideClose className="streak-celebration" data-stage={stage}>
-      <p className="text-xs font-semibold uppercase tracking-widest text-brand-primary">Daily streak</p>
-      <div className="streak-ignite" aria-hidden="true"><span className="streak-halo" /><StreakFlame active={stage >= 1} tone="warm" size={104} /><span className="streak-ember ember-one" /><span className="streak-ember ember-two" /><span className="streak-ember ember-three" /></div>
+      <p className="text-xs font-semibold text-brand-primary">Daily streak</p>
+      <SennsMotion name="streak" className="streak-mascot" />
       <ol className="streak-week" aria-label="This week's streak">
         {labels.map((label, index) => {
           const offset = weekday - index;

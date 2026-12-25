@@ -39,9 +39,15 @@ try {
   await db.query('insert into courses(id,code,title) values($1,$2,$2)',[id(100+i),codes[i]]);
   await db.query('insert into course_offerings(id,university_id,department_id,course_id) values($1,$2,$3,$4)',[i===0?offering:id(1000+i),university,department,id(100+i)]);
  }
- for(const name of ['20261215000100_past_question_bank.sql','20261215000200_past_question_imports.sql','20261215000300_past_question_bank_content.sql','20261215000400_past_question_assets.sql']) await db.exec(readFileSync(`supabase/migrations/${name}`,'utf8'));
+ for(const name of ['20261215000100_past_question_bank.sql','20261215000200_past_question_imports.sql','20261215000300_past_question_bank_content.sql','20261215000400_past_question_assets.sql','20261225000300_past_paper_answers_after_finish.sql']) await db.exec(readFileSync(`supabase/migrations/${name}`,'utf8'));
  assert.equal((await db.query('select count(*)::int n from private.past_paper_bank')).rows[0].n,papers.length);
  assert.equal((await db.query("select sum(jsonb_array_length(draft->'questions'))::int n from private.past_paper_bank")).rows[0].n,1630);
+ // The rename touches the source labels and nothing else, in drafts and in what students open.
+ const stored=async()=>(await db.query("select 'draft' as copy,id,draft as doc,revision,published_revision from private.past_paper_bank union all select 'version',paper_id,document,revision,null from private.past_paper_versions order by 1,2")).rows;
+ const beforeRename=await stored();
+ for(let run=0;run<2;run++) await db.exec(readFileSync('supabase/migrations/20261225005000_senns_past_paper_labels.sql','utf8'));
+ assert.equal(beforeRename.filter(r=>r.doc.source.startsWith('Semms')).length,46);
+ assert.deepEqual(await stored(),beforeRename.map(r=>({...r,doc:{...r.doc,source:r.doc.source.replace(/^Semms/,'Senns'),sourceReference:r.doc.sourceReference.replace('written for Semms;','written for Senns;')}})));
  const bank=(await db.query('select admin_past_paper_bank_v1() b')).rows[0].b;
  assert.equal(bank.papers.length,papers.length);
  const first=bank.papers.find(p=>p.id===papers[0].id);
@@ -49,6 +55,21 @@ try {
  let row=await mutate('save',1,{...first.draft,title:'Edited draft'});
  assert.equal(row.revision,2); assert.equal(row.published_revision,1);
  assert.equal((await db.query('select open_past_paper_v1($1,$2) p',[offering,first.id])).rows[0].p.title,first.draft.title);
+ // Opening any paper never carries its answers; finishing returns the revision that was opened.
+ const finish=(paper,revision)=>db.query('select finish_past_paper_v1($1,$2,$3) p',[offering,paper,revision]).then(r=>r.rows[0].p);
+ for(const p of bank.papers) {
+  const clean=(await db.query('select private.past_paper_without_answers($1) p',[JSON.stringify(p.draft)])).rows[0].p;
+  assert.equal(clean.questions.length,p.draft.questions.length);
+  for(const [i,q] of clean.questions.entries()) {
+   for(const field of ['correct','solution','option_explanations','acceptedAnswers','rubric','verified','note_references','reviewNote']) assert.ok(!(field in q),`${field} is withheld`);
+   assert.equal(q.prompt,p.draft.questions[i].prompt);assert.deepEqual(q.options,p.draft.questions[i].options);
+  }
+ }
+ const openedPaper=(await db.query('select open_past_paper_v1($1,$2) p',[offering,first.id])).rows[0].p;
+ assert.equal(openedPaper.answersWithheld,true);assert.equal(openedPaper.revision,1);
+ const finished=await finish(first.id,1);
+ assert.deepEqual(finished.questions,first.draft.questions);assert.ok(!finished.answersWithheld);
+ await assert.rejects(finish(first.id,2),/Open this paper/);await assert.rejects(finish(papers.at(-1).id,1),/Open this paper/);
  await assert.rejects(mutate('save',1),/STALE_REVISION/);
  await assert.rejects(mutate('publish',2,{...row.draft,classificationConfirmed:false}),/Confirm classification/);
  await assert.rejects(mutate('publish',2,{...row.draft,reviewIssues:['Unreadable page']}),/Resolve extraction/);

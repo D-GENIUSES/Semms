@@ -24,7 +24,7 @@ export function LeagueJourney({ board }: { board: Pick<LeaderboardPage, "league_
 
   if (!current) return null;
 
-  return <section className={`league-journey league-reference league-theme-${current.id}`} aria-label="Your league and progress">
+  return <section className={`group-box league-journey league-theme-${current.id}`} aria-label="Your league and progress">
 
     <ol className="league-badge-track" aria-label="League requirements">{board.leagues.map((league, i) => <li key={league.id} aria-current={i === index ? "step" : undefined} className={i === index ? "league-track-current" : i > index ? "league-track-locked" : "league-track-complete"}>
 
@@ -36,9 +36,9 @@ export function LeagueJourney({ board }: { board: Pick<LeaderboardPage, "league_
 
     <h2>{current.name}</h2>
 
-    <p className="league-promotion-copy">{next ? `${formatNumber(Math.max(0, next.min_xp - board.xp_total))} XP to advance to ${next.name}` : "You’ve reached the highest league"}</p>
+    <p className="league-promotion-copy">{next ? `${formatNumber(Math.max(0, next.min_xp - board.xp_total))} XP to reach ${next.name}` : "You’ve reached the highest league"}</p>
 
-    <p className="league-reference-note">Lifetime XP · automatic promotion</p>
+    <p className="league-reference-note">You move up as you earn XP</p>
 
   </section>;
 

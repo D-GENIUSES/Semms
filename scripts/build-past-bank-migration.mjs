@@ -19,6 +19,11 @@ begin
   select count(*),min(c0.id::text)::uuid into matches,c from public.courses c0
   where private.past_paper_course_key(c0.code)=private.past_paper_course_key(p->>'courseCode')
     and exists(select 1 from public.course_offerings o where o.course_id=c0.id and o.university_id=u);
+  -- Two codes can share a key (AUE-GST 100 and AUE-GES 100). The exact code then decides.
+  if matches>1 then
+   select count(*),min(c0.id::text)::uuid into matches,c from public.courses c0 where c0.code=p->>'courseCode'
+     and exists(select 1 from public.course_offerings o where o.course_id=c0.id and o.university_id=u);
+  end if;
   if matches<>1 then raise exception 'Resolve course mapping for %: % candidates',p->>'courseCode',matches; end if;
   -- Preserve legacy content exactly, including missing options; new publication uses stricter checks.
   perform private.validate_past_paper(p,false);
