@@ -85,3 +85,17 @@ export function findOldItems(owner: string) {
     planner: keys.includes(`scholau:planner:${owner}`),
   };
 }
+
+/** Whether a signed-out device holds notes or planner entries from anyone, so they can sign in to save them. */
+export function hasUnownedItems() {
+  const keys = Array.from({ length: localStorage.length }, (_, index) => localStorage.key(index) ?? "");
+  return keys.some((key) => {
+    try {
+      if (key.startsWith(NOTES)) return oldNotes(key.slice(key.startsWith(NOTES_LIST) ? NOTES_LIST.length : NOTES.length)).read().length > 0;
+      if (key.startsWith("scholau:planner:")) return oldPlanner(key.slice("scholau:planner:".length)).read().length > 0;
+      if (!key.startsWith("senns:")) return false;
+      const saved: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+      return Array.isArray(saved) && saved.some((item) => item?.dirty);
+    } catch { return false; }
+  });
+}

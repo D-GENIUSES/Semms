@@ -1,4 +1,4 @@
-const app = "https://scholau.com";
+const app = "https://senns.app";
 
 type ProvisionPayload = { user_id: string; email: string; password: string };
 type ProvisionRecipient = { email: string; display_name: string | null };
@@ -61,7 +61,7 @@ function emailHtml(title: string, body: string, destination: string, button: str
     </div>`
     : "";
   const signoff = credentials ? '<p style="font-size:15px;line-height:1.5">See you in Senns,<br>The Senns team</p>' : "";
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><body style="margin:0;background:#f3f7fc;color:#172b49;font-family:Arial,sans-serif"><main style="max-width:480px;margin:32px auto;padding:28px;background:#fff;border-radius:16px"><a href="https://scholau.com"><img src="https://scholau.com/email/semms-logo.png" alt="Senns" width="150" style="display:block;width:150px;max-width:100%;height:auto;border:0;margin:0 0 24px"></a><h1 style="font-size:24px;line-height:1.2">${escapeHtml(title)}</h1>${paragraphs}${credentialsBlock}<p style="margin:24px 0"><a href="${destination}" style="display:inline-block;background:#0866e8;color:#fff;border-radius:8px;padding:12px 18px;text-decoration:none;font-weight:700">${escapeHtml(button)}</a></p>${signoff}${socialFooter}</main></body></html>`;
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><body style="margin:0;background:#f3f7fc;color:#172b49;font-family:Arial,sans-serif"><main style="max-width:480px;margin:32px auto;padding:28px;background:#fff;border-radius:16px"><a href="https://senns.app"><img src="https://senns.app/email/semms-logo.png" alt="Senns" width="150" style="display:block;width:150px;max-width:100%;height:auto;border:0;margin:0 0 24px"></a><h1 style="font-size:24px;line-height:1.2">${escapeHtml(title)}</h1>${paragraphs}${credentialsBlock}<p style="margin:24px 0"><a href="${destination}" style="display:inline-block;background:#0866e8;color:#fff;border-radius:8px;padding:12px 18px;text-decoration:none;font-weight:700">${escapeHtml(button)}</a></p>${signoff}${socialFooter}</main></body></html>`;
 }
 
 function provisionCopy(name: string, email: string, password: string) {
@@ -166,7 +166,7 @@ Deno.serve(async (request) => {
     if (!authorizedWebhook && !provisionKey) return new Response("Unauthorized", { status: 401 });
 
     const apiKey = Deno.env.get("RESEND_API_KEY");
-    const sender = Deno.env.get("WELCOME_EMAIL_FROM")?.replace(/^(?:scholau|semms)(?=\s*<)/i, "Senns") || "Senns <welcome@scholau.com>";
+    const sender = Deno.env.get("WELCOME_EMAIL_FROM")?.replace(/^(?:scholau|semms)(?=\s*<)/i, "Senns") || "Senns <welcome@senns.app>";
     if (!apiKey) return new Response("Email provider configuration missing", { status: 503 });
 
     if (action === "provision") {

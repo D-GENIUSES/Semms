@@ -7,7 +7,7 @@ import { AuthNotices } from "@/components/auth/auth-notices";
 export const metadata: Metadata = {
   title: "Sign in to Senns",
   description: "Sign in to Senns to continue your university courses, practice tests and quiz battles.",
-  alternates: { canonical: "https://scholau.com/sign-in" },
+  alternates: { canonical: "https://senns.app/sign-in" },
   robots: { index: true, follow: true },
 };
 

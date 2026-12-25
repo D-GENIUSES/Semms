@@ -56,7 +56,7 @@ const nextConfig: NextConfig = {
       { source: "/admin/materials", destination: "/admin/import", permanent: false },
       { source: "/admin/content-sync", destination: "/admin/import?method=bundle", permanent: false },
       { source: "/admin/reteach", destination: "/admin/import?method=again", permanent: false },
-      { source: "/:path*", has: [{ type: "host", value: "scholau.vercel.app" }], destination: "https://scholau.com/:path*", permanent: true },
+      { source: "/:path*", has: [{ type: "host", value: "scholau.vercel.app" }], destination: "https://senns.app/:path*", permanent: true },
     ];
   },
   async headers() {

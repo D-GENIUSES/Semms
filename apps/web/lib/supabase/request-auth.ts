@@ -21,7 +21,11 @@ export function createRequestAuthenticator<C extends VerifiableClient>(dependenc
 export function isSameOriginRequest(request: Request) {
   try {
     const origin = new URL(process.env.NEXT_PUBLIC_SITE_URL || request.url).origin;
-    return request.headers.get('origin') === origin;
+    const from = request.headers.get('origin');
+    if (from === origin) return true;
+    // Signing in on the old address still works after the move (lib/site-move.ts), from that address only.
+    return origin === 'https://senns.app' && ['https://scholau.com', 'https://www.scholau.com'].includes(from ?? '')
+      && request.headers.get('host') === new URL(from!).host;
   } catch {
     return false;
   }

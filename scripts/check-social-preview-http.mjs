@@ -34,7 +34,7 @@ for (const url of ["/", "/home", `/courses/${course.slug}`, `/courses/${course.s
   if (url === "/q/invalid") assert.match(html, /noindex/);
   const image = html.match(/<meta property="og:image" content="([^"]+)"/);
   assert.ok(image, `${url}: missing OG image`);
-  assert.match(image[1], /^https:\/\/scholau.com\//);
+  assert.match(image[1], /^https:\/\/senns.app\//);
   assert.match(html, /name="twitter:card" content="summary_large_image"/);
   if (url === `/q/${sample.token}`) assert.ok(image[1].includes(`/q/${sample.token}/preview`));
   console.log(`Metadata OK: ${url}`);

@@ -2,7 +2,7 @@ import type { PolicySection } from "@/components/legal/policy-layout";
 
 export const privacySections: PolicySection[] = [
   { id: "operator", title: "1. About this policy", paragraphs: [
-    "SENNS is a university learning platform. This policy explains how we handle your information when you use our website and learning accounts. For questions or requests, email info@scholau.com.",
+    "SENNS is a university learning platform. This policy explains how we handle your information when you use our website and learning accounts. For questions or requests, email info@senns.app.",
     "University names and course titles describe learning content. They do not imply a partnership or endorsement. Other websites and university systems have their own privacy policies."
   ] },
   { id: "information", title: "2. Information we collect", paragraphs: [
@@ -41,16 +41,16 @@ export const privacySections: PolicySection[] = [
   ] },
   { id: "rights", title: "9. Your choices and rights", paragraphs: [
     "You can update available profile settings and notification or leaderboard preferences. Subject to applicable law, you can request access, correction, deletion, a copy of your data, limits on processing or withdrawal of consent. You can also object to processing or request human review of significant decisions made only by automated systems, where applicable.",
-    "Email info@scholau.com or use Profile → Settings → Support & privacy → Contact support. We may verify your identity or guardian authority and explain any lawful limits. You can also complain to the Nigeria Data Protection Commission (NDPC). Quiz scores and XP are learning results, not official university decisions."
+    "Email info@senns.app or use Profile → Settings → Support & privacy → Contact support. We may verify your identity or guardian authority and explain any lawful limits. You can also complain to the Nigeria Data Protection Commission (NDPC). Quiz scores and XP are learning results, not official university decisions."
   ] },
   { id: "updates", title: "10. Changes and contact", paragraphs: [
-    "We will update this page and give appropriate notice of important changes. If a change requires new consent, we will ask for it. Privacy and support: info@scholau.com."
+    "We will update this page and give appropriate notice of important changes. If a change requires new consent, we will ask for it. Privacy and support: info@senns.app."
   ] }
 ];
 
 export const termsIntro = "Welcome to Senns. These Terms of Use explain how you may use our website, learning accounts and related services, and how we handle information connected with your use. “Senns”, “we”, “us” and “our” refer to the Senns service, and “you” refers to its users.";
 export const termsEffectiveDate = "30 November 2026";
-export const termsContact = "info@scholau.com";
+export const termsContact = "info@senns.app";
 
 export const termsSections: PolicySection[] = [
   {
@@ -64,7 +64,7 @@ export const termsSections: PolicySection[] = [
     "id": "your-account",
     "title": "2. Your account",
     "paragraphs": [
-      "Provide accurate account and academic details, use an email address you control and keep your sign-in details secure. Do not share or sell your account, impersonate another person or access information you are not authorised to view. Contact info@scholau.com if you suspect unauthorised access.",
+      "Provide accurate account and academic details, use an email address you control and keep your sign-in details secure. Do not share or sell your account, impersonate another person or access information you are not authorised to view. Contact info@senns.app if you suspect unauthorised access.",
       "Some features require email verification, a matching academic profile or an approved role. Lecturer access is subject to review. You must have the authority and any permission required to use the service and submit information or materials."
     ]
   },
@@ -111,7 +111,7 @@ export const termsSections: PolicySection[] = [
     "id": "your-choices-security-and-account-deletion",
     "title": "7. Your choices, security and account deletion",
     "paragraphs": [
-      "You can update available profile settings and manage notification and leaderboard preferences. You can also request access to, correction of, a copy of or deletion of your information, or raise concerns about its use, by emailing info@scholau.com. We may verify your identity before acting on a request.",
+      "You can update available profile settings and manage notification and leaderboard preferences. You can also request access to, correction of, a copy of or deletion of your information, or raise concerns about its use, by emailing info@senns.app. We may verify your identity before acting on a request.",
       "To request account deletion, use Profile > Settings > Security > Request account deletion, or email us. Deletion is support-assisted and is not immediate. We remove personal account and activity records and handle associated stored files. Shared teaching content and other users' records may remain without your personal attribution, subject to applicable rights and removal requests.",
       "We keep information for as long as needed to provide the service and handle security, disputes or other applicable obligations. Backup copies may remain temporarily until the provider's backup cycle expires. We use access controls and restricted administrative access, but no online service can guarantee complete security.",
       "You can manage cookies and site storage in your browser. Blocking essential storage may prevent features from working. Disconnecting Google sign-in stops future authorisation but does not delete your Senns account. Sign out when using shared devices."
@@ -122,8 +122,8 @@ export const termsSections: PolicySection[] = [
     "title": "8. Acceptable use and fair competition",
     "paragraphs": [
       "Use Senns lawfully and respectfully. Do not harass others, share private information without permission, upload malicious software, distribute unlawful content or disrupt the platform.",
-      "In the student feed, use your real name. Do not post insults, private details about anyone, phone numbers, links, adverts or spam. Posts may be checked before they appear, and we may refuse, hide or remove them. Posts that break these rules can lead to a warning, a week without posting, or losing the right to post. If you think a decision is wrong, email info@scholau.com.",
-      "Do not cheat, automate answers, manipulate XP or rankings, exploit vulnerabilities or bypass access controls. Follow your institution's academic-integrity rules, including restrictions during examinations. Report suspected errors, security issues and abuse to info@scholau.com.",
+      "In the student feed, use your real name. Do not post insults, private details about anyone, phone numbers, links, adverts or spam. Posts may be checked before they appear, and we may refuse, hide or remove them. Posts that break these rules can lead to a warning, a week without posting, or losing the right to post. If you think a decision is wrong, email info@senns.app.",
+      "Do not cheat, automate answers, manipulate XP or rankings, exploit vulnerabilities or bypass access controls. Follow your institution's academic-integrity rules, including restrictions during examinations. Report suspected errors, security issues and abuse to info@senns.app.",
       "XP, streaks, badges and rankings are learning indicators, not official academic qualifications or cash rewards. Do not sell or trade accounts or rewards. We may investigate suspicious activity and correct mistaken or unfair results. Connectivity problems and incomplete battles can affect outcomes."
     ]
   },
@@ -133,14 +133,14 @@ export const termsSections: PolicySection[] = [
     "paragraphs": [
       "Senns and its content providers retain their rights in the platform, branding and learning materials. You may use content for personal study or authorised teaching. Do not redistribute restricted materials, sell access or claim another person's work as your own. Applicable rights and permitted uses remain available.",
       "You retain your rights in content you submit. You permit Senns to host, store, display and process that content as needed to provide, review and secure the service. Submit only material you have permission to share. This permission does not transfer ownership of your work to Senns.",
-      "To report a copyright concern, email info@scholau.com with the content location, a description of your rights and your contact details."
+      "To report a copyright concern, email info@senns.app with the content location, a description of your rights and your contact details."
     ]
   },
   {
     "id": "restrictions-and-account-closure",
     "title": "10. Restrictions and account closure",
     "paragraphs": [
-      "We may remove content or restrict, suspend or close accounts to address violations of these terms, security threats or applicable obligations. Where appropriate, we will explain the reason and allow you to request a review through info@scholau.com. Urgent situations may require immediate action.",
+      "We may remove content or restrict, suspend or close accounts to address violations of these terms, security threats or applicable obligations. Where appropriate, we will explain the reason and allow you to request a review through info@senns.app. Urgent situations may require immediate action.",
       "You may stop using Senns at any time. Closing or deleting an account does not remove obligations or rights that arose before closure."
     ]
   },
@@ -178,7 +178,7 @@ export const termsSections: PolicySection[] = [
     "id": "contact-and-concerns",
     "title": "15. Contact and concerns",
     "paragraphs": [
-      "For account support, privacy requests, content concerns, complaints or questions about these terms, contact info@scholau.com. Please include enough detail for us to understand and investigate your request, and do not send passwords or unnecessary sensitive information.",
+      "For account support, privacy requests, content concerns, complaints or questions about these terms, contact info@senns.app. Please include enough detail for us to understand and investigate your request, and do not send passwords or unnecessary sensitive information.",
       "We will review concerns and work with you to resolve them. Contacting us does not prevent you from pursuing other remedies available to you."
     ]
   }

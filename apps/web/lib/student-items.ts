@@ -111,27 +111,49 @@ function storeFor<D>(api: SemmsApi, owner: string, kind: StudentItemKind, scope:
   return store;
 }
 
+/** Changes made in this version that have not reached the account yet, for example while offline. */
+function unsent(owner: string) {
+  return Array.from({ length: localStorage.length }, (_, index) => localStorage.key(index) ?? "").flatMap((key) => {
+    const [app, kind, person, ...scope] = key.split(":");
+    if (app !== "senns" || person !== owner || !kind) return [];
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
+      return Array.isArray(saved) && saved.some((item) => item?.dirty) ? [{ kind: kind as StudentItemKind, scope: scope.join(":") }] : [];
+    } catch { return []; }
+  });
+}
+
+/** Whether this device still holds anything of this person's that their account does not have. */
+export function hasItemsToMove(owner: string) {
+  const { courses, planner } = findOldItems(owner);
+  return planner || courses.length > 0 || unsent(owner).length > 0;
+}
+
+/** Sends everything `hasItemsToMove` finds. What the account does not confirm stays on the device. */
+export async function moveOldItems(api: SemmsApi, owner: string, stopped = () => false) {
+  try {
+    const { courses, planner } = findOldItems(owner);
+    const stores = [
+      ...(planner ? [storeFor(api, owner, "planner", "", oldPlanner(owner))] : []),
+      ...courses.map((course) => storeFor(api, owner, "note", course, oldNotes(course))),
+      ...unsent(owner).map(({ kind, scope }) => storeFor(api, owner, kind, scope)),
+    ];
+    for (const store of new Set<ItemStore<never>>(stores as unknown as ItemStore<never>[])) {
+      // Someone else may have signed in from another tab. Their account must not receive these.
+      const { data } = await api.supabase.auth.getSession();
+      if (stopped() || data.session?.user.id !== owner) return;
+      await store.move();
+    }
+  } catch { /* The device copy stays and is tried again next time. */ }
+}
+
 /** Moves notes and planner entries that only this device has to the account, on whichever page the student opens first. */
 export function useMoveOldItems(owner: string) {
   const api = useSemmsApi();
   useEffect(() => {
     let stopped = false;
-    const move = async () => {
-      try {
-        const { courses, planner } = findOldItems(owner);
-        const stores = [
-          ...(planner ? [storeFor(api, owner, "planner", "", oldPlanner(owner))] : []),
-          ...courses.map((course) => storeFor(api, owner, "note", course, oldNotes(course))),
-        ];
-        for (const store of stores) {
-          // Someone else may have signed in from another tab. Their account must not receive these.
-          const { data } = await api.supabase.auth.getSession();
-          if (stopped || data.session?.user.id !== owner) return;
-          await store.move();
-        }
-      } catch { /* The device copy stays and is tried again next time. */ }
-    };
-    void move();
+    const move = () => void moveOldItems(api, owner, () => stopped);
+    move();
     window.addEventListener("online", move);
     return () => { stopped = true; window.removeEventListener("online", move); };
   }, [api, owner]);

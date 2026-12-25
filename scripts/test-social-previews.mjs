@@ -28,8 +28,8 @@ assert.ok(previewText("word ".repeat(100)).endsWith("…"));
 const metadata = socialMetadata("Course", "Description", "/courses/example");
 assert.equal(metadata.twitter.card, "summary_large_image");
 assert.equal(metadata.openGraph.images[0].width, 1200);
-assert.equal(metadata.openGraph.url, "https://scholau.com/courses/example");
-assert.match(metadata.openGraph.images[0].url, /^https:\/\/scholau.com\/opengraph-image\?v=/);
+assert.equal(metadata.openGraph.url, "https://senns.app/courses/example");
+assert.match(metadata.openGraph.images[0].url, /^https:\/\/senns.app\/opengraph-image\?v=/);
 
 // Exercise the actual renderer, including long topics, formula text and unbroken text.
 process.chdir(web);

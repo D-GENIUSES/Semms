@@ -13,7 +13,7 @@ export async function accountDestination(next?: string, client?: Awaited<ReturnT
     const api = createSemmsApi(supabase, { clock: new ServerClock() });
     const requested = safeNext(next, "/home");
     // Auth pages cannot be a successful sign-in destination.
-    const path = new URL(requested, "https://scholau.com").pathname;
+    const path = new URL(requested, "https://senns.app").pathname;
     const destination = ["/sign-in", "/sign-up", "/auth/continue", "/auth/callback"].includes(path) ? "/home" : requested;
     const profile = await api.getMyProfile();
     if (profile.roles.includes("admin")) return "/admin";

@@ -26,7 +26,7 @@ export async function socialPreviewImage(question?: { topic: string; prompt: str
       </div>}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "auto", paddingTop: 22, borderTop: "1px solid #dbe5f2", fontSize: 24 }}>
         <span style={{ color: "#0866e8", fontWeight: 700 }}>{isQuestion ? "Can you solve this?" : "Learn something. Go further."}</span>
-        <span style={{ color: "#53677e" }}>scholau.com</span>
+        <span style={{ color: "#53677e" }}>senns.app</span>
       </div>
     </div>,
     { width: 1200, height: 630, headers: { "Cache-Control": cache } },

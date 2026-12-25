@@ -94,7 +94,7 @@ const result = await handler(new Request('https://test.invalid',{method:'POST',h
 assert.equal(result.status,200);
 assert.equal(sent.length,1);
 assert.match(sent[0].text,/Hello, we noticed you signed up earlier/);
-assert.match(sent[0].text,/https:\/\/scholau.com\/onboarding/);
+assert.match(sent[0].text,/https:\/\/senns.app\/onboarding/);
 assert.match(sent[0].html,/Unsubscribe/);
 assert.equal(finishes[0].p_outcome,'sent');
 console.log('Worker authentication, academic email copy, onboarding link, unsubscribe and delivery acknowledgement passed.');

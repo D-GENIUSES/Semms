@@ -4,6 +4,7 @@ import test from "node:test";
 import ts from "typescript";
 import { NextRequest, NextResponse } from "next/server.js";
 import { safeNext } from "./utils.ts";
+import * as siteMove from "./site-move.ts";
 import { createRequestAuthenticator, isSameOriginRequest } from "./supabase/request-auth.ts";
 import { chosenElectives, electiveGroups } from "./course-electives.ts";
 
@@ -140,6 +141,7 @@ test("returning users refresh on public pages, including chunked session cookies
   let calls = 0;
   const { proxy } = load("../proxy.ts", {
     "next/server": { NextResponse },
+    "@/lib/site-move": siteMove,
     "@/lib/supabase/proxy": { updateSession: async () => { calls++; return NextResponse.next(); } },
   });
   for (const path of ["/home", "/sign-in", "/courses/example", "/q/example"]) {

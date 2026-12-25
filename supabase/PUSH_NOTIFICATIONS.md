@@ -49,7 +49,7 @@ subscription ID, the notification text and its link: no name, email or account I
 - Browser: `NEXT_PUBLIC_ONESIGNAL_APP_ID` (public) switches a build to OneSignal. Without it, the app keeps
   its own Web Push. The setting is read at build time, so redeploy after changing it.
 - Worker: `push-delivery` needs the secrets `ONESIGNAL_APP_ID`, `ONESIGNAL_API_KEY` (secret App API key) and
-  `PUSH_SITE_URL` (for example `https://scholau.com`). A device uses exactly one provider, so nothing is sent twice.
+  `PUSH_SITE_URL` (for example `https://senns.app`). A device uses exactly one provider, so nothing is sent twice.
   Keep the VAPID secrets until no active device still uses the old way.
 - Order: migration `20261225002000_onesignal_push.sql`, then the function and its secrets, then the web setting.
 - `private.push_control` stays the only delivery switch. While it is off, devices are not registered or moved.

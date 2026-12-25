@@ -45,7 +45,7 @@ async function openApp(account, device, owner = "ada") {
   exports.useMoveOldItems(owner);
   const settle = () => new Promise((done) => setTimeout(done, 20));
   await settle();
-  return { reconnect: async () => { listeners.get("online")(); await settle(); } };
+  return { app: exports, reconnect: async () => { listeners.get("online")(); await settle(); } };
 }
 const PLAN = { title: "Revise", date: "2027-01-10", kind: "Task" };
 const oldDevice = () => makeDevice({
@@ -110,4 +110,21 @@ test("a very long note is split without losing any of it", async () => {
   assert.equal(parts.length, 3);
   assert.equal(parts.map((item) => item.data.body).join(""), body);
   assert.ok(parts.every((item) => item.data.body.length <= 50_000 && item.data.body.isWellFormed()));
+});
+test("changes made offline in this version also move, and only leave the device when the account has them", async () => {
+  const account = makeAccount(), device = makeDevice({ "senns:exam:ada:": JSON.stringify([{ id: "e1", data: { a: 1 }, updated: 5, dirty: true }]), "senns:exam:ben:": JSON.stringify([{ id: "e2", data: {}, updated: 5, dirty: true }]) });
+  account.online = false;
+  const { app } = await openApp(account, device);
+  assert.equal(app.hasItemsToMove("ada"), true);
+  account.online = true;
+  await app.moveOldItems(account.api, "ada");
+  assert.equal(app.hasItemsToMove("ada"), false);
+  assert.equal(app.hasItemsToMove("ben"), true);
+  assert.deepEqual(account.items("exam").map((item) => item.id), ["e1"]);
+});
+test("a signed-out device is asked to sign in only when it holds something worth saving", () => {
+  const check = (entries) => { globalThis.localStorage = makeDevice(entries); return old.hasUnownedItems(); };
+  assert.equal(check({ "scholau.theme": "dark", "scholau:course-notes:c1": "  ", "scholau:planner:ada": "[]", "senns:note:ada:c1": JSON.stringify([{ id: "a", updated: 1, data: {} }]) }), false);
+  assert.equal(check({ "scholau:course-notes:c1": "words" }), true);
+  assert.equal(check({ "scholau:planner:ada": JSON.stringify([PLAN]) }), true);
 });

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 function streakCaption(count: number) {
-  return `I'm on a ${count}-day learning streak on SENNS! One day at a time. https://scholau.com`;
+  return `I'm on a ${count}-day learning streak on SENNS! One day at a time. https://senns.app`;
 }
 
 export function StreakSharePanel({ days, active }: { days: number; active: boolean }) {
@@ -46,7 +46,7 @@ export function StreakSharePanel({ days, active }: { days: number; active: boole
     ctx.font = "bold 38px system-ui, sans-serif";
     ctx.fillText("Keep learning with me", 540, 1160);
     ctx.font = "32px system-ui, sans-serif";
-    ctx.fillText("scholau.com", 540, 1220);
+    ctx.fillText("senns.app", 540, 1220);
     image.toBlob((blob) => {
       if (disposed) return;
       if (!blob) {

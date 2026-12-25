@@ -14,7 +14,7 @@ import { AuthNotices } from "@/components/auth/auth-notices";
 export const metadata: Metadata = {
   title: "Create a Senns account",
   description: "Create a Senns student account to study, practise and compete, or apply for lecturer access.",
-  alternates: { canonical: "https://scholau.com/sign-up" },
+  alternates: { canonical: "https://senns.app/sign-up" },
   robots: { index: true, follow: true },
 };
 export default async function SignUpPage({ searchParams }: { searchParams: SearchParams }) {
