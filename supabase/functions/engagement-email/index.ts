@@ -107,7 +107,8 @@ Deno.serve(async (request) => {
     }
 
     const apiKey = Deno.env.get("RESEND_API_KEY");
-    const sender = Deno.env.get("WELCOME_EMAIL_FROM")?.replace(/^(?:scholau|semms)(?=\s*<)/i, "Senns") || "Senns <welcome@senns.app>";
+    // Reminders come from info@. Only welcome emails use welcome@ (WELCOME_EMAIL_FROM).
+    const sender = "Senns <info@senns.app>";
     if (!apiKey) return new Response("Email provider configuration missing", { status: 503 });
 
     const jobs = await rpc<Job[]>("claim_engagement_emails_v1");
