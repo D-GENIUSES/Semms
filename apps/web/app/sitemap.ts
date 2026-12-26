@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...publicCoursePaths().map(({ path }) => ({ url: `${SITE_URL}${path}` })),
     { url: `${SITE_URL}/sign-in` },
     { url: `${SITE_URL}/sign-up` },
+    { url: `${SITE_URL}/about` },
     { url: `${SITE_URL}/privacy` },
   ];
 }

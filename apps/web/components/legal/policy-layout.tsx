@@ -14,6 +14,6 @@ export function PolicyLayout({ title, intro, sections, publication, compact = fa
       {sections.map(section => <section className="legal-section" key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}><h2 id={`${section.id}-title`}>{section.title}</h2>{section.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</section>)}
       {!publication ? <aside className="legal-section"><h2>Legal references</h2><p><a href="https://ndpc.gov.ng/download/nigeria-data-protection-act-2023">Nigeria Data Protection Act 2023</a> · <a href="https://ndpc.gov.ng/wp-content/uploads/2025/03/NDP-ACT-GAID-2025-MARCH-20TH.pdf">2025 General Application and Implementation Directive</a> · <a href="https://ndpc.gov.ng/">Nigeria Data Protection Commission (NDPC)</a></p></aside> : null}
     </main>
-    <footer className="legal-footer"><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Use</Link><Link href="/home">Back to Senns</Link></footer>
+    <footer className="legal-footer"><Link href="/about">About Senns</Link><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Use</Link><Link href="/home">Back to Senns</Link></footer>
   </div>;
 }

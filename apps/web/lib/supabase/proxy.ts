@@ -4,7 +4,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/env";
 import { safeNext } from "@/lib/utils";
 
-const PUBLIC_PATHS = ["/", "/home", "/sign-in", "/sign-up", "/verify", "/recover", "/reset-password", "/privacy", "/terms", "/auth", "/offline", "/moved"];
+const PUBLIC_PATHS = ["/", "/home", "/sign-in", "/sign-up", "/verify", "/recover", "/reset-password", "/about", "/privacy", "/terms", "/auth", "/offline", "/moved"];
 const AUTH_PAGES = ["/sign-in", "/sign-up"];
 
 function isPublic(pathname: string) {

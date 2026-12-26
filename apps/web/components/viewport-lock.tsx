@@ -26,7 +26,7 @@ export function ViewportLock() {
     };
   }, []);
   useEffect(() => {
-    const readablePolicy = pathname === "/privacy" || pathname === "/terms";
+    const readablePolicy = pathname === "/about" || pathname === "/privacy" || pathname === "/terms";
     document.documentElement.classList.toggle("native-app-interactions", !readablePolicy);
     if (readablePolicy) return;
     const isEditable = (target: EventTarget | null) => {
